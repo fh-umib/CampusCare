@@ -28,6 +28,7 @@ Kontakt për pyetje: `qzhk@umib.net` (universiteti) dhe `kosovoupshift@gmail.com
 | [`07-detyrat.md`](07-detyrat.md) | Lista e detyrave me data dhe kush i bën |
 | [`08-plani-i-permiresimit.md`](08-plani-i-permiresimit.md) | Plani i përmirësimit: "Një buton, dikush përgjigjet", kërkesat në kampus (QR te kabinetet), AI, muzeu virtual, çka heqim, çka na fiton |
 | [`09-hulumtimi-dhe-marketingu.md`](09-hulumtimi-dhe-marketingu.md) | Për Grezën dhe Anilën: çka duhet me ditë, pyetjet shtesë, intervistat me stafin, plani i marketingut |
+| [`10-muzeu-virtual.md`](10-muzeu-virtual.md) | Projekti i plotë i Muzeut Virtual të Kampusit: sallat, teknologjia, privatësia, fazat, buxheti 8,200 EUR, financimi, sponsorët, qëndrueshmëria |
 
 ## Ideja kryesore në një paragraf
 

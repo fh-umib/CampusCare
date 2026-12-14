@@ -59,34 +59,13 @@ Studentët tashmë e përdorin AI-në. Pyetja nuk është "a kemi AI", por **ku 
 
 Rregull për të gjitha: **të dhënat e mirëqenies (stresi, humori, Silent Help) nuk i dërgohen AI-së së jashtme pa pëlqimin e studentit.** Këtë e shkruajmë në ekranin e privatësisë. Kostoja e AI ka kufi mujor (shih buxhetin te [05](05-pitch-buxheti-qendrueshmeria.md)).
 
-### 2.3 Muzeu virtual i kampusit (P3 vizion, P2 version i parë)
+### 2.3 Muzeu virtual i kampusit (projekt i plotë te [10](10-muzeu-virtual.md))
 
-**Çka është kontinuum.biz:** galeria online e piktorit Harald Wicht, e ndërtuar nga **Genti**. Ka katalog me 84 vepra, një shikues imazhesh me zoom të thellë (IIIF) dhe faqe në gjermanisht dhe anglisht. Nuk është tur 3D apo VR. Pikërisht kjo na vlen: **Genti e di si bëhet një galeri online e bukur dhe e shpejtë**, dhe këtë përvojë e sjellim te CampusCare.
+Një modul i ri brenda CampusCare: muze online dhe publik me projektet e studentëve, ecje virtuale 360° nëpër fakultet, historinë e departamentit, alumni dhe "kampusin në numra" (vetëm të agreguar), plus kode QR dhe një ekran në holl. [kontinuum.biz](https://kontinuum.biz) na shërben vetëm si **shembull** për cilësinë e një galerie online; muzeu ynë është projekt i ri.
 
-**Ideja:** "Muzeu i gjallë i departamentit". Një ekspozitë online që rritet çdo semestër, plus pika fizike në kampus.
+Projekti i plotë, me sallat, teknologjinë, privatësinë, fazat, buxhetin rreth **8,200 EUR**, burimet e financimit, sponsorët, qëndrueshmërinë dhe rreziqet, është te **[10-muzeu-virtual.md](10-muzeu-virtual.md)**.
 
-| Salla | Çka ka | Nga vijnë të dhënat |
-| --- | --- | --- |
-| Projektet e studentëve | Projekte, postera, demo, ekipet, çmimet | Moduli **Hackathons & Events** (ekziston) + ngarkim nga studentët, me aprovim |
-| Historia e departamentit | Foto, dokumente, profesorë, gjenerata | Arkiva e fakultetit, të skanuara, me shikuesin me zoom si te kontinuum.biz |
-| Aftësitë e fakultetit | "Harta" e aftësive që kanë studentët (p.sh. sa njerëz dinë React, statistikë, dizajn) | **SkillMap**, vetëm numra të agreguar |
-| Kampusi në numra | "Këtë semestër: X kërkesa ndihme u morën, mesatarisht brenda Y orësh", "Z kabinete u hapën pa pritje" | **Analytics**, vetëm të agreguar, grupe me min. 10 persona |
-| Alumni | Ku punojnë ish-studentët, histori të shkurtra | Formular me pëlqim |
-
-**Në kampus:**
-
-- Kode QR në mure, pranë kabineteve dhe në hollin e fakultetit, që hapin "sallën" përkatëse në telefon.
-- Opsionale (P3): një ekran në hollin që shfaq muzeun dhe "kampusin në numra" në kohë reale.
-
-**Pse ia vlen:**
-
-- Ditë të hapura dhe regjistrimi: maturantët shohin çka bëjnë studentët.
-- Krenari dhe motivim për studentët, sepse puna e tyre shihet.
-- Qëndrueshmëria: muzeu i jep fakultetit arsye me e mbajtë CampusCare gjallë pas grantit.
-
-**Privatësia:** asnjë e dhënë mirëqenieje individuale në muze. Numrat vetëm të agreguar. Fotot dhe emrat vetëm me pëlqim.
-
-**Për punëtorinë:** nuk e ndërtojmë. Bëjmë **një faqe mockup** dhe një slajd "vizioni pas grantit". Për ndërtimin: Genti (galeria/IIIF) + Flutura (integrimi).
+**Për punëtorinë:** vetëm mockup, një panoramë 360° dhe një slajd "vizioni". Granti i UPSHIFT mbetet për CampusCare-n bazë.
 
 ### 2.4 Shtesa tjera që u shtojnë vlerë studentëve
 
@@ -131,7 +110,7 @@ Nuk fshijmë kod që punon. **Fshehim** atë që e turbullon historinë dhe **he
 | Backend për kërkesat në kampus: tabela, roli `staff`, API, rate limit | Tringa | 16–17 (vetëm nëse stafi thotë "po") |
 | Ekrani i portierit, faqja e QR-së, grupimi i menysë në 3 | Genti | 17–19 |
 | AI në shqip (A1) dhe kriza në shqip (A6) | Tringa (backend), Genti (UI) | 17–18 |
-| Mockup i muzeut virtual (një faqe) | Genti | 19 |
+| Mockup i muzeut virtual (një faqe + panorama e hollit), 5 eksponatet e para ([10](10-muzeu-virtual.md)) | Genti + Anila | 18–19 |
 | Integrimi, deploy, kodet QR për demo | Flutura | 18–19 |
 | Pitch me mesazhin "Një buton, dikush përgjigjet" | Greza (me të gjithë) | 19–20 |
 

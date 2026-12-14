@@ -14,7 +14,7 @@ Shëno `[x]` kur kryhet. Rolet dhe vendimet janë te [00-plani-i-ekipit.md](00-p
 - [ ] **Të gjithë:** vendimi V6, mesazhi "Një buton, dikush përgjigjet" ([08](08-plani-i-permiresimit.md), seksioni 1)
 - [ ] **Greza + Anila:** anketa me pyetjet 9–16 online dhe e shpërndarë ([09](09-hulumtimi-dhe-marketingu.md))
 - [ ] **Greza + Anila:** caktoni bisedat me portierin, pastrueset dhe sekretarinë
-- [ ] **Genti:** a mund ta ripërdorim shikuesin me zoom të kontinuum.biz për muzeun virtual? (vetëm vlerësim, pa ndërtim)
+- [ ] **Të gjithë:** vendimi V7, a e pranojmë Muzeun Virtual si fazën e dytë ([10](10-muzeu-virtual.md)); detyrat e para janë te 10, seksioni 13
 
 ## Deri të mërkurën 16 dhjetor (aplikimi)
 
