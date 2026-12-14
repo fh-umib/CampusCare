@@ -9,6 +9,7 @@ Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for a
 | `PLAN.md` | Draft plan: what to improve (every angle), who does what, and ideas to win the challenge. A proposal to discuss, not a decision. |
 | `MUSEUM-PLAN.md` | Genti's final plan for the UMIB Campus Museum: 3D campus outside, normal website inside. Merges Tringa's, Flutura's and Genti's ideas, with tools, timeline, roles, budget and a voting table. |
 | `NOTES-2026-12-14.md` | Notes from 14 Dec: how the museum idea grew, what each plan is best at, what to do and not do, facts checked, open questions. |
+| `upshift-pdf/` | The official UPSHIFT Mitrovica announcement (PDF, Albanian) and `SUMMARY.md`: the facts, what it does not say, what it means for our plan, questions for the organisers. |
 
 ## Using the graph
 
