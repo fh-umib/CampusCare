@@ -1,10 +1,12 @@
 import { apiClient, type ApiResponse } from "./apiClient";
 import type { UserRole } from "../types/roles";
+export type MentorStatus = "approved" | "pending" | "rejected";
 export type RegisteredUser = {
   id: string;
   full_name: string;
   email: string;
   role: UserRole;
+  mentor_status: MentorStatus | null;
   created_at: string;
   profile_completed: boolean;
   last_login_at: string | null;
@@ -25,11 +27,18 @@ export type UsersResult = {
     students: number;
     mentors: number;
     admins: number;
+    pending_mentors: number;
   };
 };
 export const adminUsersService = {
   async list(
-    params: { search: string; role: string; page: number; sort: string },
+    params: {
+      search: string;
+      role: string;
+      mentorStatus?: string;
+      page: number;
+      sort: string;
+    },
     signal?: AbortSignal,
   ) {
     return (
@@ -45,6 +54,13 @@ export const adminUsersService = {
         `/admin/users/${id}`,
         { signal },
       )
+    ).data.data;
+  },
+  async setMentorStatus(id: string, status: "approved" | "rejected") {
+    return (
+      await apiClient.patch<
+        ApiResponse<{ id: string; mentor_status: MentorStatus }>
+      >(`/admin/users/${id}/mentor-status`, { status })
     ).data.data;
   },
 };

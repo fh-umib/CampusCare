@@ -4,6 +4,7 @@ import {
   requireUuid,
 } from "../../utils/moduleValidation.js";
 import { AppError } from "../../utils/httpError.js";
+import { auditService } from "../security/audit.service.js";
 import {
   adminUsersRepository,
   type UsersFilter,
@@ -45,12 +46,23 @@ export function usersFilter(query: Record<string, unknown>): UsersFilter {
     (typeof role !== "string" || !["student", "mentor", "admin"].includes(role))
   )
     throw new AppError(400, "Invalid role filter.");
+  const mentorStatus =
+    query.mentorStatus === undefined || query.mentorStatus === ""
+      ? null
+      : query.mentorStatus;
+  if (
+    mentorStatus !== null &&
+    (typeof mentorStatus !== "string" ||
+      !["approved", "pending", "rejected"].includes(mentorStatus))
+  )
+    throw new AppError(400, "Invalid mentor status filter.");
   const sort = query.sort ?? "newest";
   if (sort !== "newest" && sort !== "oldest")
     throw new AppError(400, "Invalid sort order.");
   return {
     search: typeof query.search === "string" ? query.search.trim() : "",
     role: role as string | null,
+    mentorStatus: mentorStatus as string | null,
     page: integer(query.page, 1, 1000000),
     limit: integer(query.limit, 20, 100),
     sort,
@@ -64,6 +76,7 @@ function safeUser(row: Record<string, unknown>) {
     full_name: row.full_name,
     email: row.email,
     role: row.role,
+    mentor_status: row.role === "mentor" ? (row.mentor_status ?? "approved") : null,
     created_at: row.created_at,
     profile_completed: row.profile_completed === true,
     last_login_at: row.last_login_at ?? null,
@@ -84,6 +97,7 @@ export const adminUsersService = {
         students: Number(result.counts?.students ?? 0),
         mentors: Number(result.counts?.mentors ?? 0),
         admins: Number(result.counts?.admins ?? 0),
+        pending_mentors: Number(result.counts?.pending_mentors ?? 0),
       },
     };
   },
@@ -101,5 +115,24 @@ export const adminUsersService = {
       admin_department_unit:
         row.role === "admin" ? (row.admin_department_unit ?? null) : null,
     };
+  },
+  async setMentorStatus(id: string, body: unknown, current?: PublicUser) {
+    const admin = requireAdmin(current);
+    requireUuid(id);
+    const status =
+      body && typeof body === "object"
+        ? (body as Record<string, unknown>).status
+        : undefined;
+    if (status !== "approved" && status !== "rejected")
+      throw new AppError(400, "Status must be approved or rejected.");
+    const row = await adminUsersRepository.setMentorStatus(id, status);
+    if (!row) throw new AppError(404, "Mentor account not found.");
+    await auditService.record({
+      actor: admin,
+      action: status === "approved" ? "mentor_approved" : "mentor_rejected",
+      entityType: "user",
+      entityId: id,
+    });
+    return { id: row.id, mentor_status: row.mentor_status };
   },
 };

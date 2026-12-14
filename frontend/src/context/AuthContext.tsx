@@ -101,7 +101,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = useCallback(
     async (payload: RegisterPayload) => {
       const result = await authService.register(payload);
-      setSession(result.user, result.token);
+      // A mentor awaiting Admin approval gets no session.
+      if (!result.pendingApproval) setSession(result.user, result.token);
     },
     [setSession]
   );

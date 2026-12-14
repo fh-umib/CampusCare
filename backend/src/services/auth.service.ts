@@ -19,6 +19,18 @@ function assertAdminIsAuthorized(user: User) {
   }
 }
 
+export const MENTOR_PENDING_MESSAGE =
+  'Your mentor account is waiting for Admin approval. You can log in once it is approved.';
+
+// A mentor sees sensitive wellbeing data, so a mentor account works only after Admin approval.
+function assertMentorIsApproved(user: User) {
+  if (user.role !== 'mentor' || user.mentorStatus === 'approved') return;
+  if (user.mentorStatus === 'rejected') {
+    throw new AppError(403, 'This mentor account was not approved. Contact the faculty administration.', [], 'MENTOR_REJECTED');
+  }
+  throw new AppError(403, MENTOR_PENDING_MESSAGE, [], 'MENTOR_PENDING_APPROVAL');
+}
+
 function toPublicUser(user: User): PublicUser {
   return {
     id: user.id,
@@ -55,12 +67,20 @@ export const authService = {
     }
 
     const passwordHash = await passwordUtils.hash(input.password);
+    const role = input.role ?? 'student';
     const user = await authRepository.createUser({
       fullName: input.fullName,
       email: input.email,
       passwordHash,
-      role: input.role ?? 'student'
+      role,
+      mentorStatus: role === 'mentor' ? 'pending' : 'approved'
     });
+
+    if (role === 'mentor') {
+      await auditService.record({ actor: toPublicUser(user), action: 'mentor_registration_pending', entityType: 'user', entityId: user.id });
+      // The token is accepted only by the onboarding route until an Admin approves the account.
+      return { ...createAuthResponse(user), pendingApproval: true };
+    }
 
     return createAuthResponse(user);
   },
@@ -81,6 +101,7 @@ export const authService = {
     }
 
     assertAdminIsAuthorized(user);
+    assertMentorIsApproved(user);
 
     if(user.role==='admin'){
       const security=await authRepository.getAdminSecurity(user.id);
@@ -102,7 +123,7 @@ export const authService = {
     };
   },
 
-  getCurrentUser: async (userId: string) => {
+  getCurrentUser: async (userId: string, options: { allowPendingMentor?: boolean } = {}) => {
     const user = await authRepository.findById(userId);
 
     if (!user) {
@@ -110,6 +131,7 @@ export const authService = {
     }
 
     assertAdminIsAuthorized(user);
+    if (!(options.allowPendingMentor && user.mentorStatus === 'pending')) assertMentorIsApproved(user);
 
     return toPublicUser(user);
   }

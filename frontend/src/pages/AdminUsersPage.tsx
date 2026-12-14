@@ -31,6 +31,20 @@ function RoleBadge({ role }: { role: RegisteredUser["role"] }) {
     </span>
   );
 }
+function MentorStatusBadge({
+  status,
+}: {
+  status: RegisteredUser["mentor_status"];
+}) {
+  if (status !== "pending" && status !== "rejected") return null;
+  return (
+    <span
+      className={`ml-1.5 inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold ${status === "pending" ? "bg-amber-50 text-amber-800" : "bg-red-50 text-red-700"}`}
+    >
+      {status === "pending" ? "Awaiting approval" : "Not approved"}
+    </span>
+  );
+}
 function Initials({ name }: { name: string }) {
   return (
     <span
@@ -63,13 +77,20 @@ export default function AdminUsersPage() {
   const [detailError, setDetailError] = useState("");
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailAttempt, setDetailAttempt] = useState(0);
+  const [statusSaving, setStatusSaving] = useState(false);
+  const [statusError, setStatusError] = useState("");
   const detailPanel = useRef<HTMLElement>(null);
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
     setError("");
     void adminUsersService
-      .list({ search, role, page, sort }, controller.signal)
+      .list(
+        role === "mentor:pending"
+          ? { search, role: "mentor", mentorStatus: "pending", page, sort }
+          : { search, role, page, sort },
+        controller.signal,
+      )
       .then((data) => {
         if (!controller.signal.aborted) setResult(data);
       })
@@ -84,6 +105,7 @@ export default function AdminUsersPage() {
   useEffect(() => {
     setDetail(null);
     setDetailError("");
+    setStatusError("");
     if (!selected) {
       setDetailLoading(false);
       return;
@@ -108,6 +130,22 @@ export default function AdminUsersPage() {
     e.preventDefault();
     setPage(1);
     setSearch(draft.trim());
+  };
+  const changeMentorStatus = async (
+    id: string,
+    status: "approved" | "rejected",
+  ) => {
+    setStatusSaving(true);
+    setStatusError("");
+    try {
+      await adminUsersService.setMentorStatus(id, status);
+      setDetailAttempt((n) => n + 1);
+      setAttempt((n) => n + 1);
+    } catch (err) {
+      setStatusError(getApiErrorMessage(err));
+    } finally {
+      setStatusSaving(false);
+    }
   };
   const reset = () => {
     setDraft("");
@@ -136,13 +174,14 @@ export default function AdminUsersPage() {
       </header>
       <section
         aria-label="Registered account totals"
-        className="grid grid-cols-2 gap-3 xl:grid-cols-4"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5"
       >
         {[
           ["Total Users", summary?.total_users],
           ["Students", summary?.students],
           ["Mentors", summary?.mentors],
           ["Admins", summary?.admins],
+          ["Mentors awaiting approval", summary?.pending_mentors],
         ].map(([label, value]) => (
           <div className={`${card} p-4`} key={label}>
             <p className="text-xs font-semibold text-slate-500">{label}</p>
@@ -196,6 +235,7 @@ export default function AdminUsersPage() {
                 {roleName(r)}
               </option>
             ))}
+            <option value="mentor:pending">Mentors awaiting approval</option>
           </select>
         </div>
         <div className="min-w-0 space-y-1.5">
@@ -314,6 +354,7 @@ export default function AdminUsersPage() {
                           </td>
                           <td className="px-3 py-3 align-top">
                             <RoleBadge role={user.role} />
+                            <MentorStatusBadge status={user.mentor_status} />
                           </td>
                           <td className="px-3 py-3 align-top text-xs leading-5 text-slate-500">
                             {formatDate(user.created_at)}
@@ -348,7 +389,10 @@ export default function AdminUsersPage() {
                         </div>
                       </div>
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                        <RoleBadge role={user.role} />
+                        <span>
+                          <RoleBadge role={user.role} />
+                          <MentorStatusBadge status={user.mentor_status} />
+                        </span>
                         <p className="text-[11px] text-slate-500">
                           Joined {formatDate(user.created_at)}
                         </p>
@@ -441,6 +485,7 @@ export default function AdminUsersPage() {
                       </p>
                       <div className="mt-2">
                         <RoleBadge role={detail.role} />
+                        <MentorStatusBadge status={detail.mentor_status} />
                       </div>
                     </div>
                   </div>
@@ -467,6 +512,50 @@ export default function AdminUsersPage() {
                         </div>
                       ))}
                   </dl>
+                  {detail.role === "mentor" && (
+                    <div className="mt-5 border-t border-slate-100 pt-4">
+                      <p className="text-xs leading-5 text-slate-500">
+                        {detail.mentor_status === "pending"
+                          ? "This mentor cannot log in until you approve the account. Approve only people you can confirm are mentors or teaching staff."
+                          : detail.mentor_status === "rejected"
+                            ? "This mentor account was not approved and cannot log in."
+                            : "Approved mentors can see student support requests and aggregated wellbeing data."}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {detail.mentor_status !== "approved" && (
+                          <button
+                            type="button"
+                            className="min-h-10 rounded-xl bg-teal-700 px-3 py-2 text-sm font-bold text-white disabled:opacity-40"
+                            disabled={statusSaving}
+                            onClick={() =>
+                              void changeMentorStatus(detail.id, "approved")
+                            }
+                          >
+                            Approve mentor
+                          </button>
+                        )}
+                        {detail.mentor_status !== "rejected" && (
+                          <button
+                            type="button"
+                            className={action}
+                            disabled={statusSaving}
+                            onClick={() =>
+                              void changeMentorStatus(detail.id, "rejected")
+                            }
+                          >
+                            {detail.mentor_status === "approved"
+                              ? "Revoke mentor access"
+                              : "Reject"}
+                          </button>
+                        )}
+                      </div>
+                      {statusError && (
+                        <p role="alert" className="mt-2 text-xs text-red-700">
+                          {statusError}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </>
               )
             )}

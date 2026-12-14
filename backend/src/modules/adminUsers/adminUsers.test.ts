@@ -7,6 +7,7 @@ import { adminUsersRoutes } from "./adminUsers.routes.js";
 import { adminUsersRepository } from "./adminUsers.repository.js";
 import { adminUsersService, usersFilter } from "./adminUsers.service.js";
 import { authService } from "../../services/auth.service.js";
+import { auditService } from "../security/audit.service.js";
 import { tokenUtils } from "../../utils/token.js";
 import { errorHandler } from "../../middleware/errorHandler.js";
 import { pool } from "../../config/database.js";
@@ -46,7 +47,14 @@ test("Admin users API authorization, privacy, filtering, details and pagination"
   const oldAuth = authService.getCurrentUser,
     oldList = adminUsersRepository.list,
     oldDetail = adminUsersRepository.detail,
+    oldSetStatus = adminUsersRepository.setMentorStatus,
+    oldAudit = auditService.record,
     oldVerify = tokenUtils.verify;
+  const audited: string[] = [];
+  auditService.record = async (input) => {
+    audited.push(input.action);
+    return true;
+  };
   const fixtureSecret = "admin-users-tests-only-secret-never-used-by-the-app";
   tokenUtils.verify = (token) =>
     jwt.verify(token, fixtureSecret) as ReturnType<typeof oldVerify>;
@@ -78,7 +86,14 @@ test("Admin users API authorization, privacy, filtering, details and pagination"
   };
   adminUsersRepository.detail = async (id) =>
     records.find((row) => row.id === id) ?? null;
+  const statusUpdates: Array<{ id: string; status: string }> = [];
+  adminUsersRepository.setMentorStatus = async (id, status) => {
+    statusUpdates.push({ id, status });
+    const row = records.find((r) => r.id === id && r.role === "mentor");
+    return row ? { id: row.id, mentor_status: status } : null;
+  };
   const app = express();
+  app.use(express.json());
   app.use("/api/admin/users", adminUsersRoutes);
   app.use(errorHandler);
   const server = app.listen(0, "127.0.0.1");
@@ -120,6 +135,7 @@ test("Admin users API authorization, privacy, filtering, details and pagination"
           students: 8,
           mentors: 8,
           admins: 9,
+          pending_mentors: 0,
         });
         assert.deepEqual(
           Object.keys(body.data.items[0]).sort(),
@@ -128,6 +144,7 @@ test("Admin users API authorization, privacy, filtering, details and pagination"
             "full_name",
             "email",
             "role",
+            "mentor_status",
             "created_at",
             "profile_completed",
             "last_login_at",
@@ -194,6 +211,54 @@ test("Admin users API authorization, privacy, filtering, details and pagination"
       ])
         assert.equal((await get(suffix)).status, 400);
     });
+    const patchStatus = (id: string, body: unknown, user = users[0]) =>
+      fetch(`${base}/${id}/mentor-status`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt.sign({ userId: user.id, role: user.role }, fixtureSecret, { expiresIn: "1m" })}`,
+        },
+        body: JSON.stringify(body),
+      });
+    const mentorRecord = records.find((r) => r.role === "mentor")!;
+    const studentRecord = records.find((r) => r.role === "student")!;
+    await t.test("Admin approves and rejects a mentor", async () => {
+      const approved = await patchStatus(mentorRecord.id, {
+        status: "approved",
+      });
+      assert.equal(approved.status, 200);
+      assert.equal((await approved.json()).data.mentor_status, "approved");
+      const rejected = await patchStatus(mentorRecord.id, {
+        status: "rejected",
+      });
+      assert.equal((await rejected.json()).data.mentor_status, "rejected");
+      assert.deepEqual(audited.slice(-2), ["mentor_approved", "mentor_rejected"]);
+    });
+    await t.test("mentor status changes are validated", async () => {
+      assert.equal(
+        (await patchStatus(mentorRecord.id, { status: "pending" })).status,
+        400,
+      );
+      assert.equal((await patchStatus(mentorRecord.id, {})).status, 400);
+      assert.equal(
+        (await patchStatus(studentRecord.id, { status: "approved" })).status,
+        404,
+      );
+    });
+    await t.test("only Admin can change mentor status", async () => {
+      const before = statusUpdates.length;
+      for (const user of users.slice(1))
+        assert.equal(
+          (await patchStatus(mentorRecord.id, { status: "approved" }, user))
+            .status,
+          403,
+        );
+      assert.equal(statusUpdates.length, before);
+    });
+    await t.test("pending mentor filter is validated", async () => {
+      assert.equal((await get("?mentorStatus=pending")).status, 200);
+      assert.equal((await get("?mentorStatus=owner")).status, 400);
+    });
     await t.test("service also enforces Admin access", async () => {
       await assert.rejects(
         adminUsersService.list({}, users[1]),
@@ -212,6 +277,8 @@ test("Admin users API authorization, privacy, filtering, details and pagination"
     authService.getCurrentUser = oldAuth;
     adminUsersRepository.list = oldList;
     adminUsersRepository.detail = oldDetail;
+    adminUsersRepository.setMentorStatus = oldSetStatus;
+    auditService.record = oldAudit;
     tokenUtils.verify = oldVerify;
   }
 });
@@ -247,7 +314,12 @@ test("repository SQL selects only allowlisted fields and binds search/filter/pag
         sort: "oldest",
       }),
     );
-    assert.deepEqual(queries[1].params, ["mentor", "%50\\%\\_\\\\%", 20, 40]);
+    assert.deepEqual(queries[1].params, ["mentor", "%50\\%\\_\\\\%", null, 20, 40]);
+    await adminUsersRepository.list(
+      usersFilter({ role: "mentor", mentorStatus: "pending" }),
+    );
+    assert.deepEqual(queries[3].params, ["mentor", "%%", "pending", 20, 0]);
+    assert.match(queries[3].sql, /u\.mentor_status=\$3/);
     assert.match(queries[1].sql, /ORDER BY u.created_at ASC,u.id ASC/);
     assert.ok(
       queries.every(
@@ -259,7 +331,10 @@ test("repository SQL selects only allowlisted fields and binds search/filter/pag
     );
     assert.match(queries[1].sql, /a.action='login_success'/);
     await adminUsersRepository.detail(records[0].id);
-    assert.deepEqual(queries[2].params, [records[0].id]);
+    assert.deepEqual(queries[4].params, [records[0].id]);
+    await adminUsersRepository.setMentorStatus(records[2].id, "approved");
+    assert.deepEqual(queries[5].params, [records[2].id, "approved"]);
+    assert.match(queries[5].sql, /WHERE id=\$1 AND role='mentor'/);
     assert.throws(() => usersFilter({ limit: "1000" }));
     assert.throws(() => usersFilter({ role: ["student"] }));
   } finally {
