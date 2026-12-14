@@ -7,6 +7,8 @@ Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for a
 | `graphify/GRAPH_REPORT.md` | The architecture on one page: main parts, the most connected files, surprising links. **Agents: read this first, before opening code.** |
 | `graphify/graph.json` | The full code graph (1,234 nodes, 3,222 edges). Built from commit `c02f307`, code only, no AI service was used. |
 | `PLAN.md` | Draft plan: what to improve (every angle), who does what, and ideas to win the challenge. A proposal to discuss, not a decision. |
+| `MUSEUM-PLAN.md` | Genti's final plan for the UMIB Campus Museum: 3D campus outside, normal website inside. Merges Tringa's, Flutura's and Genti's ideas, with tools, timeline, roles, budget and a voting table. |
+| `NOTES-2026-12-14.md` | Notes from 14 Dec: how the museum idea grew, what each plan is best at, what to do and not do, facts checked, open questions. |
 
 ## Using the graph
 
