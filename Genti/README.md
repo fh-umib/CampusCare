@@ -1,0 +1,38 @@
+# Genti's folder — map of the code and the team plan
+
+Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for any coding agent (Claude, Codex, Copilot) working on CampusCare. Nothing here is used by the app; it is safe to read, copy or delete.
+
+| File | What it is |
+| --- | --- |
+| `graphify/GRAPH_REPORT.md` | The architecture on one page: main parts, the most connected files, surprising links. **Agents: read this first, before opening code.** |
+| `graphify/graph.json` | The full code graph (1,234 nodes, 3,222 edges). Built from commit `c02f307`, code only, no AI service was used. |
+| `PLAN.md` | Draft plan: what to improve (every angle), who does what, and ideas to win the challenge. A proposal to discuss, not a decision. |
+
+## Using the graph
+
+The graph tells you which files depend on what, so you open only the files that matter.
+
+1. Read `graphify/GRAPH_REPORT.md` (about 14 KB).
+2. Ask the graph, using **real names from the code** (`AppError`, `useAuth`, `AppRoutes`), not plain sentences:
+
+```bash
+graphify explain "AppError" --graph Genti/graphify/graph.json
+graphify path "LoginPage" "AuthContext" --graph Genti/graphify/graph.json
+graphify query "useAuth" --graph Genti/graphify/graph.json
+```
+
+3. Open only the files it points to (`file:line` is in the output).
+
+The graph is a snapshot. After pulling new code, check `git rev-parse --short HEAD` against the commit in the report; if they differ it may be stale. Refresh it from the repo root:
+
+```bash
+graphify extract . --code-only --no-viz
+graphify cluster-only . --no-viz
+cp graphify-out/GRAPH_REPORT.md graphify-out/graph.json Genti/graphify/
+```
+
+Always use `--code-only`. Without it, Graphify sends docs and images to an outside AI service. Do not run `graphify install` or any `graphify hook install`: they change global settings and git hooks. Graphify is `graphifyy` on PyPI (Apache-2.0, from `Graphify-Labs/graphify`).
+
+## Running the project
+
+See the root `README.md`. It needs Node, PostgreSQL, `backend/.env` and `frontend/.env` (copy from the `.env.example` files, never commit the real ones). Demo seed: `npm run migrate` then `npm run seed` inside `backend/`.
