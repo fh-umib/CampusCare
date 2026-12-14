@@ -132,6 +132,26 @@ Inspiration: the video "How to Build a Walkable 3D City with Claude Code and Ble
 | 8. Show it | The model, tap on buildings, camera flights | **Three.js** + **React Three Fiber** + **drei** | |
 | 9. Fallback | The same flights as short MP4 videos and one still image | Blender render | |
 
+**From the written guide** (gizmo-labs.com/guides/claude-code-blender-city, read 14 Dec 2026). It describes the pipeline, it does not publish the code, and it stops at Blender renders (no web viewer). What we copy:
+
+- **One config file** for the place: an anchor point (latitude, longitude) and a box around the campus. 1 Blender unit = 1 metre, Z up.
+- **Stages as commands** (the guide uses a Makefile: fetch → ground → process → preview → scene), so anyone in the team can rebuild the model with one command.
+- **Blender run headless by a Python script** (`blender --background --python build_scene.py`), no clicking.
+- **Heights in this order:** OSM `height` tag → `building:levels` × floor height → our own measurement from photos. (The guide estimates from nearby buildings; for a campus we can just count the floors.)
+- **A quick 2D plot of the map before building in 3D**, to catch missing or wrong buildings early.
+- **Instances for repeated things** (trees, lamps) to keep the file small.
+- **Free CC0 assets** from Poly Haven (sky, textures, trees). CC0 means free to use, no credit needed.
+- **Named camera positions** in the config; we turn them into the camera flights on the website.
+
+What we skip from the guide:
+
+- **The satellite photo layer.** The guide itself says it has no licence to sell that imagery and uses it only for teaching. We don't use it.
+- **City-scale tricks** (regional OSM downloads with osmium, 500 m tiles, two detail zones): a campus is a few hundred metres, so a single Overpass query is enough.
+- **4K film-quality renders** (minutes per frame): we need a light `.glb` for phones, plus short fallback videos.
+- **Their paid build service.** Not needed.
+
+What we add that the guide does not have: export to compressed `.glb`, the Three.js / React Three Fiber viewer, tappable buildings, camera flights and the fade into the website.
+
 **Not to do from the video:**
 
 - **Satellite photo as the ground texture.** The video uses Esri / Maxar imagery. Their terms for reuse on a public website are not checked; Google's are not allowed (see below). We use stylised colours instead. If we want a photo look later, we check the Esri terms first.
