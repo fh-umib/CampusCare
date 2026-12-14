@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Salla: Projektet</title><link rel="stylesheet" href="style.css">
+<style>
+.layout { display: grid; grid-template-columns: 240px 1fr; gap: 22px; }
+.filters .card { padding: 16px; }
+.filters h3 { margin: 14px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--slate-500); }
+.chk { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 0; }
+.chk i { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--slate-400); display: inline-block; }
+.chk i.on { background: var(--teal); border-color: var(--teal); }
+.items { grid-template-columns: repeat(3, 1fr); }
+.item { padding: 12px; }
+.item .ph { height: 150px; margin-bottom: 12px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.avatars { display: flex; margin-top: 10px; }
+.avatars span { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #fff; }
+.avatars span:first-child { margin-left: 0; }
+</style></head><body>
+<div class="topbar">
+  <div class="brand"><div class="logo">CC</div>CampusCare <span class="pill teal">Muzeu Virtual</span></div>
+  <div class="nav"><span>Hyrja</span><span class="on">Sallat</span><span>Ecja 360°</span><span>Kampusi në numra</span><span>Rreth muzeut</span></div>
+  <div class="row"><span class="small muted">SQ · EN · SR</span><span class="btn">Hyr në CampusCare</span></div>
+</div>
+<div class="wrap">
+  <p class="small muted">Muzeu › Sallat › <b style="color:var(--slate-900)">Projektet e studentëve</b></p>
+  <div class="row between" style="margin:10px 0 20px">
+    <div><h1 style="font-size:28px">Projektet e studentëve</h1><p class="muted" style="margin-top:6px">38 projekte nga lëndët, hackathonet dhe punimet e diplomës. Çdo projekt e ka aprovuar kuratori dhe çdo emër shfaqet me pëlqimin e personit.</p></div>
+    <div class="row"><span class="btn">⌕ Kërko projekt</span><span class="btn primary">+ Dërgo projektin tënd</span></div>
+  </div>
+  <div class="layout">
+    <div class="filters"><div class="card">
+      <b>Filtro</b>
+      <h3>Viti akademik</h3>
+      <div class="chk"><i class="on"></i>2026/27</div><div class="chk"><i class="on"></i>2025/26</div><div class="chk"><i></i>2024/25</div>
+      <h3>Lloji</h3>
+      <div class="chk"><i class="on"></i>Hackathon</div><div class="chk"><i class="on"></i>Projekt lënde</div><div class="chk"><i></i>Punim diplome</div><div class="chk"><i></i>Projekt komunitar</div>
+      <h3>Teknologjia</h3>
+      <div class="tags"><span class="pill teal">React</span><span class="pill teal">Python</span><span class="pill">IoT</span><span class="pill">AI</span><span class="pill">Mobile</span><span class="pill">3D</span></div>
+      <h3>Ndikimi</h3>
+      <div class="chk"><i></i>Arsimi</div><div class="chk"><i></i>Mjedisi</div><div class="chk"><i></i>Përfshirja sociale</div>
+    </div></div>
+    <div class="grid items">
+      <div class="card item"><div class="ph g1"></div><div class="row between"><span class="pill amber">Hackathon UMIB 2026</span><span class="xs muted">🏆 Vendi 1</span></div><h3 style="margin-top:8px">CampusCare</h3><p class="small muted">Platformë për ndihmë anonime, mirëqenie dhe kampus.</p><div class="tags"><span class="pill">React</span><span class="pill">Node</span><span class="pill">PostgreSQL</span></div><div class="avatars"><span style="background:#0f766e">FH</span><span style="background:#0369a1">TH</span><span style="background:#7c3aed">GV</span><span style="background:#be123c">AN</span><span style="background:#ca8a04">GR</span></div></div>
+      <div class="card item"><div class="ph g5"></div><div class="row between"><span class="pill">Projekt komunitar</span><span class="xs muted">2025/26</span></div><h3 style="margin-top:8px">Sensorë për ajrin e Mitrovicës</h3><p class="small muted">Matje e ndotjes me sensorë të lirë dhe hartë publike.</p><div class="tags"><span class="pill">IoT</span><span class="pill">Python</span></div><div class="avatars"><span style="background:#065f46">A</span><span style="background:#0c4a6e">B</span><span style="background:#9a3412">E</span></div></div>
+      <div class="card item"><div class="ph g4"></div><div class="row between"><span class="pill">Punim diplome</span><span class="xs muted">2025/26</span></div><h3 style="margin-top:8px">Asistent AI për rregulloren</h3><p class="small muted">Përgjigje në shqip nga dokumentet zyrtare, me burim.</p><div class="tags"><span class="pill">AI</span><span class="pill">NLP</span></div><div class="avatars"><span style="background:#312e81">D</span></div></div>
+      <div class="card item"><div class="ph g3"></div><div class="row between"><span class="pill">Projekt lënde</span><span class="xs muted">2026/27</span></div><h3 style="margin-top:8px">Biblioteka digjitale</h3><p class="small muted">Katalog online i librave të fakultetit me rezervim.</p><div class="tags"><span class="pill">Mobile</span><span class="pill">Firebase</span></div><div class="avatars"><span style="background:#831843">L</span><span style="background:#3f3f46">M</span></div></div>
+      <div class="card item"><div class="ph g7"></div><div class="row between"><span class="pill amber">Hackathon 2025</span><span class="xs muted">🏆 Çmim i jurisë</span></div><h3 style="margin-top:8px">Autobusi i studentëve</h3><p class="small muted">Orari live i linjave nga fshatrat drejt kampusit.</p><div class="tags"><span class="pill">Maps</span><span class="pill">React</span></div><div class="avatars"><span style="background:#0369a1">R</span><span style="background:#0f766e">S</span><span style="background:#ca8a04">T</span></div></div>
+      <div class="card item"><div class="ph g2"></div><div class="row between"><span class="pill">Projekt lënde</span><span class="xs muted">2024/25</span></div><h3 style="margin-top:8px">Robot ndjekës i vijës</h3><p class="small muted">Model 3D i robotit, i shikueshëm edhe në AR.</p><div class="tags"><span class="pill">3D</span><span class="pill">Arduino</span></div><div class="avatars"><span style="background:#1e293b">U</span><span style="background:#a16207">V</span></div></div>
+    </div>
+  </div>
+</div>
+<div class="mock-tag">Mockup · propozim dizajni · projektet janë shembuj</div>
+</body></html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Paneli i kuratorit</title><link rel="stylesheet" href="style.css">
+<style>
+body { padding-bottom: 0; }
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.sidebar { background: var(--slate-950); color: #cbd5e1; padding: 20px 14px; }
+.sidebar .grp { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #64748b; margin: 18px 10px 6px; font-weight: 800; }
+.sidebar .it { padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.sidebar .it.on { background: rgba(20,184,166,.18); color: #5eead4; }
+.main { padding: 26px 30px; }
+.kpis { grid-template-columns: repeat(4,1fr); margin: 18px 0; }
+.kpi { padding: 14px 16px; }
+.kpi b { font-size: 24px; display: block; }
+.cols { display: grid; grid-template-columns: 1fr 380px; gap: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate-500); padding: 10px 12px; background: var(--slate-50); }
+td { padding: 11px 12px; border-top: 1px solid var(--slate-100); vertical-align: middle; }
+tr.sel td { background: var(--teal-50); }
+.check { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--slate-200); font-size: 13px; }
+</style></head><body>
+<div class="app">
+  <div class="sidebar">
+    <div class="brand" style="color:#fff;padding:0 8px"><div class="logo">CC</div>CampusCare</div>
+    <div class="grp">Kuratori</div><div class="it on">Radha e shqyrtimit</div><div class="it">Sallat dhe ekspozitat</div><div class="it">Ecja 360° dhe pikat</div><div class="it">Raportimet</div><div class="it">Statistikat e vizitave</div>
+    <div class="grp">Admin</div><div class="it">Registered Users</div><div class="it">Audit logs</div>
+  </div>
+  <div class="main">
+    <div class="row between"><div><div class="eyebrow">Muzeu Virtual · Kuratori</div><h1 style="font-size:26px;margin-top:6px">Radha e shqyrtimit</h1></div><span class="btn primary">+ Eksponat i ri (arkiva)</span></div>
+    <div class="grid kpis">
+      <div class="card kpi"><span class="small muted">Presin shqyrtim</span><b>6</b></div>
+      <div class="card kpi"><span class="small muted">Presin pëlqimet e ekipit</span><b>3</b></div>
+      <div class="card kpi"><span class="small muted">Raportime të hapura</span><b>1</b></div>
+      <div class="card kpi"><span class="small muted">Vizita këtë javë</span><b>1,284</b></div>
+    </div>
+    <div class="cols">
+      <div class="card" style="overflow:hidden">
+        <table>
+          <tr><th>Eksponati</th><th>Salla</th><th>Dërguar</th><th>Pëlqimet</th><th>Statusi</th></tr>
+          <tr class="sel"><td><b>CampusCare</b></td><td>Projektet</td><td>sot</td><td><span class="pill teal">5/5</span></td><td><span class="pill amber">Për shqyrtim</span></td></tr>
+          <tr><td><b>Biblioteka digjitale</b></td><td>Projektet</td><td>dje</td><td><span class="pill teal">2/2</span></td><td><span class="pill amber">Për shqyrtim</span></td></tr>
+          <tr><td><b>Fotot e gjeneratës 2012</b></td><td>Historia</td><td>2 ditë</td><td><span class="pill">leje e fakultetit ✓</span></td><td><span class="pill amber">Për shqyrtim</span></td></tr>
+          <tr><td><b>Robot ndjekës i vijës</b></td><td>Projektet</td><td>3 ditë</td><td><span class="pill amber">1/2</span></td><td><span class="pill">Pret pëlqimin</span></td></tr>
+          <tr><td><b>Intervistë me alumni</b></td><td>Alumni</td><td>4 ditë</td><td><span class="pill teal">1/1</span></td><td><span class="pill sky">Kthyer me komente</span></td></tr>
+          <tr><td><b>Postim i raportuar</b></td><td>Muri i krijimeve</td><td>5 ditë</td><td>–</td><td><span class="pill rose">Raportim · afati 48h</span></td></tr>
+        </table>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Kontrolli para publikimit · CampusCare</h3>
+        <div class="check"><span>Të gjithë anëtarët janë përgjigjur</span><b style="color:var(--teal)">✓</b></div>
+        <div class="check"><span>Teksti alternativ për çdo imazh</span><b style="color:var(--teal)">✓</b></div>
+        <div class="check"><span>Licenca e zgjedhur (CC BY-NC 4.0)</span><b style="color:var(--teal)">✓</b></div>
+        <div class="check"><span>Pa të dhëna personale në imazhe</span><b style="color:var(--teal)">✓</b></div>
+        <div class="check"><span>Përmbajtje e përshtatshme</span><b style="color:var(--slate-400)">?</b></div>
+        <div class="check" style="border:0"><span>Përkthimi EN / SR</span><span class="xs muted">opsional</span></div>
+        <div class="field" style="margin-top:12px"><div style="border:1px solid var(--slate-200);border-radius:12px;padding:10px;font-size:13px;color:var(--slate-400);height:70px">Koment për ekipin (opsional)…</div></div>
+        <div class="row" style="margin-top:12px"><span class="btn">Kthe me komente</span><span class="btn primary" style="flex:1">Publiko në muze</span></div>
+        <p class="xs muted" style="margin-top:10px">Çdo vendim ruhet në audit log.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mock-tag">Mockup · paneli i kuratorit brenda CampusCare</div>
+</body></html>

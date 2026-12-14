@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Ekrani në holl</title><link rel="stylesheet" href="style.css">
+<style>
+body { background: #1e293b; display: grid; place-items: center; height: 100vh; }
+.tv { width: 1240px; background: #000; border-radius: 18px; padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.scr { background: var(--slate-950); color: #fff; border-radius: 8px; aspect-ratio: 16/9; padding: 40px 48px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; position: relative; overflow: hidden; }
+.scr::before { content: ""; position: absolute; left: -120px; bottom: -160px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(20,184,166,.35), transparent 65%); }
+.big .ph { height: 330px; }
+.nums { display: grid; gap: 14px; }
+.nums > div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 18px; }
+.nums > div b { font-size: 42px; display: block; letter-spacing: -.02em; }
+.nums > div span { color: #94a3b8; font-size: 14px; }
+.dots { display: flex; gap: 8px; margin-top: 16px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.25); }
+.dots i.on { background: #2dd4bf; width: 28px; border-radius: 99px; }
+.stand { width: 260px; height: 40px; margin: 0 auto; background: linear-gradient(#0f172a,#020617); border-radius: 0 0 14px 14px; }
+</style></head><body>
+<div>
+<div class="tv"><div class="scr">
+  <div class="big" style="position:relative">
+    <div class="eyebrow" style="color:#5eead4">Muzeu Virtual · Eksponati i ditës</div>
+    <h1 style="font-size:44px;margin:10px 0 16px">Sensorë për ajrin e Mitrovicës</h1>
+    <div class="ph g5"></div>
+    <p style="color:#cbd5e1;font-size:17px;margin-top:14px">Projekt komunitar 2025/26 · 3 studentë · matje çdo 10 minuta në 6 lagje</p>
+    <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+  <div style="position:relative">
+    <div class="eyebrow" style="color:#5eead4">Kampusi në numra · sot</div>
+    <div class="nums" style="margin-top:12px">
+      <div><b>9 orë</b><span>koha mesatare deri te përgjigjja e mentorit</span></div>
+      <div><b>27</b><span>projekte të reja në muze këtë semestër</span></div>
+      <div style="display:flex;align-items:center;gap:18px"><div class="qr" style="width:96px;height:96px;flex:none"></div><span style="color:#e2e8f0;font-size:16px">Skano dhe vizito muzeun në telefon, ose dërgo projektin tënd</span></div>
+    </div>
+  </div>
+</div></div>
+<div class="stand"></div>
+</div>
+<div class="mock-tag">Mockup · ekrani në hollin e fakultetit (modaliteti kiosk)</div>
+</body></html>
