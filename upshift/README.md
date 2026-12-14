@@ -12,12 +12,13 @@ Shkruar nga Tringa me një asistent AI, 14 dhjetor 2026. **Është propozim për
 | E premte 18 – e diel 20 dhjetor | Punëtoria në Universitetin "Isa Boletini" |
 | Pas punëtorisë | Ekipet më të mira: grant (deri **2,000 EUR** sipas UNICEF Kosovo) + rreth 3 muaj inkubim me mentor |
 
-Kontakt për pyetje: `qzhk@umib.net` (universiteti). Mosha e lejuar: **15–24 vjeç**, secili anëtar duhet me e kontrollu.
+Kontakt për pyetje: `qzhk@umib.net` (universiteti) dhe `kosovoupshift@gmail.com` (UPSHIFT, sipas Gentit). Mosha e lejuar: **15–24 vjeç**, secili anëtar duhet me e kontrollu.
 
 ## Skedarët
 
 | Skedari | Çka ka |
 | --- | --- |
+| [`00-plani-i-ekipit.md`](00-plani-i-ekipit.md) | **Fillo këtu.** Plani i përbashkët: vendimet, rolet, rregullat e punës, renditja, dhe problemet e sigurisë që mungonin |
 | [`01-gara-dhe-kerkesat.md`](01-gara-dhe-kerkesat.md) | Çka është UPSHIFT, fazat e punëtorisë, kriteret, çka duhet me dorëzu, burimet |
 | [`02-problemi-dhe-deshmite.md`](02-problemi-dhe-deshmite.md) | Problemi në një fjali, të dhëna nga studimet në Kosovë, pema e problemit, 5 pse, personat |
 | [`03-ndryshimet-ne-campuscare.md`](03-ndryshimet-ne-campuscare.md) | Çka me ndrru në kod, e kontrolluar në repo, me prioritet dhe përgjegjës |
