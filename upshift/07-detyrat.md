@@ -16,16 +16,16 @@ Shëno `[x]` kur kryhet. Rolet dhe vendimet janë te [00-plani-i-ekipit.md](00-p
 - [x] **Greza + Anila:** plotësoni formularin me tekstet nga [06](06-aplikimi-drafti.md) dhe dërgojeni (sipas Flutures, ekipi ka aplikuar; kontrolloni që fjalia e problemit përputhet me V1)
 - [ ] **Tringa:** mentorët e rinj presin aprovimin e adminit; mentorët shohin vetëm statistika të agreguara ([00](00-plani-i-ekipit.md), 3.2)
 - [ ] **Anila:** hap anketën në Google Forms ([04](04-anketa-dhe-intervistat.md)) dhe ndaje në grupet e studentëve
-- [ ] **Genti:** kontrollo që demo live punon dhe ka të dhëna demo të pastra
+- [ ] **Flutura:** kontrollo që demo live punon dhe ka të dhëna demo të pastra
 - [ ] **Tringa:** dërgo email te `qzhk@umib.net` me pyetjet nga [01](01-gara-dhe-kerkesat.md) (sa grante, kriteret, a lejohet kod ekzistues)
 
 ## 17 dhjetor (para punëtorisë)
 
 - [ ] **Anila:** cakto 3–5 intervista; pyet zyrën/këshillimin për kontaktin e krizës
-- [ ] **Flutura:** zgjidh bibliotekën i18n dhe përkthe ekranet e rrjedhës kryesore
+- [ ] **Genti:** zgjidh bibliotekën i18n dhe përkthe ekranet e rrjedhës kryesore
 - [ ] **Tringa:** branch `tringa/umib-email-signup`: regjistrim vetëm me domenin e UMIB + admin pa email në kod
 - [ ] **Tringa:** branch `tringa/rate-limit-helmet`: `express-rate-limit` + `helmet`, me teste
-- [ ] **Genti:** GitHub Actions (lint, build, teste backend)
+- [ ] **Flutura:** GitHub Actions (lint, build, teste backend)
 - [ ] **Tringa:** `GET /api/lost-found` vetëm me login + përditëso `docs/ROLE_PERMISSION_MATRIX.md` ([00](00-plani-i-ekipit.md), 3.3)
 - [ ] **Tringa:** fjalë kyçe krize në shqip te `ai.safety.ts`, me teste ([00](00-plani-i-ekipit.md), 3.4)
 - [ ] **Të gjithë:** testo anonimitetin me dy llogari (student + mentor)
@@ -38,8 +38,8 @@ Shëno `[x]` kur kryhet. Rolet dhe vendimet janë te [00-plani-i-ekipit.md](00-p
 
 ## Dita 2, e shtunë 19
 
-- [ ] Lidhja ExamStress → "A don me pyt anonim?" → Silent Help (Flutura + Tringa)
-- [ ] Kartela e krizës dhe ekrani i privatësisë (Tringa backend, Flutura UI, Anila tekstet)
+- [ ] Lidhja ExamStress → "A don me pyt anonim?" → Silent Help (Genti + Tringa)
+- [ ] Kartela e krizës dhe ekrani i privatësisë (Tringa backend, Genti UI, Anila tekstet)
 - [ ] Testim me 5 studentë në telefon, 2–3 rregullime
 - [ ] Drafti i deck-ut dhe buxhetit (Greza)
 

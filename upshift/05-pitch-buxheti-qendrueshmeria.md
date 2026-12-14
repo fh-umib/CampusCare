@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | 0:00–0:30 | Greza | **Momenti.** "Arta është 19 vjeç, viti i parë, udhëton çdo ditë nga fshati. Një javë para provimit nuk fle. Ka një pyetje, por ka turp me e pyt." |
 | 0:30–1:00 | Anila | **Problemi me numra.** Studimet në Kosovë: shumica e studentëve raportojnë ankth; pengesa kryesore është mosbesimi dhe turpi. Anketa jonë: X nga Y studentë të UMIB… (numrat tanë). Një citat. |
-| 1:00–2:00 | Flutura | **Demo live në telefon.** Rrjedha kryesore: stresi → "A don me pyt anonim?" → Silent Help → mentori përgjigjet. Në shqip. |
+| 1:00–2:00 | Genti | **Demo live në telefon.** Rrjedha kryesore: stresi → "A don me pyt anonim?" → Silent Help → mentori përgjigjet. Në shqip. |
 | 2:00–2:20 | Tringa | **Besimi.** Vetëm studentë të UMIB, anonimitet i vërtetë, rruga e krizës, nuk zëvendëson profesionistin. |
-| 2:20–2:45 | Genti | **Çka mësuam dhe ndryshuam** nga testimi (para/pas). Çka ekziston tashmë: platformë që punon, live. |
+| 2:20–2:45 | Flutura | **Çka mësuam dhe ndryshuam** nga testimi (para/pas). Çka ekziston tashmë: platformë që punon, live. |
 | 2:45–3:00 | Greza | **Kërkesa.** "Me grantin, një fakultet, një semestër, me [emri i mentorit/zyrës] si pronar. Matja: % e kërkesave të përgjigjura brenda 24 orësh." |
 
 Rezervë: video e demos (`video/`) nëse interneti bie. Provoje 3 herë me kohëmatës.

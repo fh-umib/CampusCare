@@ -16,15 +16,15 @@ Lista e detyrave me `[ ]` është vetëm te [`07-detyrat.md`](07-detyrat.md).
 | V1 | Fjalia e problemit | Dy opsione te [02](02-problemi-dhe-deshmite.md) | Opsioni 1 (stresi + turpi), sepse përputhet me Silent Help dhe me studimet. Duhet të jetë e njëjtë me atë që shkruam në aplikim. |
 | V2 | Rrjedha kryesore (hero flow) | Te Genti: (a) ndihmë anonime, (b) njoftime, (c) të dyja | "Nga stresi te ndihma brenda 24 orësh" ([03](03-ndryshimet-ne-campuscare.md), B.1). Përdor vetëm module që ekzistojnë. |
 | V3 | Moduli i ri "Announcements" | Genti e ka P1; Tringa thotë "pa module të reja para punëtorisë" | E kalojmë në **P2**. Nuk i shërben rrjedhës kryesore dhe merr kohë. |
-| V4 | Rolet | Tabela te Genti dhe te [03](03-ndryshimet-ne-campuscare.md) D | Si më poshtë (seksioni 2). Secili e konfirmon. |
+| V4 | Rolet | Tabela te Genti dhe te [03](03-ndryshimet-ne-campuscare.md) D | Si më poshtë (seksioni 2). Më 14 dhjetor Flutura dhe Genti i ndërruan rolet: Flutura tech lead, Genti frontend dhe UX. Secili e konfirmon. |
 | V5 | Kontakti me organizatorët | `qzhk@umib.net` (njoftimi i UMIB) dhe `kosovoupshift@gmail.com` (te Genti) | Pyetjet i dërgon Tringa te `qzhk@umib.net`, me kopje te tjetra. |
 
 ## 2. Rolet
 
 | Personi | Roli | Fusha e vet (vetëm ky person i ndryshon këto skedarë) |
 | --- | --- | --- |
-| **Genti** | Tech lead dhe integrimi | CI, deploy, review dhe merge i PR-ve, `Genti/graphify` |
-| **Flutura** | Frontend dhe UX | Rrjedha kryesore në UI, shqipja (i18n), mobile, të dhënat demo, demo live në pitch |
+| **Flutura** | Tech lead dhe integrimi | CI, deploy, review dhe merge i PR-ve, demo live në prodhim, siguria e llogarisë së adminit |
+| **Genti** | Frontend dhe UX | Rrjedha kryesore në UI, shqipja (i18n), mobile, të dhënat demo, demo në pitch, `Genti/graphify` |
 | **Tringa** | Backend, siguria, QA | Email `@umib.net`, admini pa email në kod, rate limit + helmet, rruga e krizës (backend), testet, rregullimet e seksionit 3 |
 | **Anila** | Hulumtimi dhe përmbajtja | Anketa, intervistat, tekstet në shqip |
 | **Greza** | Pitch dhe ndikimi | Deck-u, numrat e ndikimit, video rezervë, slajdi i qëndrueshmërisë |
@@ -74,7 +74,7 @@ Shtohen fjalë kyçe në shqip, me teste në `ai.test.ts`. I njëjti kontroll du
 
 1. **Asnjë push direkt në `main`.** Commit-i i parë i Gentit (`65b8c94`) shkoi direkt në `main`. Nuk prishi asgjë,
    por që të mos përsëritet, Flutura (admin i repo-s) e aktivizon mbrojtjen e degës `main`: PR i detyrueshëm me 1 review.
-2. Një degë për çdo detyrë, me emrin tënd: `flutura/i18n-hero-flow`, `tringa/umib-email-signup`, `genti/ci`.
+2. Një degë për çdo detyrë, me emrin tënd: `genti/i18n-hero-flow`, `tringa/umib-email-signup`, `flutura/ci`.
 3. Secili ndryshon vetëm skedarët e fushës së vet (seksioni 2). Kur duhet me prek skedarin e dikujt tjetër, shkruaji më parë.
 4. Para PR-së: `npm run lint`, `npm run build`, `npm test --workspace backend`.
 5. Asnjë `.env`, fjalëkalim ose e dhënë reale studentësh në repo. Repo është publik.

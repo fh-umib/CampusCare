@@ -86,8 +86,8 @@ CI në GitHub Actions (P1), ndarja e `OpportunitiesPage.tsx` dhe code splitting 
 
 | Ndryshimi | Kush |
 | --- | --- |
-| Rrjedha kryesore UI, shqipja, mobile | Flutura |
-| CI, deploy, integrimi, review | Genti |
+| Rrjedha kryesore UI, shqipja, mobile | Genti |
+| CI, deploy, integrimi, review | Flutura (tech lead) |
 | Email `@umib.net`, admin pa email në kod, rate limit, helmet, rruga e krizës (backend), teste | **Tringa** |
 | Tekstet shqip, anketa, intervistat | Anila |
 | Matjet e ndikimit për pitch, deck, video | Greza |
