@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Muzeu Virtual - Hyrja</title><link rel="stylesheet" href="style.css">
+<style>
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: stretch; }
+.hero-left { background: var(--slate-950); color: #fff; border-radius: 24px; padding: 34px; position: relative; overflow: hidden; }
+.hero-left::before { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(20,184,166,.45), transparent 65%); }
+.hero-left p { color: #cbd5e1; font-size: 15px; max-width: 520px; margin-top: 12px; }
+.stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 26px; }
+.stats div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 12px; }
+.stats b { font-size: 22px; display: block; }
+.stats span { font-size: 11px; color: #94a3b8; }
+.feature { display: grid; grid-template-rows: 1fr auto; }
+.rooms { grid-template-columns: repeat(4, 1fr); margin-top: 22px; }
+.room { padding: 12px; }
+.room .ph { height: 104px; margin-bottom: 10px; }
+.room h3 { font-size: 14px; }
+</style></head><body>
+<div class="topbar">
+  <div class="brand"><div class="logo">CC</div>CampusCare <span class="pill teal">Muzeu Virtual</span></div>
+  <div class="nav"><span class="on">Hyrja</span><span>Sallat</span><span>Ecja 360°</span><span>Kampusi në numra</span><span>Rreth muzeut</span></div>
+  <div class="row"><span class="small muted">SQ · EN · SR</span><span class="btn">Hyr në CampusCare</span></div>
+</div>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="eyebrow" style="color:#5eead4">Universiteti «Isa Boletini» · Mitrovicë</div>
+      <h1 style="margin-top:12px">Muzeu Virtual i<br>Departamentit</h1>
+      <p>Projektet, njerëzit dhe historia e departamentit tonë, të hapura për këdo. Çdo semestër rritet me punën e studentëve.</p>
+      <div class="row" style="margin-top:20px"><span class="btn primary">Hyr në muze →</span><span class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Ecja virtuale 360°</span></div>
+      <div class="stats">
+        <div><b>84</b><span>eksponate</span></div>
+        <div><b>8</b><span>salla</span></div>
+        <div><b>52</b><span>studentë ekspozues</span></div>
+        <div><b>3</b><span>ekspozita semestrale</span></div>
+      </div>
+    </div>
+    <div class="card feature" style="padding:14px">
+      <div class="ph g1" style="min-height:220px"></div>
+      <div style="padding:12px 4px 2px">
+        <div class="row between"><span class="pill amber">Ekspozita e semestrit</span><span class="xs muted">Dhjetor 2026 – Shkurt 2027</span></div>
+        <h2 style="margin-top:8px">Si u ndërtua CampusCare</h2>
+        <p class="small muted" style="margin-top:4px">Nga ideja te platforma: skicat, versionet, ekipi dhe çka na mësuan studentët në anketë.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row between" style="margin-top:28px"><h2>Sallat e muzeut</h2><span class="small muted">Skano kodin QR në kampus për me hap sallën e asaj hapësire</span></div>
+  <div class="grid rooms">
+    <div class="card room"><div class="ph g1"></div><h3>Projektet e studentëve</h3><p class="xs muted">38 projekte · nga Hackathons & Events</p></div>
+    <div class="card room"><div class="ph g7"></div><h3>Ecja virtuale 360°</h3><p class="xs muted">Holli, K1–K6, laboratorët, biblioteka</p></div>
+    <div class="card room"><div class="ph g3"></div><h3>Historia e departamentit</h3><p class="xs muted">Foto dhe dokumente me zoom të thellë</p></div>
+    <div class="card room"><div class="ph g5"></div><h3>Harta e aftësive</h3><p class="xs muted">Nga SkillMap · vetëm të agreguara</p></div>
+    <div class="card room"><div class="ph g4"></div><h3>Kampusi që kujdeset</h3><p class="xs muted">Numrat e CampusCare këtë semestër</p></div>
+    <div class="card room"><div class="ph g2"></div><h3>Alumni</h3><p class="xs muted">Ku janë sot ish-studentët</p></div>
+    <div class="card room"><div class="ph g6"></div><h3>Muri i krijimeve</h3><p class="xs muted">Art, foto, dizajn nga studentët</p></div>
+    <div class="card room"><div class="ph g8"></div><h3>Arkiva e ekspozitave</h3><p class="xs muted">Ekspozitat e semestrave të kaluar</p></div>
+  </div>
+</div>
+<div class="mock-tag">Mockup · propozim dizajni · të dhëna shembull</div>
+</body></html>

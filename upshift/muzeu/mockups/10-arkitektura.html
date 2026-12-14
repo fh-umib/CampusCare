@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Arkitektura</title><link rel="stylesheet" href="style.css">
+<style>
+body { background: #fff; padding: 30px 36px; }
+.cols { display: grid; grid-template-columns: 1fr 70px 1.1fr 70px 1fr; align-items: stretch; margin-top: 20px; }
+.col { border-radius: 20px; padding: 16px; }
+.c1 { background: #fff1f2; border: 1.5px solid #fecdd3; }
+.c2 { background: var(--teal-50); border: 1.5px solid var(--teal-100); }
+.c3 { background: var(--sky-50); border: 1.5px solid #bae6fd; }
+.col h2 { font-size: 15px; margin-bottom: 4px; }
+.box { background: #fff; border: 1px solid var(--slate-200); border-radius: 12px; padding: 9px 11px; margin-top: 9px; font-size: 12.5px; }
+.box b { display: block; font-size: 13px; }
+.box code { font-family: Consolas, monospace; font-size: 11.5px; color: var(--slate-700); }
+.arrow { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; color: var(--slate-500); font-size: 11px; font-weight: 700; text-align: center; }
+.arrow i { font-style: normal; font-size: 30px; color: var(--slate-400); line-height: 1; }
+.wall { border: 2px dashed var(--rose); border-radius: 10px; padding: 8px; margin-top: 10px; font-size: 12px; color: var(--rose); font-weight: 700; text-align: center; background: #fff; }
+.bottom { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 18px; }
+.bottom .box { margin: 0; }
+</style></head><body>
+<div class="row between"><div><div class="eyebrow">Muzeu Virtual · Arkitektura dhe rrjedha e të dhënave</div><h1 style="font-size:26px;margin-top:6px">Nga CampusCare te muzeu publik: çka kalon dhe çka jo</h1></div><span class="pill dark">React + Express + PostgreSQL (ekzistuese)</span></div>
+<div class="cols">
+  <div class="col c1">
+    <h2>CampusCare · të dhëna private</h2><p class="xs muted">Kërkojnë login. Muzeu nuk i lexon kurrë direkt.</p>
+    <div class="box"><b>Silent Help, chat</b><code>help_requests, support_*</code></div>
+    <div class="box"><b>Stresi dhe humori</b><code>stress_records, mood_records</code></div>
+    <div class="box"><b>SkillMap</b><code>skills, student_skills</code></div>
+    <div class="box"><b>Hackathons &amp; Events</b><code>campus_events, event_teams</code></div>
+    <div class="box"><b>Kërkesat në kampus</b><code>(moduli i ri, plani 08)</code></div>
+    <div class="wall">Muri i privatësisë: asnjë rresht individual nuk kalon djathtas</div>
+  </div>
+  <div class="arrow"><i>➜</i>agregim<br>çdo natë<br>min. 10<br><br><i>➜</i>import me<br>pëlqim</div>
+  <div class="col c2">
+    <h2>Moduli <code>museum</code> (i ri)</h2><p class="xs muted">backend/src/modules/museum</p>
+    <div class="box"><b>museum_stats_snapshots</b>Vetëm numra të agreguar (p.sh. "124 studentë dinë Python")</div>
+    <div class="box"><b>museum_exhibits · museum_media</b>Eksponatet dhe media, statusi: draft → submitted → published</div>
+    <div class="box"><b>museum_credits</b>Pëlqimi i secilit person, i tërheqshëm</div>
+    <div class="box"><b>museum_rooms · museum_hotspots</b>Sallat dhe pikat në panorama 360°</div>
+    <div class="box"><b>Ngarkimi i sigurt</b>sharp: ri-kodim, heq EXIF/GPS, krijon pllakat e zoom-it</div>
+    <div class="box"><b>Kuratori</b>Shqyrton, publikon, kthen me komente · audit log</div>
+  </div>
+  <div class="arrow"><i>➜</i>vetëm<br>"published"<br><br><i>➜</i>API publike<br>pa login</div>
+  <div class="col c3">
+    <h2>Muzeu publik · për këdo</h2><p class="xs muted">/muzeu · pa login · cache</p>
+    <div class="box"><b>Faqja e hyrjes dhe sallat</b>React, rruga publike</div>
+    <div class="box"><b>Zoom i thellë</b>OpenSeadragon + pllaka Deep Zoom / IIIF</div>
+    <div class="box"><b>Ecja 360°</b>Pannellum me pika të klikueshme</div>
+    <div class="box"><b>Objekte 3D</b>&lt;model-viewer&gt; (glTF/GLB, AR)</div>
+    <div class="box"><b>Kode QR në kampus</b>Hapin sallën e hapësirës</div>
+    <div class="box"><b>Ekrani në holl</b>PWA në modalitet kiosk, punon offline</div>
+  </div>
+</div>
+<div class="bottom">
+  <div class="box"><b>Media</b>Ruajtje objektesh (S3-compatible) + CDN; jo në databazë</div>
+  <div class="box"><b>Gjuhët</b>Shqip · English · Srpski (i18n)</div>
+  <div class="box"><b>Statistikat e vizitave</b><code>museum_views</code>: pa IP, pa cookie gjurmuese</div>
+  <div class="box"><b>Rolet</b>vizitor · student · kurator · admin</div>
+</div>
+<div class="mock-tag">Diagram · propozim arkitekture</div>
+</body></html>

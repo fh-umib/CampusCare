@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Dërgo projektin</title><link rel="stylesheet" href="style.css">
+<style>
+body { padding-bottom: 0; }
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.sidebar { background: var(--slate-950); color: #cbd5e1; padding: 20px 14px; }
+.sidebar .grp { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #64748b; margin: 18px 10px 6px; font-weight: 800; }
+.sidebar .it { padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.sidebar .it.on { background: rgba(20,184,166,.18); color: #5eead4; }
+.main { padding: 26px 30px; }
+.steps { display: flex; gap: 8px; margin: 16px 0 20px; }
+.steps span { flex: 1; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--slate-200); font-size: 12px; font-weight: 700; color: var(--slate-500); }
+.steps span.done { background: var(--teal-50); border-color: var(--teal-100); color: var(--teal-800); }
+.steps span.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+.cols { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 6px; }
+.input { border: 1px solid var(--slate-200); border-radius: 12px; padding: 10px 12px; background: #fff; font-size: 13px; }
+.drop { border: 2px dashed var(--slate-200); border-radius: 14px; padding: 18px; display: flex; gap: 10px; align-items: center; }
+.drop .ph { width: 70px; height: 52px; flex: none; }
+.member { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--slate-100); font-size: 13px; }
+.radio { display: flex; gap: 8px; }
+.radio span { border: 1px solid var(--slate-200); border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600; }
+.radio span.on { border-color: var(--teal); background: var(--teal-50); color: var(--teal-800); }
+</style></head><body>
+<div class="app">
+  <div class="sidebar">
+    <div class="brand" style="color:#fff;padding:0 8px"><div class="logo">CC</div>CampusCare</div>
+    <div class="grp">Ndihma</div><div class="it">Silent Help</div><div class="it">ExamStress</div><div class="it">AI Study Assistant</div>
+    <div class="grp">Kampusi</div><div class="it">Kërkesat në kampus</div><div class="it">Lost &amp; Found</div>
+    <div class="grp">Komuniteti</div><div class="it">SkillMap</div><div class="it">Hackathons &amp; Events</div><div class="it on">Muzeu · Projektet e mia</div>
+  </div>
+  <div class="main">
+    <p class="small muted">Komuniteti › Muzeu › <b style="color:var(--slate-900)">Dërgo projektin në muze</b></p>
+    <h1 style="font-size:26px;margin-top:8px">Dërgo projektin në muze</h1>
+    <div class="steps"><span class="done">1 · Projekti</span><span class="done">2 · Media</span><span class="on">3 · Ekipi dhe pëlqimet</span><span>4 · Licenca</span><span>5 · Dërgo te kuratori</span></div>
+    <div class="cols">
+      <div>
+        <div class="card" style="padding:18px">
+          <div class="row between"><h3>Projekti</h3><span class="pill teal">Importuar nga Hackathons &amp; Events</span></div>
+          <div class="field" style="margin-top:12px"><label>Titulli</label><div class="input">CampusCare</div></div>
+          <div class="field"><label>Përshkrimi i shkurtër (max. 280 shkronja)</label><div class="input" style="height:64px">Platformë ku studentët kërkojnë ndihmë anonime, gjejnë mentorë dhe ndjekin stresin para provimeve.</div></div>
+          <div class="field"><label>Media e ngarkuar</label><div class="drop"><div class="ph g1"></div><div class="ph g4"></div><div class="ph g5"></div><div class="small muted">3 imazhe · teksti alternativ ✓ · të dhënat GPS u hoqën ✓</div></div></div>
+        </div>
+        <div class="card" style="padding:18px;margin-top:16px">
+          <h3>Ekipi dhe pëlqimet</h3>
+          <p class="small muted" style="margin-top:4px">Secili anëtar merr njoftim dhe zgjedh vetë si shfaqet. Projekti publikohet vetëm kur të gjithë janë përgjigjur.</p>
+          <div class="member"><b>Flutura H.</b><span class="pill teal">✓ Me emër të plotë</span></div>
+          <div class="member"><b>Tringa H.</b><span class="pill teal">✓ Me emër të plotë</span></div>
+          <div class="member"><b>Gentian V.</b><span class="pill teal">✓ Me emër të plotë</span></div>
+          <div class="member"><b>Anëtari 4</b><span class="pill">✓ Pa emër ("anëtar i ekipit")</span></div>
+          <div class="member" style="border:0"><b>Anëtari 5</b><span class="pill amber">⏳ Pret përgjigjen</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="padding:18px">
+          <h3>Si do të shfaqet emri yt?</h3>
+          <div class="radio" style="margin-top:10px;flex-direction:column"><span class="on">● Me emër të plotë</span><span>○ Vetëm emri dhe iniciali</span><span>○ Pa emër</span></div>
+          <p class="xs muted" style="margin-top:10px">Mund ta ndryshosh ose ta tërheqësh kurdo te "Projektet e mia". Ndryshimi zbatohet brenda 48 orësh.</p>
+        </div>
+        <div class="note" style="margin-top:14px">Muzeu nuk merr kurrë të dhëna nga stresi, humori, Silent Help apo chat-i. Shfaqet vetëm ajo që e dërgon ti.</div>
+        <div class="row" style="margin-top:16px"><span class="btn">Ruaje si draft</span><span class="btn primary" style="flex:1">Vazhdo te licenca →</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mock-tag">Mockup · brenda CampusCare (për studentët e kyçur)</div>
+</body></html>

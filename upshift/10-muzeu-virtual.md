@@ -4,6 +4,8 @@ Propozim nga Tringa (me asistent AI), 14 dhjetor 2026, për diskutim me ekipin. 
 
 **Frymëzimi:** [kontinuum.biz](https://kontinuum.biz) është galeria online e një piktori, me katalog veprash dhe imazhe me zoom të thellë. Na shërben vetëm si **shembull** se si duket një ekspozitë online e pastër dhe cilësore. Muzeu ynë është projekt **i ri**, për kampusin tonë, dhe ka shumë më tepër: ecje virtuale, projekte studentësh, të dhëna nga CampusCare dhe pika fizike në fakultet.
 
+> **Paketa e detajuar është te [`muzeu/`](muzeu/README.md):** imazhet e dizajnit (10 ekrane), hulumtimi, dizajni teknik me tabela dhe API, financuesit e hulumtuar dhe plani i realizimit hap pas hapi.
+
 ---
 
 ## 1. Përmbledhja në një faqe

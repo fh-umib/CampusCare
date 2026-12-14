@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Celulari pas QR</title><link rel="stylesheet" href="style.css">
+<style>
+body { background: #e2e8f0; display: flex; gap: 40px; justify-content: center; align-items: center; height: 100vh; }
+.phone { width: 340px; height: 700px; background: #0f172a; border-radius: 44px; padding: 12px; box-shadow: 0 30px 60px rgba(15,23,42,.35); }
+.screen { background: var(--slate-50); border-radius: 34px; height: 100%; overflow: hidden; position: relative; }
+.status { display: flex; justify-content: space-between; padding: 12px 22px 6px; font-size: 12px; font-weight: 700; }
+.sbar { background: #fff; border-bottom: 1px solid var(--slate-200); padding: 8px 16px 12px; }
+.in { padding: 14px; }
+.big .ph { height: 170px; }
+.tab { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--slate-200); display: flex; justify-content: space-around; padding: 10px 0 18px; font-size: 11px; font-weight: 700; color: var(--slate-500); }
+.tab .on { color: var(--teal); }
+.list .row { padding: 10px; }
+.list .ph { width: 54px; height: 54px; flex: none; }
+.side { max-width: 360px; }
+.door { background: #fff; border-radius: 18px; padding: 20px; border: 1px solid var(--slate-200); text-align: center; }
+.door .qr { width: 130px; height: 130px; margin: 14px auto; }
+</style></head><body>
+<div class="side">
+  <div class="door">
+    <div class="eyebrow">Ngjitur në derën e K1</div>
+    <h2 style="margin-top:8px">K1 · Laboratori i programimit</h2>
+    <div class="qr"></div>
+    <p class="small muted">Skano për me pa projektet që u bënë këtu, ose për me thirr portierin</p>
+  </div>
+  <p class="small muted" style="margin-top:14px">I njëjti kod QR hap dy gjëra: <b>sallën e muzeut</b> për këtë hapësirë dhe butonin <b>"Thirr për kabinetin"</b> (kërkesat në kampus, plani 08).</p>
+</div>
+<div class="phone"><div class="screen">
+  <div class="status"><span>10:42</span><span>●●● 5G ▮</span></div>
+  <div class="sbar"><div class="row between"><div class="brand" style="font-size:14px"><div class="logo" style="width:28px;height:28px;font-size:11px">CC</div>Muzeu Virtual</div><span class="pill teal">K1</span></div></div>
+  <div class="in">
+    <div class="card big" style="padding:10px"><div class="ph g1"></div><div style="padding:10px 4px 4px"><span class="pill amber">Ke skanuar K1</span><h3 style="margin-top:8px;font-size:17px">Laboratori i programimit</h3><p class="small muted">12 projekte të ekspozuara u bënë në këtë kabinet.</p></div></div>
+    <div class="row" style="margin:12px 0"><span class="btn primary" style="flex:1">Ecja 360° e K1</span><span class="btn" style="flex:1">🔑 Thirr portierin</span></div>
+    <b class="small">Projektet nga K1</b>
+    <div class="card list" style="margin-top:8px">
+      <div class="row"><div class="ph g1"></div><div><b class="small">CampusCare</b><div class="xs muted">Hackathon 2026 · Vendi 1</div></div></div>
+      <div class="row" style="border-top:1px solid var(--slate-100)"><div class="ph g7"></div><div><b class="small">Autobusi i studentëve</b><div class="xs muted">Hackathon 2025</div></div></div>
+      <div class="row" style="border-top:1px solid var(--slate-100)"><div class="ph g4"></div><div><b class="small">Asistent AI për rregulloren</b><div class="xs muted">Punim diplome</div></div></div>
+    </div>
+  </div>
+  <div class="tab"><span class="on">Muzeu</span><span>Sallat</span><span>360°</span><span>Numrat</span></div>
+</div></div>
+<div class="mock-tag">Mockup · pamja në celular pas skanimit të QR-së</div>
+</body></html>

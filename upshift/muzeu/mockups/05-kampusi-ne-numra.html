@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Kampusi në numra</title><link rel="stylesheet" href="style.css">
+<style>
+.kpis { grid-template-columns: repeat(4,1fr); }
+.kpi { padding: 18px; }
+.kpi b { font-size: 30px; display: block; margin-top: 6px; letter-spacing: -.02em; }
+.two { grid-template-columns: 1.2fr 1fr; margin-top: 16px; }
+.panel { padding: 20px; }
+.skill { display: grid; grid-template-columns: 120px 1fr 44px; gap: 10px; align-items: center; margin: 9px 0; font-size: 13px; }
+.chart { display: flex; align-items: flex-end; gap: 14px; height: 190px; margin-top: 16px; border-bottom: 1px solid var(--slate-200); padding: 0 6px; }
+.chart div { flex: 1; background: linear-gradient(180deg,#14b8a6,#0f766e); border-radius: 8px 8px 0 0; position: relative; }
+.chart div span { position: absolute; top: -20px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 700; color: var(--slate-700); }
+.labels { display: flex; gap: 14px; padding: 6px 6px 0; }
+.labels span { flex: 1; text-align: center; font-size: 11px; color: var(--slate-500); }
+.hidden-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; font-size: 13px; color: var(--slate-400); margin: 9px 0; }
+.hidden-row i { height: 10px; border-radius: 99px; background: repeating-linear-gradient(45deg, #e2e8f0 0 6px, #f8fafc 6px 12px); }
+</style></head><body>
+<div class="topbar">
+  <div class="brand"><div class="logo">CC</div>CampusCare <span class="pill teal">Muzeu Virtual</span></div>
+  <div class="nav"><span>Hyrja</span><span>Sallat</span><span>Ecja 360°</span><span class="on">Kampusi në numra</span><span>Rreth muzeut</span></div>
+  <div class="row"><span class="small muted">SQ · EN · SR</span><span class="btn">Hyr në CampusCare</span></div>
+</div>
+<div class="wrap">
+  <div class="row between">
+    <div><div class="eyebrow">Salla 5 · Kampusi që kujdeset</div><h1 style="font-size:28px;margin-top:6px">Kampusi në numra · Semestri dimëror 2026/27</h1><p class="muted" style="margin-top:6px">Numra të përgjithshëm nga CampusCare, të përditësuar çdo natë. Asnjë e dhënë për persona të veçantë.</p></div>
+    <div class="row"><span class="btn">Semestri ▾</span><span class="btn">Shkarko PDF</span></div>
+  </div>
+  <div class="grid kpis" style="margin-top:18px">
+    <div class="card kpi"><span class="small muted">Kërkesa për ndihmë të marra</span><b>412</b><span class="pill teal">+18% nga semestri i kaluar</span></div>
+    <div class="card kpi"><span class="small muted">Koha mesatare deri te përgjigjja</span><b>9 orë</b><span class="pill teal">87% brenda 24 orësh</span></div>
+    <div class="card kpi"><span class="small muted">Kabinete të hapura pa pritje</span><b>236</b><span class="pill sky">Mesatarisht 6 min</span></div>
+    <div class="card kpi"><span class="small muted">Projekte në muze këtë semestër</span><b>27</b><span class="pill amber">nga 4 hackathone</span></div>
+  </div>
+  <div class="grid two">
+    <div class="card panel">
+      <div class="row between"><h2>Harta e aftësive të departamentit</h2><span class="pill">nga SkillMap</span></div>
+      <p class="small muted" style="margin-top:4px">Sa studentë kanë shënuar secilën aftësi</p>
+      <div class="skill"><span>Python</span><div class="bar"><i style="width:86%"></i></div><b>124</b></div>
+      <div class="skill"><span>JavaScript / React</span><div class="bar"><i style="width:72%"></i></div><b>103</b></div>
+      <div class="skill"><span>Baza të dhënash</span><div class="bar"><i style="width:61%"></i></div><b>88</b></div>
+      <div class="skill"><span>Dizajn UI/UX</span><div class="bar"><i style="width:38%"></i></div><b>54</b></div>
+      <div class="skill"><span>Rrjeta</span><div class="bar"><i style="width:29%"></i></div><b>41</b></div>
+      <div class="skill"><span>Machine learning</span><div class="bar"><i style="width:17%"></i></div><b>24</b></div>
+      <div class="hidden-row"><span>Robotikë</span><i></i></div>
+      <div class="note" style="margin-top:12px">Aftësitë me më pak se 10 studentë nuk shfaqen (p.sh. "Robotikë"), që askush të mos dallohet.</div>
+    </div>
+    <div class="card panel">
+      <div class="row between"><h2>Kërkesat për ndihmë sipas javës</h2><span class="pill">nga Silent Help</span></div>
+      <p class="small muted" style="margin-top:4px">Vetëm numri total · pa tekst, pa emra</p>
+      <div class="chart" style="margin-top:28px"><div style="height:24%"><span>22</span></div><div style="height:31%"><span>29</span></div><div style="height:38%"><span>35</span></div><div style="height:57%"><span>53</span></div><div style="height:92%"><span>86</span></div><div style="height:74%"><span>69</span></div><div style="height:30%"><span>28</span></div></div>
+      <div class="labels"><span>Java 1</span><span>Java 3</span><span>Java 5</span><span>Java 7</span><span>Provimet</span><span>Afati 2</span><span>Pushimi</span></div>
+      <p class="small muted" style="margin-top:12px">Kulmi para provimeve tregon pse ndihma e shpejtë ka rëndësi.</p>
+    </div>
+  </div>
+</div>
+<div class="mock-tag">Mockup · numrat janë shembuj, jo të dhëna reale</div>
+</body></html>
