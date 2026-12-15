@@ -25,7 +25,7 @@ Shëno `[x]` kur kryhet. Rolet dhe vendimet janë te [00-plani-i-ekipit.md](00-p
 - [ ] **Genti:** zgjidh bibliotekën i18n dhe përkthe ekranet e rrjedhës kryesore
 - [ ] **Tringa:** branch `tringa/umib-email-signup`: regjistrim vetëm me domenin e UMIB + admin pa email në kod
 - [ ] **Tringa:** branch `tringa/rate-limit-helmet`: `express-rate-limit` + `helmet`, me teste
-- [ ] **Flutura:** GitHub Actions (lint, build, teste backend)
+- [x] **Flutura:** GitHub Actions (lint, build, teste backend), PR #7. Rregulloi edhe glob-in e testeve: tani ekzekutohen të gjitha
 - [ ] **Tringa:** `GET /api/lost-found` vetëm me login + përditëso `docs/ROLE_PERMISSION_MATRIX.md` ([00](00-plani-i-ekipit.md), 3.3)
 - [ ] **Tringa:** fjalë kyçe krize në shqip te `ai.safety.ts`, me teste ([00](00-plani-i-ekipit.md), 3.4)
 - [ ] **Të gjithë:** testo anonimitetin me dy llogari (student + mentor)

@@ -1,6 +1,10 @@
 # 00. Plani i përbashkët i ekipit
 
-Ky është **plani i vetëm** që ndjekim nga sot. I bashkon tri propozimet e 14 dhjetorit:
+> **Përditësim, 15 dhjetor:** problemi që e dërguam në aplikim janë **njoftimet e shpërndara** (shih V1 më poshtë), jo stresi.
+> Plani më i ri që i përputhet aplikimit është [`Genti/PLANI-FINAL.md`](../Genti/PLANI-FINAL.md) (PR #6), me votimin në pikën 16.
+> Ky skedar mbetet për rolet, rregullat e punës dhe problemet e sigurisë në seksionin 3.
+
+Ky ishte plani i përbashkët i 14 dhjetorit. I bashkon tri propozimet e asaj dite:
 
 - [`Genti/PLAN.md`](../Genti/PLAN.md): përmirësimet sipas këndvështrimeve, ndarja e roleve, idetë për fitore;
 - `upshift/01–07` (Tringa): kërkesat e garës, problemi me burime, anketa, pitch, buxheti, detyrat;
@@ -13,7 +17,7 @@ Lista e detyrave me `[ ]` është vetëm te [`07-detyrat.md`](07-detyrat.md).
 
 | # | Vendimi | Opsionet | Propozimi |
 | --- | --- | --- | --- |
-| V1 | Fjalia e problemit | Dy opsione te [02](02-problemi-dhe-deshmite.md) | Opsioni 1 (stresi + turpi), sepse përputhet me Silent Help dhe me studimet. Duhet të jetë e njëjtë me atë që shkruam në aplikim. |
+| V1 | Fjalia e problemit | **E zgjidhur më 15 dhjetor.** Në aplikim dërguam problemin e njoftimeve: | *"Në fakultet njoftimet për ligjërata, orare, afate dhe ndryshime shpërndahen nëpër grupe në Viber, Classroom dhe faqe të ndryshme, dhe asnjëri nuk i ka të gjitha. Shumë studentë i humbasin afatet ose mësojnë vonë për një ligjëratë të anuluar, vetëm sepse nuk e kanë parë mesazhin në kohë."* Pitch-i niset nga ky tekst; ndihma anonime vjen pas saj (`Genti/PLANI-FINAL.md`, pika 3). |
 | V2 | Rrjedha kryesore (hero flow) | Te Genti: (a) ndihmë anonime, (b) njoftime, (c) të dyja | "Nga stresi te ndihma brenda 24 orësh" ([03](03-ndryshimet-ne-campuscare.md), B.1). Përdor vetëm module që ekzistojnë. |
 | V3 | Moduli i ri "Announcements" | Genti e ka P1; Tringa thotë "pa module të reja para punëtorisë" | E kalojmë në **P2**. Nuk i shërben rrjedhës kryesore dhe merr kohë. |
 | V4 | Rolet | Tabela te Genti dhe te [03](03-ndryshimet-ne-campuscare.md) D | Si më poshtë (seksioni 2). Më 14 dhjetor Flutura dhe Genti i ndërruan rolet: Flutura tech lead, Genti frontend dhe UX. Secili e konfirmon. |
