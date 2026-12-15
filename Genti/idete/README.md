@@ -8,6 +8,7 @@ Këtu ruhet **çdo gjë që na vjen në mendje** për CampusCare: idetë, vendim
 | [`vendimet.md`](vendimet.md) | Çka propozohet të zgjedhim, çka hoqëm dhe pse |
 | [`mesimet.md`](mesimet.md) | Çka mësuam: çka punon dhe çka jo |
 | [`sistemet.md`](sistemet.md) | SMU, StudentHub, Viber, Discord: çka bën secili dhe si lidhen |
+| [`te-ngjashmet.md`](te-ngjashmet.md) | Sisteme si i yni në Kosovë dhe jashtë, dhe çka na bën të ndryshëm |
 | [`ditari.md`](ditari.md) | Çka ndodhi çdo ditë, shkurt |
 
 Plani që del nga këto: [`../PLANI-FINAL.md`](../PLANI-FINAL.md).

@@ -36,6 +36,14 @@ Nuk ndërtojmë edhe dhjetë module. Çdo gjë hyn në **tri dyer**:
 
 **Numri që do ta bindë jurinë.** Marrim 5 studentë dhe u themi: "Gjeje njoftimin e fundit për provimin X." E matim kohën në Viber, pastaj në CampusCare. Ky është numri ynë, jo i shpikur.
 
+**A ekziston diçka e tillë?** Secila pjesë po, të gjitha bashkë nuk i gjetëm.
+
+- **Jashtë:** Studo dhe UniNow (lajmet dhe orari), TalkCampus (mbështetje anonime), Concept3D (harta 3D).
+- **Në Kosovë:** më i afërti është një chatbot për studentët, temë diplome në Prizren. Nuk pamë që është në përdorim.
+- **Në pitch nuk themi "nuk ekziston asgjë e tillë".** Themi: "Jashtë, këto janë aplikacione të ndara. Ne i bashkojmë në shqip dhe fillojmë nga UMIB-ja."
+
+Lista e plotë me linqe: [`idete/te-ngjashmet.md`](idete/te-ngjashmet.md).
+
 **Rreziku më i madh:** të tregojmë gjithçka. Në skenë tregojmë **një histori**, jo listën e funksioneve.
 
 ---
@@ -450,4 +458,5 @@ Për kodin vlen një rregull që tani: çdo punë në degë të vet, me PR të v
 - UNICEF, AI-ja dhe fëmijët, versioni 3.0: https://www.unicef.org/innocenti/reports/policy-guidance-ai-children
 - Kalendari akademik 2026/2027: https://umib.net/wp-content/uploads/2026/12/KALENDARI-2026-2027.pdf
 - Çmimet e AI-së: https://developers.openai.com/api/docs/pricing
+- Sistemet e ngjashme: [`idete/te-ngjashmet.md`](idete/te-ngjashmet.md)
 - Planet e ekipit: PR #2, #4, #5 dhe #6; `MUSEUM-PLAN.md` në këtë dosje

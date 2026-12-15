@@ -14,6 +14,7 @@ Dita më e re është lart. Shkurt: çka menduam, çka provuam, çka doli.
 6. **Ku e përdorim AI-në.** Rregulli që doli: AI-ja gjen dhe përgatit, njeriu vendos dhe kujdeset.
 7. **StudentHub-i.** Ass. Agoni e ka ndërtuar tashmë pjesën e mësimit. Prandaj nuk e përsërisim. E lidhim.
 8. **Kjo dosje.** Genti: të mos ruajmë vetëm planin final, por edhe gjërat e vogla që na vijnë në mendje.
+9. **A ekziston diçka e tillë?** Genti pyeti. Secila pjesë po, të gjitha bashkë nuk i gjetëm. Lista: [`te-ngjashmet.md`](te-ngjashmet.md).
 
 **Doli nga dita:** tri dyer, *Gjej · Pyet · Bashkohu*, dhe [`PLANI-FINAL.md`](../PLANI-FINAL.md).
 
