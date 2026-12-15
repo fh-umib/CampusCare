@@ -4,10 +4,12 @@ Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for a
 
 | File | What it is |
 | --- | --- |
+| **`PLANI-FINAL.md`** | **Start here.** The final plan in Albanian: three doors (Gjej, Pyet, Bashkohu), the assistant, where we use AI and where not, teams, the 3D map, the pitch demo, the UMIB pilot and the voting table. |
+| **`idete/`** | The team's brain of ideas: every idea with its status, decisions and why, lessons, how SMU, StudentHub and Viber fit together, and a short diary. Add yours. |
 | `graphify/GRAPH_REPORT.md` | The architecture on one page: main parts, the most connected files, surprising links. **Agents: read this first, before opening code.** |
 | `graphify/graph.json` | The full code graph (1,234 nodes, 3,222 edges). Built from commit `c02f307`, code only, no AI service was used. |
-| `PLAN.md` | Draft plan: what to improve (every angle), who does what, and ideas to win the challenge. A proposal to discuss, not a decision. |
-| `MUSEUM-PLAN.md` | Genti's final plan for the UMIB Campus Museum: 3D campus outside, normal website inside. Merges Tringa's, Flutura's and Genti's ideas, with tools, timeline, roles, budget and a voting table. |
+| `PLAN.md` | Earlier draft (14 Dec), kept for reference: what to improve (every angle), who does what, and ideas to win the challenge. A proposal to discuss, not a decision. |
+| `MUSEUM-PLAN.md` | The museum in detail: 3D campus outside, normal website inside. Merges Tringa's, Flutura's and Genti's ideas, with tools, timeline, roles, budget and a voting table. |
 | `NOTES-2026-12-14.md` | Notes from 14 Dec: how the museum idea grew, what each plan is best at, what to do and not do, facts checked, open questions. |
 | `upshift-pdf/` | The official UPSHIFT Mitrovica announcement (PDF, Albanian) and `SUMMARY.md`: the facts, what it does not say, what it means for our plan, questions for the organisers. |
 | `3d-sources/` | Everything found for a super realistic 3D campus: Google's photoreal 3D covers UMIB, the campus map data (GeoJSON), Street View, umib.net photos and videos, and the recommended build. |
