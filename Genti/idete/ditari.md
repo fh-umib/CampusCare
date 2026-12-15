@@ -17,7 +17,7 @@ Dita më e re është lart. Shkurt: çka menduam, çka provuam, çka doli.
 
 **Doli nga dita:** tri dyer, *Gjej · Pyet · Bashkohu*, dhe [`PLANI-FINAL.md`](../PLANI-FINAL.md).
 
-**Mbeti hapur:** cila fjali e problemit u dërgua në aplikim.
+**U sqarua:** në aplikim dërguam problemin e njoftimeve të shpërndara. Prandaj *Gjej* prin në pitch.
 
 ## E hënë, 14 dhjetor 2026
 

@@ -37,4 +37,4 @@ Shto çdo gjë që na ka kursyer ose na ka humbur kohë. Një rresht mjafton.
 | Mësimi | Çka bëjmë |
 |---|---|
 | Tre veta shkruam plane të ngjashme në një ditë | Një plan final dhe kjo dosje për gjithçka tjetër |
-| Pitch-i duhet të përputhet me aplikimin | Teksti i dërguar duhet të ruhet aty ku e sheh ekipi |
+| Pitch-i duhet të përputhet me aplikimin | Teksti i aplikimit është te `PLANI-FINAL.md`, pika 3 |

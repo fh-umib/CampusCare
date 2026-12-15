@@ -42,7 +42,13 @@ Nuk ndërtojmë edhe dhjetë module. Çdo gjë hyn në **tri dyer**:
 
 ## 3. Para se të fillojmë
 
-1. **Fjalia e problemit** duhet të përputhet me atë që dërguam. Genti e konfirmon tekstin. Fjalia te pika 1 i mbulon të dyja: njoftimet dhe ndihmën.
+1. **Problemi që e dërguam në aplikim** janë njoftimet e shpërndara. Pitch-i niset nga ky tekst:
+
+   > Në fakultet njoftimet për ligjërata, orare, afate dhe ndryshime shpërndahen nëpër grupe në Viber, Classroom dhe faqe të ndryshme, dhe asnjëri nuk i ka të gjitha. Shumë studentë i humbasin afatet ose mësojnë vonë për një ligjëratë të anuluar, vetëm sepse nuk e kanë parë mesazhin në kohë.
+
+   **Kë prek:** studentët e vitit të parë, ata që punojnë ose udhëtojnë nga fshatrat, dhe profesorët që i përsërisin të njëjtat njoftime.
+
+   Prandaj **GJEJ** prin në pitch. Ndihma anonime dhe harta vijnë pas saj.
 2. **Kodi ekzistues:** i pyesim organizatorët ditën e parë a lejohet, dhe e tregojmë hapur çka ishte gati dhe çka bëmë në punëtori.
 
 ---
@@ -416,7 +422,7 @@ Shumat janë vlerësime. Nuk blejmë laptopë, syze VR apo reklama.
 
 | # | Vendimi | Propozimi im | Flutura | Tringa | Anila | Greza |
 |---|---|---|---|---|---|---|
-| 1 | Fjalia e problemit | Pika 1 | | | | |
+| 1 | Fjalia e pitch-it, mbi problemin që e dërguam | Pika 1 | | | | |
 | 2 | Tri dyert: Gjej, Pyet, Bashkohu | Po | | | | |
 | 3 | Çka prin në pitch | Asistenti me burime dhe "nuk e di" | | | | |
 | 4 | Ku nuk e përdorim AI-në | Lista te pika 8 | | | | |
