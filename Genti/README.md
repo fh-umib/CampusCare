@@ -6,6 +6,8 @@ Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for a
 | --- | --- |
 | **`PLANI-FINAL.md`** | **Start here.** The final plan in Albanian: three doors (Gjej, Pyet, Bashkohu), the assistant, where we use AI and where not, teams, the 3D map, the pitch demo, the UMIB pilot and the voting table. |
 | **`idete/`** | The team's brain of ideas: every idea with its status, decisions and why, lessons, how SMU, StudentHub and Viber fit together, and a short diary. Add yours. |
+| `IMPROVE-FRONTEND.md` | Detailed frontend work items (F1–F28): the crash, the main flow, Albanian, the new look, accessibility. |
+| `IMPROVE-BACKEND.md` | Detailed backend work items (B1–B34): status, timers, impact numbers, museum data, pilot rules. Public version, without security details. |
 | `graphify/GRAPH_REPORT.md` | The architecture on one page: main parts, the most connected files, surprising links. **Agents: read this first, before opening code.** |
 | `graphify/graph.json` | The full code graph (1,234 nodes, 3,222 edges). Built from commit `c02f307`, code only, no AI service was used. |
 | `PLAN.md` | Earlier draft (14 Dec), kept for reference: what to improve (every angle), who does what, and ideas to win the challenge. A proposal to discuss, not a decision. |
