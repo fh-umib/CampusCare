@@ -445,7 +445,7 @@ Stopping means: intake off, open chats finished, contacts shown, students told w
 | Campus requests with a QR code | P1 if the staff says yes | Prototype only. A new role and API this week takes Tringa away from B1 to B8 |
 | Museum numbers from Silent Help | Totals for 10 or more | None |
 
-**Owners (proposal):** Tringa B1 to B3, B6 to B8 and B10. Flutura B4, B5, B9, B11 and B24. Genti the frontend parts. Anila contacts and texts. Greza checks that every claim in the pitch is true.
+**Owners:** still in discussion. The team decides together.
 
 ---
 

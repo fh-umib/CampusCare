@@ -282,6 +282,8 @@ Other faculties as their buildings "open", then the whole UMIB. The rectorate be
 
 ## 12. Who does what (proposal)
 
+> **15 Dec 2026: roles are still in discussion.** This is an earlier proposal. The team decides together.
+
 | Person | Role | Main tasks |
 |---|---|---|
 | **Genti** | Museum lead + 3D | Blender model, camera flights, 3D on the site, fallbacks, coordination of the museum |

@@ -73,6 +73,8 @@ Priority: **P1** = needed for the workshop pitch, **P2** = good to have, **P3** 
 
 ## 3. Job division (proposal, adjust to real skills)
 
+> **15 Dec 2026: roles are still in discussion.** This is an earlier proposal. The team decides together.
+
 | Person | Main role | First tasks |
 | --- | --- | --- |
 | Flutura | Tech lead and integration (team decision, 14 Dec) | CI, deploy, review and merge of PRs, live demo, admin account security |

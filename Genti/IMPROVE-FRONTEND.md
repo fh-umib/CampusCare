@@ -456,7 +456,7 @@ Today there are no frontend unit tests, only four smoke scripts in `frontend/scr
 | First museum features | 360° walk, hall screen | Good pages first, then the flight |
 | Backend plan P1 | Eleven items | Frontend needs four of them first: B1, B2, B3, B7 |
 
-**Owners (proposal):** Genti F2, F3, F5, F7, F8, F10. Flutura F1, F4 and F9. Anila all Albanian text, contacts, photos. Tringa tests the flow with three accounts. Greza checks every claim on screen (F6) against the pitch.
+**Owners:** still in discussion. The team decides together.
 
 ---
 

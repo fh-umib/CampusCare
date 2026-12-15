@@ -281,28 +281,30 @@ Hollësitë dhe pyetjet për Ass. Agonin: [`idete/sistemet.md`](idete/sistemet.m
 
 ## 11. Faza 1: deri të dielën, 20 dhjetor
 
+Kush e bën secilën punë është ende në diskutim (pika 15).
+
 ### A. E detyrueshme, në këtë renditje
 
-| ID | Çka | Kush | Madhësia |
-|---|---|---|---|
-| **F1** | Rregullojmë zbardhjen e faqes | Flutura | S |
-| **B5** | Përgatisim llogari të reja për demon dhe e pastrojmë konfigurimin e administratorit | Flutura | S |
-| **B1, B2** | E forcojmë anonimitetin dhe e provojmë me tri llogari | Tringa | S, S |
-| **B3, F4** | Një status i vetëm dhe një vend për përgjigje | Tringa, Genti | S, S |
-| **F6** | Heqim çdo gjë që nuk është e vërtetë | Greza | S |
-| **N1** | Faqja **Njoftime**: lista, kërkimi, "NDRYSHOI" | Genti, Tringa | M |
-| **A1** | **Asistenti** me rreth 30 fakte, burim dhe "nuk e di" | Flutura, Genti | M |
-| **K1** | Mbledhja dhe kontrolli i 30 fakteve dhe 7 udhëzuesve për SMU-në | Anila, Greza | M |
+| ID | Çka | Madhësia |
+|---|---|---|
+| **F1** | Rregullojmë zbardhjen e faqes | S |
+| **B5** | Përgatisim llogari të reja për demon dhe e pastrojmë konfigurimin e administratorit | S |
+| **B1, B2** | E forcojmë anonimitetin dhe e provojmë me tri llogari | S, S |
+| **B3, F4** | Një status i vetëm dhe një vend për përgjigje | S, S |
+| **F6** | Heqim çdo gjë që nuk është e vërtetë | S |
+| **N1** | Faqja **Njoftime**: lista, kërkimi, "NDRYSHOI" | M |
+| **A1** | **Asistenti** me rreth 30 fakte, burim dhe "nuk e di" | M |
+| **K1** | Mbledhja dhe kontrolli i 30 fakteve dhe 7 udhëzuesve për SMU-në | M |
 
 ### B. Shumë e dëshirueshme
 
-| ID | Çka | Kush | Madhësia |
-|---|---|---|---|
-| **A2** | Email → njoftim | Flutura | M |
-| **B7, F2** | Pas stresit të lartë: "Do të flasësh me dikë?" | Tringa, Genti | S, S |
-| **F7** | Shqip në rrugën e demos | Genti, Anila | M |
-| **M0** | Prototipi i hartës | Genti | M |
-| **B4** | Aprovimi i mentorëve (PR-ja e Tringës) | Flutura | S |
+| ID | Çka | Madhësia |
+|---|---|---|
+| **A2** | Email → njoftim | M |
+| **B7, F2** | Pas stresit të lartë: "Do të flasësh me dikë?" | S, S |
+| **F7** | Shqip në rrugën e demos | M |
+| **M0** | Prototipi i hartës | M |
+| **B4** | Aprovimi i mentorëve (PR-ja e Tringës) | S |
 
 ### C. Vetëm si vizatim në pitch
 
@@ -312,12 +314,11 @@ Hollësitë dhe pyetjet për Ass. Agonin: [`idete/sistemet.md`](idete/sistemet.m
 
 ### D. Pa kod, po aq e rëndësishme
 
-| Kush | Çka |
-|---|---|
-| **Anila** | Anketa me 30+ përgjigje, edhe nga shkollat e mesme. Pyetje e re: "Sa herë ke humbur një njoftim këtë semestër?" |
-| **Greza** | Pitch-i, matja "Viber kundrejt CampusCare" me 5 studentë, video rezervë |
-| **Genti** | E pyet Ass. Agonin për StudentHub-in |
-| **Të gjithë** | E provojmë në telefonat tanë dhe shënojmë çka na ngatërron |
+- Anketa me 30+ përgjigje, edhe nga shkollat e mesme. Pyetje e re: "Sa herë ke humbur një njoftim këtë semestër?"
+- Matja "Viber kundrejt CampusCare" me 5 studentë.
+- Pitch-i dhe një video rezervë.
+- Biseda me Ass. Agonin për StudentHub-in.
+- Prova në telefonat tanë: shënojmë çka na ngatërron.
 
 ---
 
@@ -404,17 +405,11 @@ Shumat janë vlerësime. Nuk blejmë laptopë, syze VR apo reklama.
 
 ---
 
-## 15. Kush çka bën
+## 15. Rolet
 
-| Kush | Roli | E para |
-|---|---|---|
-| **Flutura** | Bashkimi i kodit, serveri, lidhja e AI-së | F1, B5, A1 |
-| **Tringa** | Logjika, anonimiteti, siguria | B1, B2, B3 |
-| **Genti** | Pamja, asistenti në ekran, harta 3D | N1, A1, M0 |
-| **Anila** | Faktet e verifikuara, anketa, shqipja | K1, anketa |
-| **Greza** | Pitch-i, matja, udhëzuesit e SMU-së | F6, matja, video |
+**Ndarja e roleve dhe e detyrave është ende në diskutim.** E vendosim bashkë, të pestë.
 
-Çdo punë në degë të vet, me PR të vogël. Askush nuk shkruan drejt në `main`.
+Për kodin vlen një rregull që tani: çdo punë në degë të vet, me PR të vogël. Askush nuk shkruan drejt në `main`.
 
 ---
 
@@ -430,7 +425,7 @@ Shumat janë vlerësime. Nuk blejmë laptopë, syze VR apo reklama.
 | 6 | Kush i ndan ekipet | Organizatorët për secilën sfidë, studenti pranon | | | | |
 | 7 | Muzeu | Faqe publike e ndarë, i njëjti projekt | | | | |
 | 8 | A i lexon administratori kërkesat private? | Jo | | | | |
-| 9 | Rolet | Pika 15 | | | | |
+| 9 | Rolet | Ende në diskutim, pika 15 | | | | |
 | 10 | SMU dhe StudentHub | I lidhim, nuk i zëvendësojmë | | | | |
 | 11 | Emri në vend të "mentor" | "Shok mbështetës" ose tjetër | | | | |
 
