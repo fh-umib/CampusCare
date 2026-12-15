@@ -36,3 +36,6 @@ jobs:
 
       - name: Backend tests
         run: npm test --workspace backend
+        env:
+          # Test-only value so token tests can sign JWTs. Not used anywhere else.
+          JWT_SECRET: ci-test-only-secret
