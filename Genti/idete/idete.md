@@ -84,4 +84,5 @@ Shto këtu. Një fjali mjafton.
 
 | # | Ideja | Kush | Statusi |
 |---|---|---|---|
-| 47 | | | 💡 |
+| 47 | Muzeu virtual brenda CampusCare, publik për këdo pa llogari, për promovimin e fakultetit | Flutura | 📌 vendimi i Fluturës, M2 te [`MEGA-PLANI.md`](../MEGA-PLANI.md) |
+| 48 | | | 💡 |
