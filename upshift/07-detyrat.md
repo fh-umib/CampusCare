@@ -9,6 +9,13 @@ Shëno `[x]` kur kryhet. Rolet dhe vendimet janë te [00-plani-i-ekipit.md](00-p
 - [ ] **Të gjithë:** vendimet V1–V5 dhe rolet te [00](00-plani-i-ekipit.md), seksionet 1 dhe 2
 - [ ] **Flutura:** pyet Anilën dhe Grezën a duan ftesë në repo
 
+## E martë 15 dhjetor (propozimi i Tringës, [08](08-plani-i-permiresimit.md) dhe [09](09-hulumtimi-dhe-marketingu.md))
+
+- [ ] **Të gjithë:** vendimi V6, mesazhi "Një buton, dikush përgjigjet" ([08](08-plani-i-permiresimit.md), seksioni 1)
+- [ ] **Greza + Anila:** anketa me pyetjet 9–16 online dhe e shpërndarë ([09](09-hulumtimi-dhe-marketingu.md))
+- [ ] **Greza + Anila:** caktoni bisedat me portierin, pastrueset dhe sekretarinë
+- [ ] **Të gjithë:** vendimi V7, a e pranojmë Muzeun Virtual si fazën e dytë ([10](10-muzeu-virtual.md)); detyrat e para janë te 10, seksioni 13
+
 ## Deri të mërkurën 16 dhjetor (aplikimi)
 
 - [ ] **Të gjithë:** konfirmo moshën 15–24 dhe që je pjesë e ekipit
@@ -29,6 +36,9 @@ Shëno `[x]` kur kryhet. Rolet dhe vendimet janë te [00-plani-i-ekipit.md](00-p
 - [ ] **Tringa:** `GET /api/lost-found` vetëm me login + përditëso `docs/ROLE_PERMISSION_MATRIX.md` ([00](00-plani-i-ekipit.md), 3.3)
 - [ ] **Tringa:** fjalë kyçe krize në shqip te `ai.safety.ts`, me teste ([00](00-plani-i-ekipit.md), 3.4)
 - [ ] **Të gjithë:** testo anonimitetin me dy llogari (student + mentor)
+- [ ] **Greza + Anila:** 40+ përgjigje, 5 numrat kryesorë, 3 citate, plani i marketingut në 1 faqe
+- [ ] **Tringa:** backend për kërkesat në kampus (roli `staff`, API, rate limit), vetëm nëse stafi thotë "po"
+- [ ] **Tringa:** AI dhe Silent Help: fjalë kyçe krize në shqip (A6)
 
 ## Dita 1, e premte 18
 
