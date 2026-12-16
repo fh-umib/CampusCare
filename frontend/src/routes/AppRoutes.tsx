@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import OpportunitiesPage from '../pages/OpportunitiesPage';
 import { AuthenticatedLayout } from '../components/layout/AuthenticatedLayout';
@@ -21,6 +22,9 @@ import AuditLogsPage from '../pages/AuditLogsPage';
 import AdminUsersPage from '../pages/AdminUsersPage';
 import ForbiddenPage from '../pages/ForbiddenPage';
 
+// The public museum loads in its own chunk, so the student app never downloads it.
+const MuseumPage = lazy(() => import('../pages/museum/MuseumPage'));
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -29,6 +33,7 @@ export function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/start" element={<RoleEntryPage />} />
+      <Route path="/muzeu/*" element={<Suspense fallback={<p className="p-6">Po hapet muzeu…</p>}><MuseumPage /></Suspense>} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />

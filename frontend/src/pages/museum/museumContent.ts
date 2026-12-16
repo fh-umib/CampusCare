@@ -1,0 +1,107 @@
+// Content for the museum prototype (M0).
+// Rules (Genti/MEGA-PLANI.md, section 7):
+// - Every achievement has a public source. We show the source's headline facts in our own short words and link to it.
+// - No personal names until the people give consent. The source page may name them; we do not copy names here.
+// - No photos from umib.net or the faculty archive until we have written permission.
+// - Nothing from CampusCare's private data (stress, mood, Silent Help, chats) ever appears in the museum.
+
+export type MuseumAchievement = {
+  id: string;
+  year: number;
+  /** Date of the source article, ISO yyyy-mm-dd. */
+  sourceDate: string;
+  title: string;
+  result: string;
+  summary: string;
+  tags: string[];
+  sourceUrl: string;
+  sourceName: string;
+};
+
+export const FACULTY = {
+  shortName: 'FIMK',
+  name: 'Fakulteti i Inxhinierisë Mekanike dhe Kompjuterike',
+  // Albanian genitive, for "...e Fakultetit të ...".
+  nameOf: 'Fakultetit të Inxhinierisë Mekanike dhe Kompjuterike',
+  university: 'Universiteti “Isa Boletini” në Mitrovicë'
+};
+
+export const ACHIEVEMENTS: MuseumAchievement[] = [
+  {
+    id: 'shesafe-2026',
+    year: 2026,
+    sourceDate: '2026-12-02',
+    title: 'SheSafe Online Regional Hackathon',
+    result: 'Vendi i parë',
+    summary:
+      'Një ekip studentesh të FIMK-së fitoi me SHEild: një prototip që duket si kalkulator, por që në një menu të fshehur u jep grave dhe vajzave udhëzime dhe mënyrë për të kërkuar mbështetje pa rënë në sy. Në finale ishin 18 projekte nga gjashtë vende të Ballkanit Perëndimor.',
+    tags: ['Siguria', 'Mirëqenia', 'Rajonale'],
+    sourceUrl:
+      'https://umib.net/studentet-e-fimk-ut-fitojne-vendin-e-pare-ne-shesafe-online-regional-hackathon-me-projektin-sheild/',
+    sourceName: 'umib.net'
+  },
+  {
+    id: 'kru-mitrovica-2026',
+    year: 2026,
+    sourceDate: '2026-11-17',
+    title: 'Hackathoni i KRU “Mitrovica”',
+    result: 'Vendi i dytë',
+    summary:
+      'Studentë të vitit të parë të Shkencave Kompjuterike dhe Inxhinierisë, në një ekip me studentë nga universitete të tjera, propozuan zgjidhje të bazuara në të dhëna për ta ulur ujin e pafaturuar, sfida që e vendosi kompania e ujësjellësit.',
+    tags: ['Komuniteti', 'Të dhënat', 'Mitrovicë'],
+    sourceUrl: 'https://umib.net/studentet-e-fimk-fitojne-vendin-e-dyte-ne-hackathonin-e-kru-mitrovica/',
+    sourceName: 'umib.net'
+  },
+  {
+    id: 'kosovo-ai-2026',
+    year: 2026,
+    sourceDate: '2026-10-05',
+    title: 'Kosovo AI Hackathon',
+    result: 'Vendi i dytë dhe i tretë',
+    summary:
+      'Dy ekipe të FIMK-së zunë vendin e dytë dhe të tretë në kategorinë “AI for Business”. Për tri ditë ndërtuan prototipe me inteligjencë artificiale për probleme reale.',
+    tags: ['AI', 'Kombëtare'],
+    sourceUrl: 'https://umib.net/studentet-e-fimk-ut-fitojne-vendin-e-dyte-dhe-te-trete-ne-kosovo-ai-hackathon/',
+    sourceName: 'umib.net'
+  },
+  {
+    id: 'healthcare-2025',
+    year: 2025,
+    sourceDate: '2025-04-11',
+    title: 'Prishtina Innovate Healthcare Hackathon',
+    result: 'Çmimi “Best Business Idea”',
+    summary:
+      'Tre studentë të Shkencave Kompjuterike dhe Inxhinierisë u shpërblyen për idenë e një roboti humanoid si asistent digjital për shëndetin.',
+    tags: ['Shëndeti', 'Robotika'],
+    sourceUrl: 'https://umib.net/tre-studente-te-fimk-ut-shperblehen-me-cmimin-best-business-idea/',
+    sourceName: 'umib.net'
+  },
+  {
+    id: 'cyber-challenge-2021',
+    year: 2021,
+    sourceDate: '2021-06-22',
+    title: 'Kosovo Cyber Challenge',
+    result: 'Vendi i parë',
+    summary:
+      'Studentë të Informatikës Inxhinierike fituan garën kombëtare për siguri kibernetike. Sipas lajmit, pak ditë më herët kishin fituar edhe një garë “Capture the Flag”.',
+    tags: ['Siguria kibernetike', 'Kombëtare'],
+    sourceUrl: 'https://umib.net/studentet-e-informatikes-inxhinierike-fitues-te-gares-per-siguri-kibernitike/',
+    sourceName: 'umib.net'
+  }
+];
+
+export const CAMPUSCARE_PROJECT = {
+  title: 'Si u ndërtua CampusCare',
+  problem:
+    'Njoftimet e fakultetit humbin nëpër grupe të mëdha. Shumë studentë kanë turp të pyesin, ose nuk dinë kë të pyesin.',
+  idea: 'Një vend ku studenti e gjen informacionin, pyet anonimisht një njeri, dhe gjen ekip për projekte e gara.',
+  built: [
+    'Ndihmë anonime nga mentorët, me bisedë në kohë reale',
+    'Ngjarje dhe hackathone, me ekipe dhe kërkesa për t’u bashkuar',
+    'SkillMap për të gjetur shokë ekipi sipas aftësive',
+    'Ky muze: kujtesa e fakultetit, e hapur për këdo'
+  ],
+  tech: ['React', 'TypeScript', 'Vite', 'Tailwind', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO'],
+  team: 'Ekip prej pesë studentësh të FIMK-së, në programin UPSHIFT Mitrovica 2026.',
+  repoUrl: 'https://github.com/fh-umib/CampusCare'
+};
