@@ -1,46 +1,61 @@
-# 3D sources: everything we found for a super realistic campus
+# 3D campus: how we build it
 
-Collected 14 Dec 2026 for the museum's 3D campus ([`../MUSEUM-PLAN.md`](../MUSEUM-PLAN.md), section 7). Goal: the campus as real as possible, **without** scanning it ourselves.
+Updated 16 Dec 2026. **The plan changed:** we build our own model in Blender. Google's paid 3D is dropped.
 
-## The big find: Google already has the campus in real 3D
+**Status:** Blender is ready and tested. The campus is not modelled yet. 3D at the workshop is Genti's proposal (vote M4 in PR #8); the team decides.
 
-Google Earth shows the UMIB campus as **photorealistic 3D**: real walls, windows, trees, the "UIBM" letters in the grass. Imagery date in Google Earth: **20 Sep 2026**. See [`google-earth-fimk-reference.jpg`](google-earth-fimk-reference.jpg) (FIMK building, screenshot from Google Earth; © Google, for reference only).
+## In short
 
-Google sells exactly this 3D to websites as **Photorealistic 3D Tiles** (Map Tiles API). Our site can **stream it live**, then put our own things on top: tappable buildings, labels, the camera flight to the FIMK entrance. It is the most realistic option and needs no modelling.
+- **One model, built once.** Blender builds the campus and exports one file (`.glb`). Three.js only shows that file on the website.
+- **No cost.** Blender and Three.js are free, and so is the map data.
+- **No copying from Google.** [Google's rules](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) don't allow making 3D models from Google Earth. We may look at it to understand the campus, nothing more.
+- **The drawing in `/muzeu/kampusi` stays as the backup** if the 3D isn't ready by Saturday evening, 19 Dec.
 
-| | |
-| --- | --- |
-| **Viewer** | `3d-tiles-renderer` (NASA-AMMOS, open source, for Three.js and React Three Fiber; has a Google example and an attribution overlay). Or CesiumJS |
-| **Needs** | A Google Cloud project, Map Tiles API key, **billing switched on** |
-| **Cost** | Paid per request (Enterprise SKU). Current prices and any free allowance **not checked**: look at Google's live pricing page before switching it on |
-| **Rules** | Google logo and data credits always visible (they change with the view). For display only: no downloading, no exporting to Blender, no measuring or analysis |
-| **Limits** | We can't edit it. Close up (at the door) it gets blurry and "melted" |
+## Steps
 
-**So the best mix is:** Google's real 3D for the flight over the campus → at the FIMK entrance switch to a **real photo** (Street View-style or our own photo of the door) → through the door into the website.
+| # | What | Tool | Who (proposal) |
+|---|---|---|---|
+| 1 | Photos of FIMK: every side, the entrance, the sign | Phone | Genti |
+| 2 | Raise every building from the map outlines, as simple blocks | Blender, run by a Python script | Genti |
+| 3 | Build FIMK in detail: entrance, windows, colours | Blender, run by a Python script | Genti |
+| 4 | Compare with the real campus and fix | Our eyes | Genti, Flutura |
+| 5 | Export one light file, record the flight as a short video | Blender | Genti |
+| 6 | Put it in the museum: fly in, tap FIMK, open its page | Three.js | Flutura, Genti |
 
-## Everything else we can use
+**For the pitch:** FIMK, simple blocks around it, one flight, one tap. The rest of the campus in detail is for the pilot.
 
-| Source | What it gives | Status |
-| --- | --- | --- |
-| **OpenStreetMap** ([`umib-campus-osm.geojson`](umib-campus-osm.geojson)) | 354 building outlines, 99 paths/roads, 7 areas around the campus. Named: **Faculty of Mechanical and Computer Engineering (4 floors)**, **Rectorate (2 floors)**, the faculties building (6 floors: Mining, Food Tech, Education, Economics, Law), **UIBM Dormitory (5)** and **Canteen (2)** (both tagged "under construction") | Downloaded. Licence: ODbL, credit "© OpenStreetMap contributors". For our own stylised model or as a fallback when Google 3D is off |
-| **Google Street View** | 360° photos along Ukshin Kovaqica and at the campus gate, **March 2026**, very sharp (gate, sign "Universiteti i Mitrovicës Isa Boletini", buildings behind) | Can be shown live on our site through the Street View API (same Google key, paid). Good for the "arrive at the entrance" moment |
-| **umib.net photos** | Campus photos in UMIB's own media library, e.g. `Kampusi2-scaled.jpg`, `Kampusi7-scaled.jpg` (Nov–Dec 2024), `fimk1–3.jpg` (Nov 2026), plus `/galeria/` | Free to use for us as UMIB students; ask the faculty for a one-line OK before the public launch. Use for wall textures, the entrance image, the website |
-| **UMIB videos** ([umib.net/en/videos](https://umib.net/en/videos), section "University Campus") | "Kampusi Universitar 2020", "Universiteti Isa Boletini – Mitrovicë 2023", "UMIB shortclip 2019", "8 vjetori UIBM". Likely aerial shots | Reference for colours, heights, angles; clips usable in the museum with UMIB's OK |
-| **Google Earth** (desktop / web) | Any angle of the campus, measurements (ruler tool), building heights | Reference while building and for slides |
-| **Kosovo Cadastral Agency (AKK) orthophotos** | Official aerial photos of Kosovo | Paid by tariff (2024 rules), no free download found. Not needed if we use Google |
-| **NASA SRTM** | Ground heights | Public domain, ~30 m detail. Only for our own model; Google 3D already has the ground |
-| **Poly Haven** | Free sky, textures, trees (CC0) | For our own model's look |
+## Rules for the model
 
-## Recommended build (no scanning)
+- **Light enough for phones.** Few separate parts, small file. Tested on an ordinary phone before the pitch.
+- **Loads only when someone opens the museum**, never inside the student app.
+- **Weak phone, slow internet or "reduce motion":** the short video or the drawing is shown instead.
 
-1. **Campus flight:** Google Photorealistic 3D Tiles in Three.js (`3d-tiles-renderer`), our labels and tappable buildings from the OpenStreetMap outlines on top.
-2. **Arrive at FIMK:** the camera ends at the entrance; fade into a **real photo** of the FIMK door (umib.net photo or Street View).
-3. **Choose the department, go through the door:** the normal website.
-4. **Fallback** (no Google key, weak phone, or billing off): our own model from OpenStreetMap + umib.net photos on the walls, or a recorded video of the flight.
+## What we build it from
 
-## To check before building
+| Source | What it shows |
+|---|---|
+| [`umib-campus-osm.geojson`](umib-campus-osm.geojson) | 354 building outlines and 99 paths around the campus. Credit: "© OpenStreetMap contributors" (ODbL) |
+| [UMIB video, 2023](https://www.youtube.com/watch?v=RP5r5Qotvl8) | From the air: the gate, the big buildings, the Rectorate |
+| [UMIB video, "Kampusi Universitar 2020"](https://www.youtube.com/watch?v=N2OLft1tmlI) | From straight above, plus walls and roof up close |
+| [Aerial photo, umib.net](https://umib.net/wp-content/uploads/2024/11/Kampusi9-scaled.jpg) | The whole campus, sharp |
+| [Front of a big building, umib.net](https://umib.net/wp-content/uploads/2018/09/kampusi.jpg) | Windows and panels |
+| Our own photos | FIMK's entrance and any side the footage misses |
+| [Poly Haven](https://polyhaven.com) | Free sky, textures and trees (CC0) |
 
-- [ ] Google Map Tiles pricing today and how many visits a free allowance (if any) covers
-- [ ] Who owns the Google Cloud billing account (not a personal card without a budget alert)
-- [ ] One-line OK from the faculty for umib.net photos and videos
-- [ ] The official names of the buildings and departments (OpenStreetMap names are in English and partly outdated)
+UMIB's photos and videos are **references to look at while building**. We don't put them in the repo or on the site without UMIB's written OK.
+
+## Tools
+
+- **Blender 5.3.1.** Tested on 16 Dec with a small block, run from a script: both render engines and the web export work.
+- **AI that writes the Blender scripts:** proposal is GPT-6.3 Astra in Codex. In [one public test](https://note.com/tank_ai/n/n1ab57be0fd5b?hl=en) it checked its own model for parts that touch or float, and fixed them. A person checks every result.
+- **Claude** for the website part.
+
+## Why not Google's live 3D
+
+It looks the most real, but it needs a billing account, is blurry up close, and can't be edited. [Price on 16 Dec 2026](https://developers.google.com/maps/billing-and-pricing/pricing): 1,000 free loads a month, then $6 per 1,000.
+
+## To check
+
+- [ ] Which building is which: OpenStreetMap's names are in English and partly outdated
+- [ ] How the model runs on an ordinary phone
+- [ ] UMIB's written OK, if we ever want to show their photos or videos

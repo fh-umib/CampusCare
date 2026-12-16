@@ -2,6 +2,20 @@
 
 Dita më e re është lart. Shkurt: çka menduam, çka provuam, çka doli.
 
+## E mërkurë, 16 dhjetor 2026
+
+**Pyetja e ditës:** si e bëjmë kampusin në 3D?
+
+1. **Flutura e nxori muzeun live** te [`/muzeu`](https://campuscare-platform.vercel.app/muzeu) dhe e shkroi planin e plotë (PR #8). Anila e shqyrtoi planin e Gentit dhe mblodhi 30 fakte për asistentin.
+2. **Një herë, jo dy herë.** Genti: a po e bëjmë punën dyfish në Blender dhe në Three.js? Jo. Blender-i e ndërton, Three.js vetëm e shfaq.
+3. **Pa Google.** Genti: pse të paguajmë për 3D-në e tyre? Nuk na duhet. Modeli ynë është falas. Kopjimi i 3D-së së Google-it nuk lejohet, prandaj e hoqëm edhe foton e tyre nga dosja, siç e kërkuan Anila dhe Flutura.
+4. **UMIB-ja i ka videot e veta nga ajri.** I shikojmë gjatë ndërtimit, bashkë me fotot tona të FIMK-së.
+5. **Blender-i u provua.** Një bllok i vogël u ndërtua, u vizatua dhe u eksportua për faqe, krejt nga një skriptë. Kampusi vetë ende nuk ka filluar.
+6. **Propozimi i Gentit:** kampusi në 3D bëhet për dy ditë dhe na duhet për momentin WOW. Vizatimi mbetet rezervë.
+7. **Rolet, propozim:** Genti dhe Flutura te muzeu, Tringa dhe Anila te CampusCare, Greza te puna pa kod.
+
+**Doli nga dita:** plani i ri i 3D-së, [`3d-sources/README.md`](../3d-sources/README.md). Votohet te M4.
+
 ## E martë, 15 dhjetor 2026
 
 **Pyetja e ditës:** a fiton CampusCare bashkë me muzeun?

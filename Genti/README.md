@@ -15,7 +15,7 @@ Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for a
 | `MUSEUM-PLAN.md` | The museum in detail: 3D campus outside, normal website inside. Merges Tringa's, Flutura's and Genti's ideas, with tools, timeline, roles, budget and a voting table. |
 | `NOTES-2026-12-14.md` | Notes from 14 Dec: how the museum idea grew, what each plan is best at, what to do and not do, facts checked, open questions. |
 | `upshift-pdf/` | The official UPSHIFT Mitrovica announcement (PDF, Albanian) and `SUMMARY.md`: the facts, what it does not say, what it means for our plan, questions for the organisers. |
-| `3d-sources/` | Everything found for a super realistic 3D campus: Google's photoreal 3D covers UMIB, the campus map data (GeoJSON), Street View, umib.net photos and videos, and the recommended build. |
+| `3d-sources/` | How we build the 3D campus: our own Blender model, shown with Three.js. Steps, rules, sources (map data, UMIB's videos and photos) and why not Google's 3D. |
 
 ## Using the graph
 

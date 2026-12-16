@@ -12,6 +12,7 @@
 | Nuk e zëvendësojmë SMU-në as StudentHub-in, i lidhim | Ata e bëjnë mirë punën e tyre. Dyfishimi na bën konkurrentë pa nevojë | |
 | Biseda e lirë mbetet në Viber | Nuk fitohet dot kundër një bisede. Fitohet te gjërat që duhet të gjenden | |
 | 3D vetëm jashtë, faqe normale brenda | Dhomat 3D rëndojnë në telefon dhe përditësohen vështirë | |
+| Kampusi në 3D: modeli ynë në Blender, jo 3D-ja e Google-it | Falas, ndërtohet një herë, ndërtesat klikohen, dhe rregullat e Google-it nuk e lejojnë kopjimin | |
 | Muzeu si faqe publike e ndarë | Të dhënat për stresin nuk guxojnë të jenë afër një faqeje publike | |
 | UMIB-ja e para, të tjerët më vonë | Një vend ku funksionon vlen më shumë se pesë premtime | |
 

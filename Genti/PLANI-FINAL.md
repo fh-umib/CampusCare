@@ -204,9 +204,9 @@ Kjo e zëvendëson kanalin në Discord. **Pjesa më e madhe është e gatshme n�
 
 | Hapi | Çka | Kur |
 |---|---|---|
-| **M0** | Prototip: kampusi nga lart, hyrja e FIMK-së dhe rreth 10 arritje | Pitch |
+| **M0** | Prototipi i Fluturës është live te [`/muzeu`](https://campuscare-platform.vercel.app/muzeu), me kampusin si vizatim. Propozimi i Gentit: vizatimin e zëvendëson **kampusi në 3D**, me FIMK-në të klikueshme. Nëse s'është gati deri të shtunën në mbrëmje, mbetet vizatimi | Pitch 🗳️ M4 |
 | **M1** | Faqja e departamentit me 15–20 arritje të aprovuara | Pilot |
-| **M2** | Fluturimi i plotë 3D. Provojmë së pari 3D-në reale të Google-it; nëse kushton ose rëndon, bëjmë modelin tonë | Pilot |
+| **M2** | Krejt kampusi në 3D me hollësi. Modeli ynë në Blender, falas, pa Google. Hollësitë: [`3d-sources/`](3d-sources/README.md) | Pilot |
 | **M3** | "Dërgo arritjen tënde", me aprovim | Pilot |
 | **M4** | Ngjarjet e ditës mbi ndërtesa: "Çka ka sot në FIMK?" | Më vonë |
 
@@ -311,14 +311,14 @@ Kush e bën secilën punë është ende në diskutim (pika 15).
 | **A2** | Email → njoftim | M |
 | **B7, F2** | Pas stresit të lartë: "Do të flasësh me dikë?" | S, S |
 | **F7** | Shqip në rrugën e demos | M |
-| **M0** | Prototipi i hartës | M |
+| **M0** | Kampusi në 3D te muzeu, në vend të vizatimit (🗳️ M4) | M |
 | **B4** | Aprovimi i mentorëve (PR-ja e Tringës) | S |
 
 ### C. Vetëm si vizatim në pitch
 
-"Kam aplikuar" dhe ndarja e ekipeve, biblioteka e dokumenteve, fluturimi i plotë 3D.
+"Kam aplikuar" dhe ndarja e ekipeve, biblioteka e dokumenteve.
 
-**Nëse nuk mjafton koha, shkurtojmë kështu:** M0 bëhet foto → A2 bëhet vizatim → F7 vetëm në ekranet e demos. **Lista A nuk shkurtohet.**
+**Nëse nuk mjafton koha, shkurtojmë kështu:** M0 mbetet vizatim → A2 bëhet vizatim → F7 vetëm në ekranet e demos. **Lista A nuk shkurtohet.**
 
 ### D. Pa kod, po aq e rëndësishme
 
@@ -404,7 +404,7 @@ Në grupin e drejtimit u njoftua se zgjidhen **tri projekte me nga 1,000 €**. 
 | Provat dhe punëtoritë me studentë | 170 |
 | Foto, zë dhe kontroll i përkthimeve | 150 |
 | Kodet QR dhe shtypi | 120 |
-| Harta 3D (çmimi duhet kontrolluar) | 100 |
+| Harta 3D (modeli ynë është falas, shuma mbetet e lirë) | 100 |
 | AI-ja, me kufi mujor | 60 |
 | Rezervë | 150 |
 | **Gjithsej** | **1,000** |
@@ -416,6 +416,15 @@ Shumat janë vlerësime. Nuk blejmë laptopë, syze VR apo reklama.
 ## 15. Rolet
 
 **Ndarja e roleve dhe e detyrave është ende në diskutim.** E vendosim bashkë, të pestë.
+
+**Propozimi i Gentit, 16 dhjetor:**
+
+| Kush | Çka |
+|---|---|
+| Genti dhe Flutura | Muzeu: Genti e ndërton kampusin në 3D, Flutura e vendos te faqja e muzeut |
+| Tringa dhe Anila | CampusCare: gabimet, privatësia, njoftimet, asistenti |
+| Greza | Puna pa kod: anketa, intervistat, testimi në telefon, video rezervë |
+| Flutura, me ndihmën e Gentit | Review dhe merge. Askush nuk e bën merge PR-në e vet pa review |
 
 Për kodin vlen një rregull që tani: çdo punë në degë të vet, me PR të vogël. Askush nuk shkruan drejt në `main`.
 
@@ -433,7 +442,7 @@ Për kodin vlen një rregull që tani: çdo punë në degë të vet, me PR të v
 | 6 | Kush i ndan ekipet | Organizatorët për secilën sfidë, studenti pranon | | | | |
 | 7 | Muzeu | Faqe publike e ndarë, i njëjti projekt | | | | |
 | 8 | A i lexon administratori kërkesat private? | Jo | | | | |
-| 9 | Rolet | Ende në diskutim, pika 15 | | | | |
+| 9 | Rolet | Propozimi te pika 15 | | | | |
 | 10 | SMU dhe StudentHub | I lidhim, nuk i zëvendësojmë | | | | |
 | 11 | Emri në vend të "mentor" | "Shok mbështetës" ose tjetër | | | | |
 
@@ -445,7 +454,7 @@ Për kodin vlen një rregull që tani: çdo punë në degë të vet, me PR të v
 - A lejohet kodi që ekzistonte para punëtorisë.
 - Kush e hap llogarinë për AI-në. Sot asistenti në aplikacion nuk është i lidhur.
 - Sa mirë përgjigjet modeli në shqipen e përditshme. E provojmë me 20 pyetje.
-- Sa kushton 3D-ja e Google-it dhe si punon në një telefon të zakonshëm.
+- Si punon modeli ynë 3D në një telefon të zakonshëm.
 - A na lejon UMIB-ja ta përdorim tekstin e udhëzuesit të SMU-së. Deri atëherë shkruajmë tonët dhe vendosim linkun.
 - A na lejon Ass. Agoni ta lidhim StudentHub-in, dhe a është për krejt UMIB-në.
 - Çka kërkon ligji për të dhënat e studentëve. Duhet dikush i kualifikuar.

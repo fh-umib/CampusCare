@@ -29,7 +29,8 @@ Shto çdo gjë që na ka kursyer ose na ka humbur kohë. Një rresht mjafton.
 | Asistenti i AI-së ekziston, por nuk është i lidhur me asnjë shërbim | Duhet dikush që e hap llogarinë dhe vë kufi shpenzimi |
 | Edhe dokumentet zyrtare kanë gabime: kalendari u ripublikua me vite të korrigjuara | Çdo fakt e kontrollon një njeri dhe ka datë |
 | Testet e kodit kaluan, por faqja prishej në Chrome-in e ri | E provojmë me dorë, në telefonin dhe laptopin e demos |
-| 3D-ja reale e Google-it e mbulon kampusin tonë | Çmimi dhe shpejtësia ende duhen provuar |
+| 3D-ja e Google-it kërkon llogari me pagesë dhe nuk lejohet të kopjohet | E ndërtojmë modelin tonë në Blender |
+| UMIB-ja i ka videot e veta nga ajri | I shikojmë si shembull gjatë ndërtimit |
 | umib.net ka lajme, orare dhe kalendarë që lexohen lehtë | Burim i mirë për asistentin dhe arritjet |
 
 ## Për punën në ekip
