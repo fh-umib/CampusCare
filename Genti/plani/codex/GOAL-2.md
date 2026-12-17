@@ -14,7 +14,7 @@ Everything in `GOAL.md` still holds, except where this file says otherwise. Wher
 |---|---|
 | Flight starts high over the park | Starts **outside the campus gate** and drives in, see section 3 |
 | Sign `FIMK` over the door | The **real sign**, see section 4 |
-| No logo anywhere | The real signs carry the university's round seal, so draw a simplified one yourself, see section 4 |
+| No logo anywhere | The real signs carry the university's round seal, so redraw the real one exactly, see section 4 |
 | Video rendered with EEVEE | Video and poster rendered with **Cycles** on the GPU |
 | One model for everything | One script, **two outputs**: a rich film scene, and a light web model |
 | Own materials only | You may also use everything in `assets/` (free CC0 files, put there by the owner). If `assets/` is missing or empty, build your own and say so in the report |
@@ -103,7 +103,17 @@ Exactly these words, with correct ë. Same place and size as in the photo: above
 
 **Over the big building's door** (`42-greza-36`): the same plate with four lines: `- Fakulteti i Teknologjisë Ushqimore`, `- Fakulteti i Gjeoshkencave`, `- Fakulteti i Edukimit`, `- Fakulteti Juridik`.
 
-**The seal:** your own simplified drawing: a ring, and inside it an open book above a pointed shield, in white and blue. No tiny text. Use it on both signs, on the gate and on the front of the big building's box (`73-video2023-0110`).
+**The logo is the real university logo, not a simplified one.** Reference: `refs/43-umib-logo.jpg` (left: the clean line version, middle and right: how it looks on the building), also `42-greza-21`, `42-greza-30` and `42-greza-23`. Redraw it exactly as clean vector shapes:
+- Outer ring, white, with dark blue-grey capitals running round it: `UNIVERSITETI • ISA BOLETINI • UNIVERSITY` over the top, `MITROVICË` at the bottom with three small stars on each side.
+- Inner disc, blue-grey. In it, in white: an open book with several pages on each side, a half sun rising behind it, and below it a wide pointed shield like a cut diamond, with thin lines running to the point.
+
+Where it goes:
+- **Gate:** the same drawing, all in polished metal. Raised, mirror-like, no blue and no white (`42-greza-27`).
+- **Both door signs:** white ring, blue middle, on the dark blue plate (`42-greza-36`).
+- **Red column of the Rectorate:** white and blue-grey, with the raised dark letters above it: `UNIVERSITETI - UNIVERSITY`, `"ISA BOLETINI"`, `MITROVICË` (`42-greza-30`).
+- **Front of the big building's box** (`73-video2023-0110`).
+
+Compare each one with the reference at full size. Any student here knows this logo and sees a wrong one at once.
 
 The web page's small label stays `FIMK`.
 
