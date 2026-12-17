@@ -71,3 +71,18 @@ Computer pictures are too clean. Add, so weakly that nobody notices it: a softne
 - The clouds at the gate are a little heavy. Thinner streaks, as in `42-greza-27`.
 
 Full size, 64 samples: 21 to 52 s a frame.
+
+## 9. The entrance is an open corridor, not a glass wall (owner's correction, do it with part 1)
+
+The film ends here, so this is one of the most important places. Reference: `refs/46-entrance-corridor-brightened.jpg`, top row: the real entrance, brightened so that the inside is visible. Also `42-greza-04` and `42-greza-08`.
+
+- It is **hollow**: a wide covered passage, open to the front, that runs deep into the building. Nothing closes it near the steps: no doors, no glass across it. Remove the glass wall that now stands across the back, and let the space go on at least 25 m, until it gets lost in the dark.
+- **Columns** continue inside, one behind the other, cream-coloured, smaller with distance. They show the depth.
+- **Ceiling:** light cream-brown, flat, with small round lamps in rows that lead inwards. It catches light from the paving outside and gets darker further in. It is not black.
+- **Right side:** a long wall of tall dark glass with thin vertical frames, running inwards, with weak reflections. **Left side:** cream stone at the front, then open and dark.
+- **Floor:** the same pale stone as the steps, continuing inside, slightly shiny, with the light from outside fading on it.
+- The light must fall off softly from front to back. Give it enough light bounces, and a few weak warm lamps inside, so that the eye can look **into** it.
+- The big white notice board is not in the photos. Remove it.
+- As the camera comes closer in the last seconds, the columns inside must shift against each other. That is what makes it look hollow.
+
+If sharper photos of the inside appear in `refs/`, they win over this text.
