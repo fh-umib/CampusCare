@@ -62,3 +62,12 @@ Computer pictures are too clean. Add, so weakly that nobody notices it: a softne
 6. Save your place in `PROGRESS.md` after every step. At 10 % of the usage limit: save, stop, wait.
 
 **Finished** when a stranger needs more than a second to say whether the five frames are photos, the film is rendered and watched from start to end, and section 7 of `GOAL-2.md` is ticked honestly.
+
+## 8. Result of the combined test
+
+`owner-tests/all-fixes-left-before-right-after.jpg`, made with `t3.py` and `look.py`. Trees, sun, clouds, Rectorate stone and column, and calmer clay work well together: take that direction. Three things in the test are wrong, so do not copy them:
+- The grain is far too strong. Use about a third of it.
+- The turf clumps show as dark dots on a smooth lawn. They must have the colour of the ground and be much denser, or the ground must be rougher.
+- The clouds at the gate are a little heavy. Thinner streaks, as in `42-greza-27`.
+
+Full size, 64 samples: 21 to 52 s a frame.
