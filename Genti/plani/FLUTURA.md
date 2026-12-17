@@ -19,6 +19,8 @@ Muzeu M0 është tashmë live (PR #9). Këtu është çka i duhet para pitch-it.
 5. Kur je e zënë, review e bën Genti.
 
 ## FL1 · Databaza e prodhimit, pastaj merge i PR #3
+
+**Issue:** [#15](https://github.com/fh-umib/CampusCare/issues/15)
 <!-- labels: operime,siguri,P1 | day: e enjte -->
 
 **Pse.** PR #3 (aprovimi i mentorëve) është i aprovuar. Nëse bashkohet para databazës, **askush nuk hyn dot**.
@@ -32,6 +34,8 @@ Muzeu M0 është tashmë live (PR #9). Këtu është çka i duhet para pitch-it.
 **Gati kur** të pesë provat kalojnë live. **Këtë e pret Tringa** për Njoftimet.
 
 ## FL2 · Llogari të reja për demon, cilësimet e adminit jashtë kodit
+
+**Issue:** [#16](https://github.com/fh-umib/CampusCare/issues/16)
 <!-- labels: siguri,backend,P1 | day: e enjte -->
 
 Kodi në planin e backend-it: **B5**. Detajet i dërgon Genti privatisht. Mos i shkruaj këtu.
@@ -44,6 +48,8 @@ Kodi në planin e backend-it: **B5**. Detajet i dërgon Genti privatisht. Mos i 
 **Gati kur** një person i dytë e konfirmon.
 
 ## FL3 · Vendi për 3D-në te faqja e kampusit
+
+**Issue:** [#17](https://github.com/fh-umib/CampusCare/issues/17)
 <!-- labels: muzeu,frontend,P1 | day: e premte -->
 
 **Pse.** Ti e bën vendin, Genti e sjell modelin. Kështu punojmë njëkohësisht pa i prekur skedarët e njëri-tjetrit.
@@ -69,6 +75,8 @@ export default function Campus3D(props: Campus3DProps);
 **Gati kur:** me `SHOW_3D = false` faqja është si sot. Me `true` dhe një `onFail` provë del vizatimi.
 
 ## FL4 · Përmbajtja e muzeut dhe "Hiqe këtë"
+
+**Issue:** [#18](https://github.com/fh-umib/CampusCare/issues/18)
 <!-- labels: muzeu,frontend,P1 | day: e premte -->
 
 **Skedarët:** `frontend/src/pages/museum/museumContent.ts`, `MuseumPage.tsx`.
@@ -82,6 +90,8 @@ export default function Campus3D(props: Campus3DProps);
 **Gati kur** një person i dytë i ka hapur të gjitha linket.
 
 ## FL5 · Muzeu në telefon dhe QR-ja e pitch-it
+
+**Issue:** [#19](https://github.com/fh-umib/CampusCare/issues/19)
 <!-- labels: muzeu,P1 | day: e shtunë | needs: FL3, FL4 -->
 
 Në pitch juria e skanon QR-në. Aty nuk ka provë të dytë.
@@ -96,6 +106,8 @@ Në pitch juria e skanon QR-në. Aty nuk ka provë të dytë.
 **Gati kur** dy telefona e kryejnë rrugën pa ndihmë.
 
 ## FL6 · Llogaria e AI-së: po ose jo
+
+**Issue:** [#20](https://github.com/fh-umib/CampusCare/issues/20)
 <!-- labels: operime,P2 | day: e shtunë, 18:00 -->
 
 Asistenti i Anilës (A4) punon **edhe pa AI**: i gjen faktet me kërkim dhe e tregon burimin. AI-ja vetëm e kupton më mirë pyetjen. Prandaj kjo nuk e ndal më pitch-in.
@@ -107,6 +119,8 @@ Asistenti i Anilës (A4) punon **edhe pa AI**: i gjen faktet me kërkim dhe e tr
 **Vendimi në 18:00:** A4 i kalon 20 pyetjet → asistenti prin në demo. Nuk i kalon → prijnë Njoftimet.
 
 ## FL7 · Demo gati: zgjimi, video rezervë, ngrirja
+
+**Issue:** [#21](https://github.com/fh-umib/CampusCare/issues/21)
 <!-- labels: operime,P1 | day: e diel | needs: FL5 -->
 
 - [ ] E shtunë në mbrëmje: prova e plotë e pitch-it me kronometër, në laptopin e pitch-it

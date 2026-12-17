@@ -7,6 +7,7 @@ Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for a
 | **`PLANI-FINAL.md`** | **Start here.** The final plan in Albanian: three doors (Gjej, Pyet, Bashkohu), the assistant, where we use AI and where not, teams, the 3D map, the pitch demo, the UMIB pilot and the voting table. |
 | `CampusCare - Plani per Grezen.docx` | The short version: two pages in Albanian, written for Greza, good for anyone who wants the idea quickly. Download it to open it in Word. |
 | **`idete/`** | The team's brain of ideas: every idea with its status, decisions and why, lessons, how SMU, StudentHub and Viber fit together, and a short diary. Add yours. |
+| [`plani/`](plani/README.md) | Plani i punës për secilin, me issue, dhe qëllimi për Codex |
 | `IMPROVE-FRONTEND.md` | Detailed frontend work items (F1–F28): the crash, the main flow, Albanian, the new look, accessibility. |
 | `IMPROVE-BACKEND.md` | Detailed backend work items (B1–B34): status, timers, impact numbers, museum data, pilot rules. Public version, without security details. |
 | `graphify/GRAPH_REPORT.md` | The architecture on one page: main parts, the most connected files, surprising links. **Agents: read this first, before opening code.** |

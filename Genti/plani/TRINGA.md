@@ -13,6 +13,8 @@ Skedarët e tu janë te `backend/`. Faqet i bën Anila. Ju lidh vetëm forma e p
 **Nëse nuk mjafton koha, shkurto nga fundi.** T1 nuk shkurtohet.
 
 ## T1 · Kërkesat anonime mbeten anonime kudo
+
+**Issue:** [#22](https://github.com/fh-umib/CampusCare/issues/22)
 <!-- labels: siguri,backend,P1 | day: e enjte -->
 
 Në planin e backend-it: **B1 dhe B2**. Detajet i dërgon Genti privatisht, sepse repo është publike. Mos i shkruaj në issue, PR apo commit: mjafton "rregullon B1, B2, detajet privatisht".
@@ -26,6 +28,8 @@ Në planin e backend-it: **B1 dhe B2**. Detajet i dërgon Genti privatisht, seps
 **Gati kur** stafi nuk e gjen dot se kush pyeti, as me listë, as me kërkim, dhe studenti ende e sheh historinë e vet. **Pa këtë live, në pitch nuk themi "anonime".**
 
 ## T2 · Fjalët e krizës në shqip, para çdo kufiri
+
+**Issue:** [#23](https://github.com/fh-umib/CampusCare/issues/23)
 <!-- labels: siguri,backend,P1 | day: e enjte -->
 
 **Pse.** Sot kontrolli njeh vetëm anglisht (`backend/src/modules/ai/ai.safety.ts:2`). Dhe te asistenti kufijtë kontrollohen **para** krizës (`ai.service.ts:31-33`), prandaj një student mbi limit merr gabim në vend të ndihmës.
@@ -43,6 +47,8 @@ Në planin e backend-it: **B1 dhe B2**. Detajet i dërgon Genti privatisht, seps
 **Gati kur** testet kalojnë dhe një student mbi limitin ditor e merr ndihmën.
 
 ## T3 · Një kërkesë, një status
+
+**Issue:** [#24](https://github.com/fh-umib/CampusCare/issues/24)
 <!-- labels: backend,P1 | day: e premte | needs: T1 -->
 
 **Pse.** Sot mentori përgjigjet në bisedë, por kërkesa mbetet "open". E mbyll bisedën, kërkesa prapë mbetet "open". Dhe mjafton ta **hapë** faqen që kërkesa t'i caktohet, ndërsa studentit i thuhet se ndihma filloi.
@@ -58,6 +64,8 @@ Në planin e backend-it: **B1 dhe B2**. Detajet i dërgon Genti privatisht, seps
 **Gati kur** testi "përgjigju, pastaj mbyll" jep të njëjtin status në listë, bisedë dhe dashboard. Pastaj Anila nis A5.
 
 ## T4 · Njoftimet: databaza dhe API-ja
+
+**Issue:** [#25](https://github.com/fh-umib/CampusCare/issues/25)
 <!-- labels: backend,P1 | day: e premte | needs: FL1 -->
 
 **Pse.** Ky është problemi që e dërguam në aplikim: njoftimet e shpërndara. Kur ndryshon diçka, përditësohet **i njëjti** njoftim dhe shihet çka ishte para.
@@ -106,6 +114,8 @@ type Announcement = {
 **Gati kur** Anila e ndërton faqen pa të pyetur për asnjë fushë.
 
 ## T5 · Stresi i lartë nuk i njofton të gjithë mentorët
+
+**Issue:** [#26](https://github.com/fh-umib/CampusCare/issues/26)
 <!-- labels: backend,P1 | day: e shtunë -->
 
 **Pse.** Sot niveli 4 ose 5 u dërgon njoftim të gjithë mentorëve dhe adminëve (`backend/src/services/stress.service.ts:44-61`). Ata nuk mund të bëjnë asgjë me të, dhe studenti nuk e ka kërkuar.
@@ -117,6 +127,8 @@ type Announcement = {
 **Gati kur** testi kalon. Pastaj Anila nis A6, ku vetë studenti vendos a do të pyesë dikë.
 
 ## T6 · Kontrolli i dytë i fakteve
+
+**Issue:** [#27](https://github.com/fh-umib/CampusCare/issues/27)
 <!-- labels: permbajtja,P1 | day: e premte në mëngjes -->
 
 **Pse.** Asistenti tregon vetëm fakte që i kanë parë dy vetë. Anila i mblodhi, ti i kontrollon.
@@ -129,6 +141,8 @@ type Announcement = {
 **Gati kur** asnjë rresht nuk ka kolonë të zbrazët.
 
 ## T7 · Mbrojtja standarde e hyrjes dhe e formave
+
+**Issue:** [#28](https://github.com/fh-umib/CampusCare/issues/28)
 <!-- labels: siguri,backend,P2 | day: nëse ka kohë | needs: T1 -->
 
 Në planin e backend-it: **B6**. Detajet privatisht nga Genti. Nëse duhet paketë e re, pyet Fluturën para se ta shtosh.
@@ -140,6 +154,8 @@ Në planin e backend-it: **B6**. Detajet privatisht nga Genti. Nëse duhet paket
 **Gati kur** testet kalojnë dhe demo nuk bllokohet nga përdorimi normal.
 
 ## T8 · Gjërat e humbura: të njëjtat rregulla si modulet tjera
+
+**Issue:** [#29](https://github.com/fh-umib/CampusCare/issues/29)
 <!-- labels: siguri,backend,P2 | day: nëse ka kohë | needs: T1 -->
 
 Në planin e backend-it: **B10**. Detajet privatisht nga Genti.

@@ -15,6 +15,8 @@
 Përveç kësaj: ia dërgoj Fluturës dhe Tringës privatisht detajet e sigurisë, dhe ndihmoj me review kur Flutura është e zënë.
 
 ## G1 · Fotot e FIMK-së dhe konfirmimi i ndërtesës
+
+**Issue:** [#11](https://github.com/fh-umib/CampusCare/issues/11)
 <!-- labels: muzeu,3D,P1 | day: e premte në mëngjes -->
 
 **Pse.** Videoja e UMIB-së i tregon pjesën e përparme, të pasme dhe kulmin. Nuk i tregon dy muret anësore dhe detajet afër tokës. Fotot e mia fitojnë mbi çdo foto tjetër.
@@ -34,6 +36,8 @@ Përveç kësaj: ia dërgoj Fluturës dhe Tringës privatisht detajet e siguris�
 **Gati kur** dosja ka së paku dy muret anësore dhe hyrjen. Pa to puna nis gjithsesi, dhe muret anësore hamendësohen.
 
 ## G2 · Përgatitja e dosjes për Codex
+
+**Issue:** [#12](https://github.com/fh-umib/CampusCare/issues/12)
 <!-- labels: muzeu,3D,P1 | day: e premte -->
 
 **Çka është gati:** `GOAL.md`, të dhënat e kampusit në metra, 18 foto referuese (vetëm në laptop) dhe kontrolli automatik `check_glb.py`, i provuar me një skedar të mirë dhe një të keq. Blender 5.3.1 punon brenda Codex-it.
@@ -47,6 +51,8 @@ Përveç kësaj: ia dërgoj Fluturës dhe Tringës privatisht detajet e siguris�
 **Gati kur** komanda e G3 mund të niset pa asnjë hap tjetër.
 
 ## G3 · Astra e ndërton kampusin, njëherësh
+
+**Issue:** [#13](https://github.com/fh-umib/CampusCare/issues/13)
 <!-- labels: muzeu,3D,P1 | day: e premte | needs: G2 -->
 
 **Nisja** (PowerShell):
@@ -70,6 +76,8 @@ Pastaj brenda Codex-it:
 **Gati kur** të gjitha kutitë e pjesës 9 në `GOAL.md` janë të vërteta.
 
 ## G4 · Kontrolli në fund, PR-ja dhe vendimi i së shtunës
+
+**Issue:** [#14](https://github.com/fh-umib/CampusCare/issues/14)
 <!-- labels: muzeu,3D,P1 | day: e shtunë | needs: G3, FL3 -->
 
 - [ ] `check_glb.py` kalon kur e nis unë, jo vetëm sipas raportit

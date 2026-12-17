@@ -1,6 +1,6 @@
 # Plani i punës: kush çka bën deri më 20 dhjetor
 
-Propozim i Gentit, 17 dhjetor 2026. Çdo detyrë ka një **issue**, dhe **statusi jeton aty**, jo në këto skedarë. Nuk pajtohesh me një detyrë? Shkruaje te issue.
+Propozim i Gentit, 17 dhjetor 2026. Çdo detyrë ka një [**issue**](https://github.com/fh-umib/CampusCare/issues), dhe **statusi jeton aty**, jo në këto skedarë. Nuk pajtohesh me një detyrë? Shkruaje te issue.
 
 | Kush | Pjesa | Plani |
 |---|---|---|

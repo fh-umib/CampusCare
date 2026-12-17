@@ -15,6 +15,8 @@ Skedarët e tu janë te `frontend/src/`, përveç dosjes `pages/museum/`, dhe do
 Para se të nisësh: bashko `anila/folder` me një PR të vogël, që faktet dhe tekstet t'i kenë të gjithë.
 
 ## A1 · Faqja zbardhet kur dërgohet një mesazh
+
+**Issue:** [#30](https://github.com/fh-umib/CampusCare/issues/30)
 <!-- labels: bug,frontend,P1 | day: e enjte, e para -->
 
 **Shkaku.** `frontend/src/components/support/SupportChat.tsx:6`:
@@ -33,6 +35,8 @@ Pa kllapa gjarpëruese, `useEffect` e merr si "pastrim" atë që kthen `scrollIn
 **Gati kur**, në Chrome të fundit: dërgon dy mesazhe, shkon te Dashboard, kthehesh. Asnjë faqe e bardhë, asnjë gabim në Console.
 
 ## A2 · Hiqet çdo gjë që nuk është e vërtetë
+
+**Issue:** [#31](https://github.com/fh-umib/CampusCare/issues/31)
 <!-- labels: frontend,P1 | day: e enjte -->
 
 **Pse.** Juria mund të pyesë "nga vjen ky numër?". Dhe "24/7" është i rrezikshëm në një aplikacion për mirëqenie.
@@ -54,6 +58,8 @@ Pa kllapa gjarpëruese, `useEffect` e merr si "pastrim" atë që kthen `scrollIn
 **Gati kur** çdo numër në ekran vjen nga databaza.
 
 ## A3 · Faqja e Njoftimeve
+
+**Issue:** [#32](https://github.com/fh-umib/CampusCare/issues/32)
 <!-- labels: frontend,P1 | day: e premte | needs: T4 -->
 
 **Pse.** Ky është ekrani kryesor i pitch-it. Me të matet edhe "Viber kundrejt CampusCare".
@@ -74,6 +80,8 @@ Pa kllapa gjarpëruese, `useEffect` e merr si "pastrim" atë që kthen `scrollIn
 **Gati kur** dikush jashtë ekipit e gjen një ndryshim salle pa ndihmë.
 
 ## A4 · "Pyet CampusCare": përgjigje me burim, ose "nuk e di"
+
+**Issue:** [#33](https://github.com/fh-umib/CampusCare/issues/33)
 <!-- labels: frontend,backend,P1 | day: e enjte – e premte | needs: T2, T6 -->
 
 **Pse.** Studenti pyet me fjalët e veta dhe merr datën e saktë, me burim. Kur nuk e dimë, e themi dhe e çojmë te një njeri.
@@ -98,6 +106,8 @@ Pa kllapa gjarpëruese, `useEffect` e merr si "pastrim" atë që kthen `scrollIn
 **Gati kur** testi kalon deri të shtunën në 18:00. Atëherë asistenti prin në demo. Ndryshe prin A3.
 
 ## A5 · Ndihma: një vend për përgjigje
+
+**Issue:** [#34](https://github.com/fh-umib/CampusCare/issues/34)
 <!-- labels: frontend,P1 | day: e shtunë | needs: A1, T3 -->
 
 **Pse.** Sot mentori ka dy kuti përgjigjeje dhe butona "Mark open / answered / closed". Dhe faqja e hap vetë kërkesën e parë.
@@ -113,6 +123,8 @@ Pa kllapa gjarpëruese, `useEffect` e merr si "pastrim" atë që kthen `scrollIn
 **Gati kur** përgjigjesh, mbyll, dhe studenti, mentori dhe lista e tregojnë të njëjtin status.
 
 ## A6 · Pas stresit: "Do të flasësh me dikë?"
+
+**Issue:** [#35](https://github.com/fh-umib/CampusCare/issues/35)
 <!-- labels: frontend,P1 | day: e shtunë | needs: T5 -->
 
 **Ku:** `pages/StressTrackerPage.tsx:150-168`, skedar i ri `components/safety/HelpCard.tsx`.
@@ -127,6 +139,8 @@ Pa kllapa gjarpëruese, `useEffect` e merr si "pastrim" atë që kthen `scrollIn
 **Gati kur** niveli 5 e tregon kartelën, "Po" e hap formën e plotësuar, dhe asnjë njoftim nuk shkon te stafi.
 
 ## A7 · Shqip në rrugën e demos
+
+**Issue:** [#36](https://github.com/fh-umib/CampusCare/issues/36)
 <!-- labels: frontend,P1 | day: e shtunë -->
 
 - [ ] Një skedar `frontend/src/i18n/sq.ts` me tekstet nga `TEKSTET-SHQIP.md`. Pa paketë të re
