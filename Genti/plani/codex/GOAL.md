@@ -16,7 +16,7 @@ You are GPT-6.3 Astra in Codex CLI on Windows 11. Work alone until every box in 
 4. `refs/` is for **looking only**. Never use those pictures as textures, never copy them into `out/` or `site/`. All materials are your own: plain colours, procedural, or small textures you bake.
 5. No git commits, pushes, branches or pull requests.
 6. No people, no readable car plates, no university logo. The sign above the FIMK door is a plain blue plate with the text `FIMK`.
-7. Do not stop to ask. Choose the simplest option that fits this file, and note the choice in `REPORT.md`.
+7. This runs overnight and nobody is there to answer. Do not stop to ask. Choose the simplest option that fits this file, and note the choice in `REPORT.md`.
 8. Never say something works unless you ran it or looked at the picture.
 
 ## 2. What is in this folder
@@ -24,7 +24,8 @@ You are GPT-6.3 Astra in Codex CLI on Windows 11. Work alone until every box in 
 | Path | What |
 |---|---|
 | `data/campus_local.json` | Real outlines in metres: 5 campus buildings with floor counts, 293 city buildings, 87 paths and roads, campus boundary. x = east, y = north, z = up |
-| `refs/` | **All pictures, in one folder.** Files 01 to 41 are listed in section 3. Everything else was collected by the team: any name, any order |
+| `refs/` | **All pictures, in one folder**, about 120. The best ones are listed in section 3 |
+| `refs-duplicates/` | Doubles and useless files. Ignore it |
 | `checks/` | Ready commands, tested in this sandbox: `check_glb.py` (the automatic check), `build_site.cmd`, `view_site.mjs`. Do not edit them |
 | `work/` | Your scripts, `.blend` files and test renders |
 | `out/` | Finished files only |
@@ -50,13 +51,20 @@ Tested on this PC inside the Codex sandbox: the `BLENDER_EEVEE` render works (ab
 |---|---|
 | `01-campus-aerial-from-west.jpg` | Whole campus. Left: the big building. Middle: **FIMK**. Right: the Rectorate. **Main reference** |
 | `02-fimk-front-crop.jpg` | FIMK's full front, enlarged. **Count strips and panels here** |
-| `10`, `11`, `12` | FIMK front from the south-west, then higher, then its roof |
-| `13`, `14` | FIMK back with the wooden annex, and the roof plant |
-| `15`, `22` | Campus from the Rectorate side, and from the north |
+| `73-video2023-0110`, `0135`, `0160`, `0185` | FIMK front and roof from the drone, sharp. **Best for proportions** |
+| `73-video2023-0710`, `0735`, `0760`, `0785`, `0810` | FIMK's **whole back**, the wooden annex, the roof plant |
+| `70-video2020-063s-STRAIGHT-DOWN` | All three buildings, roads, paving and park from straight above. **Use it for the ground and the roof outlines** |
+| `42-greza-03`, `04`, `05`, `07`, `08`, `10`, `40` | FIMK at eye height, December 2026: entrance, left wing, box, paving. **Best for materials and small details** |
+| `42-greza-02`, `09`, `17`, `19`, `28` | FIMK's box and right wing from the street |
+| `42-greza-26`, `42-greza-41` | FIMK's two **end walls**: right wing, left wing |
+| `10` to `14` | Older, smaller frames of FIMK's front, roof and back |
+| `15`, `22`, `73-video2023-0485`, `0910`, `0935` | Campus from the Rectorate side, and from the north |
 | `20`, `21` | The **big building** from straight above, and its own wooden annex. Not FIMK |
 | `23`, `24`, `25` | The **big building** front and side. Not FIMK |
 | `30`, `31` | Rectorate: front with the red obelisk, side |
-| `40`, `41` | Campus gate. Round stone plaza in the park |
+| `40`, `42-greza-24`, `25`, `27`, `41` | Campus gate and its booth. Round stone plaza in the park |
+| `50-…`, `60-…` | Found online by the team: UMIB's site, Google, social media. Mixed quality, some old |
+| `70-`, `73-`, `79-video…` | Frames from UMIB's drone videos of 2020, 2023 and 2019. The number is the second in the video; in `73-` it is tenths of a second |
 
 **Your first job, before any Blender work: analyse every picture in `refs/`.** Open each one, not only 01 to 41, and write `PICTURES.md`:
 
@@ -67,7 +75,7 @@ Tested on this PC inside the Codex sandbox: the `BLENDER_EEVEE` render works (ab
 
 From `.mp4`, `.mov` or `.webm` files, save useful frames to `work/frames/` with Blender and analyse those too. If a file cannot be opened, list it and go on. Then start part A, and keep going back to these pictures while you model.
 
-The big building and FIMK look alike. Do not mix them up: **FIMK is the lower one, between the big building and the Rectorate.**
+The big building and FIMK look alike. Do not mix them up: **FIMK is the lower one, between the big building and the Rectorate.** The sign above its door confirms it (`42-greza-08`): Fakulteti i Inxhinierisë Mekanike dhe Kompjuterike.
 
 ## 4. FIMK, read from the pictures
 
@@ -78,7 +86,7 @@ The outline is a long bar from north-west to south-east, about 115 m, with a box
 - **Left wing:** 5 terracotta vertical panels with 4 recessed dark glass strips between them, full height. Each strip is 3 storeys of dark glass with a lighter blue-green band at each floor, and a cream panel at the bottom.
 - **Link, right of the left wing:** cream frame, set back. A wide 2-storey window with a light band in the middle. Below it, the **main entrance**: an open recess with thin round white columns, glass doors behind, wide low steps, a ramp on the right. Blue sign plate above.
 - **Projecting box:** the strongest shape. Two blank cream stone faces, with one narrow vertical glass slot between them, slightly off centre. It stands on white columns over a recessed glass ground floor, with a low terrace and railing. Its left and right sides have a very large dark glass opening in a thick cream frame. It is about one storey higher than the wings.
-- **Right wing:** like the left one, starting with glass beside the box: 4 strips and 4 terracotta panels.
+- **Right wing:** like the left one but longer. A thin sliver of terracotta in the corner beside the box, then 5 glass strips and 5 terracotta panels, taking turns, ending with a panel at the outer corner.
 - White plinth along the bottom, with small low windows.
 
 **Back**
@@ -91,7 +99,10 @@ The outline is a long bar from north-west to south-east, about 115 m, with a box
 
 **Heights are not measured.** Wings are roughly 14 to 16 m to the parapet, the box one storey more. Solve it: place a camera that matches picture 01 using the known outlines of three buildings, then read the heights off the picture. Write the numbers you used in `REPORT.md`.
 
-**Not visible in pictures 01 to 41:** the two short end walls of the wings. Look for them in the rest of `refs/`. If they are not there: plain terracotta with the same windows as the back, and say so in `REPORT.md`.
+**End walls** (short sides of the wings, no ordinary windows on either)
+
+- **Right wing** (`42-greza-26`): two blank terracotta faces, one standing slightly further out. Between them a narrow open stair recess, full height, cream inside, with landings and dark railings. White plinth.
+- **Left wing** (`42-greza-41`): two blank terracotta faces with one narrow dark glass strip between them. A white service door at the bottom, near the back corner.
 
 ## 5. Everything else
 
@@ -111,7 +122,7 @@ The outline is a long bar from north-west to south-east, about 115 m, with a box
 1. Write **one script**, `work/build_campus.py`, that builds everything from `data/` with named constants at the top. Running it again gives the same result. No hand edits.
 2. First a rough version: all outlines raised to height, exported and passing the check. Copy it to `out/campus.glb`. **From then on `out/campus.glb` is always the best version that passes**, so there is always something to show.
 3. Then FIMK in detail. Then the rest.
-4. After each larger change, render the same five views to `work/views/` and **look at them**: A same view as picture 01, B as 02, C as 13, D at eye height in front of the entrance, E from straight above. Put your render beside the reference, list the three biggest differences, fix them, repeat. Stop when the remaining differences would not be noticed by a student.
+4. After each larger change, render the same five views to `work/views/` and **look at them**: A same view as picture 01, B as 02, C as 13, D at eye height in front of the entrance, E from straight above. Compare C also with `73-video2023-0710`, D with `42-greza-08`, E with `70-video2020-063s`. Put your render beside the reference, list the three biggest differences, fix them, repeat. Stop when the remaining differences would not be noticed by a student.
 5. Export `out/campus.glb` and save `out/campus.blend`.
 
 **Limits (the check enforces most of them)**
@@ -191,7 +202,7 @@ node checks/view_site.mjs /muzeu/kampusi 5
 - [ ] `check_glb.py` on `out/campus.glb` prints that all checks passed
 - [ ] `PICTURES.md` covers every file in `refs/`
 - [ ] Renders A to E exist, and you looked at each one beside its reference
-- [ ] Counted in your own render: left wing 5 panels and 4 glass strips, right wing 4 and 4, back windows in 3 rows
+- [ ] Counted in your own render: left wing 5 panels and 4 glass strips, right wing 5 and 5 plus the thin sliver, back windows in 3 rows with 4 and 5 columns, both end walls as in section 4
 - [ ] `out/flight.mp4` plays, has the right length and size, and you looked at frames from its start, middle and end
 - [ ] `out/poster.jpg`, `out/camera_path.json` and `out/campus.blend` exist
 - [ ] `build_site.cmd` ends with `SITE BUILD OK`, `view_site.mjs` shows no page error, and only the six listed files were added or replaced in `site/`
