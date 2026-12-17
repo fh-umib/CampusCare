@@ -244,3 +244,10 @@ Gate, entrance and route are approved: keep their look, framing and start. Usage
 8. **Gate letters** bolder, as in `42-greza-27`.
 
 Then one look at eight frames along the route, start the film with the script, and build the view from above and the page (section 8) while it renders. The fence and pillars on the street (`44-gate-from-street`) only matter for the view from above: simple is enough.
+
+**Seen in `work/rounds/round1`, add to the list above:**
+- **Flags must be right or not there.** The eagle on the Albanian flag and the map on Kosovo's are blobs now. Draw them correctly: this is shown in Kosovo, and everybody will look.
+- **Cars** look like toys. Softer bodies, real wheels, dark glass, reflections. If they stay toys, keep them far from the camera.
+- **View from above** (it opens the web page, so it counts as much as the film): the park is too empty and its lawn one flat green. Many more trees in rows along the paths, the plaza in clear shapes with `UMIB`, worn grass, cars on the road. The white blocks behind are copies of each other: fewer, different heights, balconies, some further away. The hills are too green and bumpy: longer, softer, hazier, brown-grey in December.
+- **FIMK back:** tiles are darker and redder than at the front. One material.
+- **Box view:** a bare tree stands right in front of the lens. Move it.
