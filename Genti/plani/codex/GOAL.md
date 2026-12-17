@@ -12,7 +12,7 @@ You are GPT-6.3 Astra in Codex CLI on Windows 11. Work alone until every box in 
 
 1. Write only inside this folder. Do not read other folders on this PC, except Blender and Node themselves.
 2. No downloads, no package installs, no web search, no online services. Everything you need is here. If something is missing, build it yourself or leave it out and write it in `REPORT.md`.
-3. Nothing from Google Maps or Google Earth, in any form.
+3. Pictures and video frames in `refs/` may come from anywhere: the team, UMIB, Google, social media. Study all of them closely, more angles mean a better model. The model itself is yours: build it from `data/` and what you see, with no imported 3D meshes or map tiles.
 4. `refs/` is for **looking only**. Never use those pictures as textures, never copy them into `out/` or `site/`. All materials are your own: plain colours, procedural, or small textures you bake.
 5. No git commits, pushes, branches or pull requests.
 6. No people, no readable car plates, no university logo. The sign above the FIMK door is a plain blue plate with the text `FIMK`.
@@ -25,7 +25,8 @@ You are GPT-6.3 Astra in Codex CLI on Windows 11. Work alone until every box in 
 |---|---|
 | `data/campus_local.json` | Real outlines in metres: 5 campus buildings with floor counts, 293 city buildings, 87 paths and roads, campus boundary. x = east, y = north, z = up |
 | `refs/` | Reference pictures, listed in section 3 |
-| `refs/genti/` | The owner's own photos of FIMK. They win over every other picture. May be empty |
+| `refs/genti/` | The team's own new photos. They win over every other picture. May be empty |
+| `refs/more/` | Pictures and video frames collected online. Unsorted, may be empty |
 | `checks/` | Ready commands, tested in this sandbox: `check_glb.py` (the automatic check), `build_site.cmd`, `view_site.mjs`. Do not edit them |
 | `work/` | Your scripts, `.blend` files and test renders |
 | `out/` | Finished files only |
@@ -59,6 +60,8 @@ Tested on this PC inside the Codex sandbox: the `BLENDER_EEVEE` render works (ab
 | `30`, `31` | Rectorate: front with the red obelisk, side |
 | `40`, `41` | Campus gate. Round stone plaza in the park |
 
+**Before modelling, go through every picture in `refs/genti/` and `refs/more/`.** For each useful one, note in `PROGRESS.md` which building and which side it shows, and what it adds. Skip old construction photos, interiors and doubles. If two pictures disagree, the newer one wins. When a side is now visible that section 4 calls unknown, build what you see.
+
 The big building and FIMK look alike. Do not mix them up: **FIMK is the lower one, between the big building and the Rectorate.**
 
 ## 4. FIMK, read from the pictures
@@ -83,7 +86,7 @@ The outline is a long bar from north-west to south-east, about 115 m, with a box
 
 **Heights are not measured.** Wings are roughly 14 to 16 m to the parapet, the box one storey more. Solve it: place a camera that matches picture 01 using the known outlines of three buildings, then read the heights off the picture. Write the numbers you used in `REPORT.md`.
 
-**Not visible in any picture:** the two short end walls of the wings. Use `refs/genti/` if it shows them. Otherwise plain terracotta with the same windows as the back, and say so in `REPORT.md`.
+**Not visible in pictures 01 to 41:** the two short end walls of the wings. Look for them in `refs/genti/` and `refs/more/`. If they are not there: plain terracotta with the same windows as the back, and say so in `REPORT.md`.
 
 ## 5. Everything else
 
