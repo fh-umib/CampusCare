@@ -229,3 +229,18 @@ onFail: (reason: 'no-webgl' | 'load-error' | 'timeout') => void;
 Both films: H.264, `yuv420p`, fast start, no sound track. `ffmpeg` is installed on this PC. Until the Cycles film is ready, build and test the page with `out/flight_preview.mp4`, then swap in the real one.
 
 **Priority:** 1. the film, 2. the view from above, 3. the page flow. All three are needed.
+
+## 9. Last fixes, after focus 7 and drive 1
+
+Gate, entrance and route are approved: keep their look, framing and start. Usage is limited, so work in this order, with few and small test renders, and write every finished step into `PROGRESS.md`.
+
+1. **`work/render_film.cmd` first.** It renders the film from a saved, self-contained `.blend` to `work/film_frames/`, skips frames that exist, and builds the MP4 at the end. The owner can start it with a double click, so the long render needs no usage from you. Test it on three frames and write the seconds per frame into `PROGRESS.md`.
+2. **Rectorate** (`42-greza-20`, `21`, `29`, `30`): it is a yellow box now. Paler grey-cream stone, real windows with depth, the dark canopy with the blue letters `Rektorati`, the wide red column that narrows to the top with the logo and lettering, five flags, hedges, cars in front.
+3. **Camera, frames 205 to 240:** a lamp post cuts through the picture and only lawn is visible. Turn back to FIMK sooner and keep posts out of the near view.
+4. **Lawn:** behind the first metres it looks like smooth green felt. Short, patchy, brown-green, with leaves and worn edges everywhere the camera looks.
+5. **Colours:** stone a little less yellow; tiles less orange, more brown-red (`44-gate-from-street`, `42-greza-19`). Remove the white band under FIMK's roof edge: in the photos there is only a thin dark line.
+6. **Life:** 8 to 12 parked cars with blank plates, a few larger bare trees, thin streaky clouds as in `42-greza-08`.
+7. **Logo on the door signs:** bright blue middle with white **lines**, as in `45-umib-logo-blue`. The text round the ring stays as in `43-umib-logo`.
+8. **Gate letters** bolder, as in `42-greza-27`.
+
+Then one look at eight frames along the route, start the film with the script, and build the view from above and the page (section 8) while it renders. The fence and pillars on the street (`44-gate-from-street`) only matter for the view from above: simple is enough.
