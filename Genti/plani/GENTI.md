@@ -29,7 +29,7 @@ Përveç kësaj: ia dërgoj Fluturës dhe Tringës privatisht detajet e siguris�
 - [ ] Hyrja: nga 10 m dhe nga afër (shkallët, rampa, shtyllat, dyert, tabela)
 - [ ] Nga afër: paneli i kuq, guri krem, xhami
 - [ ] Pjesa e pasme me aneksin prej druri
-- [ ] I vendos te `CampusCare-3D/refs/genti/` në laptop
+- [ ] I vendos te `CampusCare-3D/refs/` në laptop
 
 **Rregulla.** Telefoni horizontal, dritë dite, pa njerëz dhe pa targa. Fotot mbeten në laptop, nuk hyjnë në repo.
 

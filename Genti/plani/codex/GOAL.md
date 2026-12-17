@@ -24,9 +24,7 @@ You are GPT-6.3 Astra in Codex CLI on Windows 11. Work alone until every box in 
 | Path | What |
 |---|---|
 | `data/campus_local.json` | Real outlines in metres: 5 campus buildings with floor counts, 293 city buildings, 87 paths and roads, campus boundary. x = east, y = north, z = up |
-| `refs/` | Reference pictures, listed in section 3 |
-| `refs/genti/` | The team's own new photos. They win over every other picture. May be empty |
-| `refs/more/` | Pictures and video frames collected online. Unsorted, may be empty |
+| `refs/` | **All pictures, in one folder.** Files 01 to 41 are listed in section 3. Everything else was collected by the team: any name, any order |
 | `checks/` | Ready commands, tested in this sandbox: `check_glb.py` (the automatic check), `build_site.cmd`, `view_site.mjs`. Do not edit them |
 | `work/` | Your scripts, `.blend` files and test renders |
 | `out/` | Finished files only |
@@ -60,7 +58,14 @@ Tested on this PC inside the Codex sandbox: the `BLENDER_EEVEE` render works (ab
 | `30`, `31` | Rectorate: front with the red obelisk, side |
 | `40`, `41` | Campus gate. Round stone plaza in the park |
 
-**Before modelling, go through every picture in `refs/genti/` and `refs/more/`.** For each useful one, note in `PROGRESS.md` which building and which side it shows, and what it adds. Skip old construction photos, interiors and doubles. If two pictures disagree, the newer one wins. When a side is now visible that section 4 calls unknown, build what you see.
+**Your first job, before any Blender work: analyse every picture in `refs/`.** Open each one, not only 01 to 41, and write `PICTURES.md`:
+
+- A table: file, building, side, what it adds, how good it is. Skip doubles, interiors and old construction photos, and say so in one word.
+- For each side of FIMK, the best two or three pictures to work from.
+- What you learned that section 4 does not say or gets wrong: counts, proportions, materials, colours, small details. **What you can clearly see wins over section 4.** If two pictures disagree, the newer one wins.
+- What no picture shows.
+
+From `.mp4`, `.mov` or `.webm` files, save useful frames to `work/frames/` with Blender and analyse those too. If a file cannot be opened, list it and go on. Then start part A, and keep going back to these pictures while you model.
 
 The big building and FIMK look alike. Do not mix them up: **FIMK is the lower one, between the big building and the Rectorate.**
 
@@ -86,7 +91,7 @@ The outline is a long bar from north-west to south-east, about 115 m, with a box
 
 **Heights are not measured.** Wings are roughly 14 to 16 m to the parapet, the box one storey more. Solve it: place a camera that matches picture 01 using the known outlines of three buildings, then read the heights off the picture. Write the numbers you used in `REPORT.md`.
 
-**Not visible in pictures 01 to 41:** the two short end walls of the wings. Look for them in `refs/genti/` and `refs/more/`. If they are not there: plain terracotta with the same windows as the back, and say so in `REPORT.md`.
+**Not visible in pictures 01 to 41:** the two short end walls of the wings. Look for them in the rest of `refs/`. If they are not there: plain terracotta with the same windows as the back, and say so in `REPORT.md`.
 
 ## 5. Everything else
 
@@ -177,13 +182,14 @@ node checks/view_site.mjs /muzeu/kampusi 5
 ## 8. Keep going, and leave a trail
 
 - Keep `PROGRESS.md` short and current: done, doing, next, numbers. If you are interrupted, read it first and continue from there. Never start over.
-- Order if usage runs low: rough model → FIMK detail → flight video → web page → the rest of the campus.
+- Order if usage runs low: picture analysis → rough model → FIMK detail → flight video → web page → the rest of the campus.
 - Same error three times: change the approach.
 - `work/` may be messy. `out/` may not.
 
 ## 9. Done means all of this
 
 - [ ] `check_glb.py` on `out/campus.glb` prints that all checks passed
+- [ ] `PICTURES.md` covers every file in `refs/`
 - [ ] Renders A to E exist, and you looked at each one beside its reference
 - [ ] Counted in your own render: left wing 5 panels and 4 glass strips, right wing 4 and 4, back windows in 3 rows
 - [ ] `out/flight.mp4` plays, has the right length and size, and you looked at frames from its start, middle and end
