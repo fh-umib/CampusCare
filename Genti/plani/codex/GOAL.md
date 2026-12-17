@@ -26,7 +26,7 @@ You are GPT-6.3 Astra in Codex CLI on Windows 11. Work alone until every box in 
 | `data/campus_local.json` | Real outlines in metres: 5 campus buildings with floor counts, 293 city buildings, 87 paths and roads, campus boundary. x = east, y = north, z = up |
 | `refs/` | Reference pictures, listed in section 3 |
 | `refs/genti/` | The owner's own photos of FIMK. They win over every other picture. May be empty |
-| `checks/check_glb.py` | The automatic check. Do not edit it |
+| `checks/` | Ready commands, tested in this sandbox: `check_glb.py` (the automatic check), `build_site.cmd`, `view_site.mjs`. Do not edit them |
 | `work/` | Your scripts, `.blend` files and test renders |
 | `out/` | Finished files only |
 | `site/` | A checkout of the website. Part B happens here. If it is missing, do part A and stop |
@@ -37,7 +37,13 @@ Blender 5.3.1, always without a window:
 "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --python-exit-code 1 --python work\build_campus.py
 ```
 
-Tested on this PC inside the Codex sandbox: the `BLENDER_EEVEE` render works (about 8 s for a first frame), and so does the `.glb` export. Cycles runs on the Intel Arc GPU through oneAPI. If EEVEE ever crashes, use Cycles with few samples.
+Plain `python` is **not** available in the sandbox. Use the one inside Blender, with the standard library and numpy only:
+
+```
+"C:\Program Files\Blender Foundation\Blender 5.3\5.3\python\bin\python.exe" -X utf8 checks\check_glb.py out\campus.glb data\campus_local.json
+```
+
+Tested on this PC inside the Codex sandbox: the `BLENDER_EEVEE` render works (about 8 s for a first frame), and so do the `.glb` export and H.264 video (`image_settings.media_type = "VIDEO"`, then `file_format = "FFMPEG"`, `ffmpeg.format = "MPEG4"`, `ffmpeg.codec = "H264"`). Cycles runs on the Intel Arc GPU through oneAPI. If EEVEE ever crashes, use Cycles with few samples.
 
 ## 3. Reference pictures
 
@@ -153,7 +159,17 @@ Behaviour:
 - Small line under the canvas: `Model i thjeshtuar. Të dhënat e hartës: © OpenStreetMap contributors`, linked to `https://www.openstreetmap.org/copyright`.
 - All visible text in Albanian with correct ë and ç. Type and colours come from the museum's own CSS variables in `museum.css` (`--mz-paper`, ink, green). Works in its light and dark theme.
 
-Check it: from `site/`, run `npm run lint --workspace frontend` and `npm run build --workspace frontend`. Both pass without new warnings. Confirm in the build output that `three` is in its own chunk **when the component is loaded with `React.lazy`**: test with a temporary page and delete it afterwards. If a browser can run in your sandbox, test at 1440 × 900 and 375 × 812 and save screenshots in `work/web/`. If it cannot, say so plainly in `REPORT.md`.
+Check it with the ready commands, from the main folder:
+
+```
+checks\build_site.cmd
+node checks/view_site.mjs /muzeu/kampusi 5
+```
+
+- `npm run build` and the Vite dev server fail in this sandbox, because esbuild may not list the user folder. That is not your bug. `build_site.cmd` does the same work another way.
+- `view_site.mjs` opens the built site in headless Edge at 1440 × 900 and 375 × 812 and saves both pictures in `work/web/`. It renders without a graphics card, so it is slow: judge the look and the errors there, not the speed.
+- Nothing shows your component yet. For testing, load it with `React.lazy` from a temporary page, confirm in the build output that `three` is in its own chunk, look at the pictures, then undo the temporary page. The build also changes `site/frontend/tsconfig.tsbuildinfo`; that is fine.
+- Speed on real phones cannot be tested here. Say so in `REPORT.md`.
 
 ## 8. Keep going, and leave a trail
 
@@ -164,10 +180,10 @@ Check it: from `site/`, run `npm run lint --workspace frontend` and `npm run bui
 
 ## 9. Done means all of this
 
-- [ ] `python -X utf8 checks/check_glb.py out/campus.glb data/campus_local.json` prints that all checks passed
+- [ ] `check_glb.py` on `out/campus.glb` prints that all checks passed
 - [ ] Renders A to E exist, and you looked at each one beside its reference
 - [ ] Counted in your own render: left wing 5 panels and 4 glass strips, right wing 4 and 4, back windows in 3 rows
 - [ ] `out/flight.mp4` plays, has the right length and size, and you looked at frames from its start, middle and end
 - [ ] `out/poster.jpg`, `out/camera_path.json` and `out/campus.blend` exist
-- [ ] Lint and build pass in `site/`, and only the six listed files were added or replaced there
+- [ ] `build_site.cmd` ends with `SITE BUILD OK`, `view_site.mjs` shows no page error, and only the six listed files were added or replaced in `site/`
 - [ ] `REPORT.md`, one page: what was built, numbers against the limits, heights used, what was guessed, what was **not** tested, and the three weakest points
