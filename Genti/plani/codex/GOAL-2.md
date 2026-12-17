@@ -19,7 +19,8 @@ Everything in `GOAL.md` still holds, except where this file says otherwise. Wher
 | One model for everything | One script, **two outputs**: a rich film scene, and a light web model |
 | Own materials only | You may also use everything in `assets/` (free CC0 files, put there by the owner). If `assets/` is missing or empty, build your own and say so in the report |
 | 6 MB, 150,000 triangles, 120 draws, 25 materials | **10 MB, 250,000 triangles, 150 draws, 35 materials.** `checks/check_glb.py` already knows this |
-| Six files in `site/` | The same six, plus `site/frontend/public/models/campus-v1-env.hdr` (1 MB at most) if you use it for reflections |
+| The page flies through the 3D model, then you look around | **New page flow, see section 8:** look at the campus from above, tap FIMK, the film plays, choose a faculty |
+| Six files in `site/` | The list in section 8 |
 
 Pictures in `refs/` are still for **looking only**: never as textures, never copied to `out/` or `site/`. Still no people and no readable car plates.
 
@@ -84,7 +85,7 @@ The road runs straight from the gate into the campus. Driving in, the **Rectorat
 - 20 to 22 seconds, 1920 × 1080, **24 fps**, H.264, high quality, 60 MB at most, no sound.
 - One smooth move, like a good drone pilot: slow at both ends, no jerk at the turn, horizon always level, lens about 24 to 28 mm. Plot speed and turning rate per frame and remove every spike.
 - Light motion blur. A little depth of field at most.
-- Write the same path to `out/camera_path.json` in the old format, and use it on the web page with the new duration.
+- Write the same path to `out/camera_path.json` in the old format. The web page plays the film itself, not this path, see section 8.
 
 **The gate**, from `42-greza-22`, `24`, `25`, `27` and `40-gate`: a long beam clad in light grey metal panels with visible joints, on round columns. Raised metal letters in two lines: `UNIVERSITETI I MITROVICËS - UNIVERSITY OF MITROVICA` and below it `"ISA BOLETINI"`, with the round seal on the left. Dark slanted screens at the side. A small booth with windows, a dark roof edge and an air conditioner. Red barrier posts with a white arm. Lamp post, kerbs, herringbone footpath, bushes.
 
@@ -131,6 +132,7 @@ The web page's small label stays `FIMK`.
 - Reflections from a small blurred version of the same sky, `campus-v1-env.hdr`. Filmic tone mapping. The sun in the same direction as in the film.
 - Trees as a few crossed leaf cards with soft edges, not solid lumps.
 - The web page should look like the same place at the same hour as the film. Your code refuses files over 6 MB: raise that to 10.
+- The web model is now seen **from above, from every side**. Put the quality where that view needs it: roofs with their real plant and gravel, all three buildings, the gate, the park with its plaza, roads, car parks, trees, the near town. Bake light for all of it, not only for FIMK.
 
 ## 6. Order of work
 
@@ -167,6 +169,53 @@ Update `PROGRESS.md` after every step. If you are interrupted, continue from the
 - [ ] `out/before-after.jpg`: five pairs, `v1` beside now, and the photo beside them
 - [ ] `check_glb.py` passes on `out/campus.glb`, and the counts of `GOAL.md` section 9 are still right
 - [ ] `out/poster.jpg`, `out/camera_path.json` and `out/campus.blend` are new and belong to the same version of the model
-- [ ] `build_site.cmd` ends with `SITE BUILD OK`, the page has no errors at both sizes, the new flight plays on it, and skip, drag, zoom, tap, reduced motion and `onFail` still work
-- [ ] Only the listed files were changed in `site/`
+- [ ] `build_site.cmd` ends with `SITE BUILD OK`, the page has no errors at both sizes, and you went through the whole flow of section 8 in Edge at both sizes, with a picture of each step in `work/web/`
+- [ ] The view from above was compared with `01-campus-aerial-from-west` and `73-video2023-0135` in at least three rounds, from four sides
+- [ ] Only the files listed in section 8 were changed in `site/`
 - [ ] `REPORT.md` is rewritten: what changed, numbers, which files from `assets/` were used, what was not tested, and the five weakest points, honestly
+
+## 8. The web page: from above, film, choice
+
+This is what the owner wants to reach in the end, for everybody to see: **very realistic, on the website.** It replaces the page behaviour in `GOAL.md` section 7 (the list that starts with "Poster first"). Everything else there still holds.
+
+**Step 1, from above.** Poster, then the 3D model, seen from a drone's height with the whole campus in the frame. It turns slowly by itself until the visitor touches it. Drag spins it **all the way round**, wheel or pinch zooms, a limited tilt. Never under the ground, never lost in the town. On a phone one finger sideways spins, up and down still scrolls the page. There is no 3D flight at the start any more.
+
+**Step 2, tap FIMK.** Only FIMK can be chosen. It lights up gently on hover and has its label `FIMK`, always readable. The button `Hyr në FIMK` under the picture does the same.
+
+**Step 3, the film.** The camera glides towards the gate for about one second while the picture fades into the film, which begins outside the gate. The film fills the same frame and ends at FIMK's entrance.
+- Muted, `playsInline`, started by the tap. Begin loading it quietly once the model is ready, so it starts at once.
+- A button `Kalo videon` jumps to step 4.
+- If the film fails or does not start within 4 seconds, go to step 4. Nobody gets stuck.
+- With `prefers-reduced-motion`, skip the film and go to step 4.
+
+**Step 4, the choice.** The last frame stays, as a sharp still that matches the film's end exactly, with no jump. Over it, two large buttons, named as on the sign:
+- `Fakulteti i Inxhinierisë Mekanike dhe Kompjuterike` calls `onOpenFimk()`
+- `Fakulteti Ekonomik` calls `onOpenEkonomik()`. If the page does not pass that function, the button is shown disabled with the small text `së shpejti`
+- `Kthehu te kampusi` goes back to step 1, at the same view as before
+
+The buttons must be readable on the picture, at least 44 px high, reachable by keyboard, with the focus moved to the first one. They must not cover the sign. On a phone they may sit under the picture.
+
+**The agreement with the teammate grows by one optional line**, the rest is unchanged:
+
+```ts
+onOpenFimk: () => void;
+onOpenEkonomik?: () => void;
+onFail: (reason: 'no-webgl' | 'load-error' | 'timeout') => void;
+```
+
+**Files in `site/`, all paths below `site/frontend/`:**
+
+| File | Limit |
+|---|---|
+| `public/models/campus-v1.glb` | 10 MB |
+| `public/models/campus-v1.jpg`, poster **from above**, same view as the first 3D frame | 300 KB |
+| `public/models/campus-v1-env.hdr`, if used | 1 MB |
+| `public/models/campus-v1-film.mp4`, 1080p | 14 MB |
+| `public/models/campus-v1-film-720.mp4`, for phones | 6 MB |
+| `public/models/campus-v1-entrance.jpg`, last frame of the film | 350 KB |
+| `src/pages/museum/campus3d/Campus3D.tsx`, `campusScene.ts`, `campus3d.css` | |
+| `src/pages/museum/campus3d/cameraPath.ts` | Delete it if nothing uses it |
+
+Both films: H.264, `yuv420p`, fast start, no sound track. `ffmpeg` is installed on this PC. Until the Cycles film is ready, build and test the page with `out/flight_preview.mp4`, then swap in the real one.
+
+**Priority:** 1. the film, 2. the view from above, 3. the page flow. All three are needed.
