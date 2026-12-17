@@ -1,0 +1,172 @@
+# GOAL 2: make it look real
+
+You are GPT-6.3 Astra. You finished `GOAL.md` in 24 minutes. The shapes and counts are good. The owner's verdict: **"I need it more realistic. Better graphics, better materials, better lighting, colours."** He also wants a different flight and the real sign over the door.
+
+This round is about **quality, not speed**. You have the whole night. Nobody is there to answer, so do not stop to ask. Do not finish early: work until a person could take a frame of the video for a real photo at first glance, or until you can prove with pictures that three more rounds changed nothing visible.
+
+Everything in `GOAL.md` still holds, except where this file says otherwise. Where they disagree, **this file wins**. The first version is saved in `v1/`. Never change that folder. Use it for before-and-after comparisons.
+
+---
+
+## 1. What changes
+
+| Was | Now |
+|---|---|
+| Flight starts high over the park | Starts **outside the campus gate** and drives in, see section 3 |
+| Sign `FIMK` over the door | The **real sign**, see section 4 |
+| No logo anywhere | The real signs carry the university's round seal, so draw a simplified one yourself, see section 4 |
+| Video rendered with EEVEE | Video and poster rendered with **Cycles** on the GPU |
+| One model for everything | One script, **two outputs**: a rich film scene, and a light web model |
+| Own materials only | You may also use everything in `assets/` (free CC0 files, put there by the owner). If `assets/` is missing or empty, build your own and say so in the report |
+| 6 MB, 150,000 triangles, 120 draws, 25 materials | **10 MB, 250,000 triangles, 150 draws, 35 materials.** `checks/check_glb.py` already knows this |
+| Six files in `site/` | The same six, plus `site/frontend/public/models/campus-v1-env.hdr` (1 MB at most) if you use it for reflections |
+
+Pictures in `refs/` are still for **looking only**: never as textures, never copied to `out/` or `site/`. Still no people and no readable car plates.
+
+## 2. What is wrong now
+
+These were found by putting your renders beside the photos. Fix every line. Find the ones that are missing here yourself.
+
+**Light and colour**
+
+1. Shadows are strongly blue. The car park behind FIMK and the court of the big building look like **water**. Real shadows are soft, dark and nearly neutral.
+2. The light is flat and grey, with no feeling of a time of day. Wanted: low warm sun from the south-west, long soft shadows, a real sky with thin clouds, like `42-greza-05`, `42-greza-08` and `42-greza-19`.
+3. A white fog ring starts right behind the campus and swallows the town. In photo 01 the air is clear, with only a little haze on the hills.
+4. The cream stone is too white. In the photos it is a **warm tan**, with clear, thin, dark joints between the panels.
+5. The terracotta has two different colours: salmon in front, dark brown-red like brick at the back (view C). It is one material: matt, warm red-orange panels with thin dark joints and tiny differences from panel to panel.
+
+**Glass**: the thing that gives it away most
+
+6. Every pane is the same flat blue-grey. Real glass here is dark and mirrors the sky, the clouds, the evening light and the building opposite. Look at `42-greza-08`: in one window you see the sunset, in the next the projecting box.
+7. Every pane must sit at a very slightly different angle (a few tenths of a degree), so that reflections break from pane to pane. Behind the glass: a dim interior with floor edges, some blinds, a few ceiling lights.
+8. The light bands at each floor are too pale and too even.
+
+**FIMK**
+
+9. The entrance recess is far too shallow and too bright. In `42-greza-08` and `42-greza-04` it is a **deep dark passage**: dark ceiling with small round lamps, several columns one behind the other, dark glass on the right and far at the back.
+10. Missing small things at the entrance: the thin lamp post, the round wooden bin, the benches with iron legs, the bike rack, the red alarm box, the notice board. Small real things make it believable.
+11. The tops of the end panels show red on the roof. The parapet is white with a dark metal edge.
+
+**Other buildings**
+
+12. Rectorate pyramid: four flat sides of dark, almost black glass with thin frames. Yours is light blue and looks round.
+13. Rectorate end wall: separate square windows on both sides of a dark recessed middle (`79-video2019-010s`, `42-greza-15`), not long strips.
+14. The plaza in the park is a clear shape: a round sun, an open book, and a pointed shield below, with `UMIB` in white stones (`79-video2019-030s`, `70-video2020-063s`). Make it recognisable from the air.
+15. The gate is a placeholder. The flight now starts there, so it must become one of the best parts of the model, see section 3.
+
+**Ground and plants**
+
+16. Grass is a blurred green carpet. Real grass here is short, patchy, green and brown, with bare earth at the edges and **fallen leaves** (`42-greza-12`, `42-greza-26`).
+17. Trees are toy shapes in bright red and orange. Use real trees with trunks, branches and leaves. Colours: mostly dull green and ochre, a little rust. Mix sizes. Include small dark conifers and thin young trees with bare branches.
+18. Paving is clean and even. Real slabs differ in tone, some are stained, the joints are dark with earth and moss, and darker bands cross them (`42-greza-08`, `42-greza-34`). The footpath along the road is grey herringbone brick (`42-greza-27`).
+19. The road needs asphalt grain, patches, kerbs, drain covers, white lines and the zebra crossing.
+20. No cars, street lamps, hedges, flag poles or sign boards, so the place looks abandoned. Add them. Cars: 8 to 12 simple but good ones in the real parking places, in grey, white, black and dark blue, plates blank.
+
+**Background**
+
+21. The town is a few pale boxes with empty grass between them. In photo 01 a **dense town** starts right behind the campus: red tiled roofs, white and grey houses, rows of white blocks with 8 to 12 floors. Give houses pitched roofs, windows and different plaster colours. Fill gaps beyond the map data with believable houses out to the hills.
+22. The hills are grey paper shapes with sharp peaks. Real ones are long, rounded and wooded, with one taller cone-shaped hill in the north-west (`70-video2020-036s`).
+
+## 3. The new flight
+
+The owner's words: it should start at the real entrance of the campus, pass the Rectorate, then turn right to FIMK.
+
+The road runs straight from the gate into the campus. Driving in, the **Rectorate is on the left and FIMK is on the right**. See `42-greza-27` (the gate from outside), `73-video2023-0035` (the gate and the road) and `70-video2020-063s` (the gate is at the left edge).
+
+| Seconds | Camera |
+|---|---|
+| 0 to 4 | Outside the gate on the road, about 2.5 m high, looking in, close to the view of `42-greza-27`. The lettering on the beam is readable. The barrier **opens** while the camera starts to move |
+| 4 to 7 | Through the gate, under the beam, booth on the right. Never through a solid part |
+| 7 to 12 | Along the road, rising gently to about 6 m. The view turns a little left to the Rectorate with its red obelisk, flags and dark pyramid. FIMK's right wing and box grow ahead on the right |
+| 12 to 17 | Past FIMK's projecting box, with the reflections moving over its glass. Then a wide smooth **turn to the right** into the entrance court, sinking to about 2 m |
+| 17 to 21 | Slowly across the paving to the steps. Ends in front of the entrance with the whole sign readable and the dark passage behind, as if about to walk in. Holds for one second |
+
+- 20 to 22 seconds, 1920 × 1080, **24 fps**, H.264, high quality, 60 MB at most, no sound.
+- One smooth move, like a good drone pilot: slow at both ends, no jerk at the turn, horizon always level, lens about 24 to 28 mm. Plot speed and turning rate per frame and remove every spike.
+- Light motion blur. A little depth of field at most.
+- Write the same path to `out/camera_path.json` in the old format, and use it on the web page with the new duration.
+
+**The gate**, from `42-greza-22`, `24`, `25`, `27` and `40-gate`: a long beam clad in light grey metal panels with visible joints, on round columns. Raised metal letters in two lines: `UNIVERSITETI I MITROVICËS - UNIVERSITY OF MITROVICA` and below it `"ISA BOLETINI"`, with the round seal on the left. Dark slanted screens at the side. A small booth with windows, a dark roof edge and an air conditioner. Red barrier posts with a white arm. Lamp post, kerbs, herringbone footpath, bushes.
+
+## 4. The signs
+
+**Over FIMK's door** (`42-greza-08`, `42-greza-04`). Dark blue plate, about 2.9 times as wide as high, with a round light metal seal on the left and white text, left-aligned, on three lines:
+
+```
+- Fakulteti i Inxhinierisë Mekanike
+  dhe Kompjuterike
+- Fakulteti Ekonomik
+```
+
+Exactly these words, with correct ë. Same place and size as in the photo: above the single column, under the long window. A clean sans-serif font that is already on this PC. Convert it to geometry or bake it into a texture. It must be sharp in the last second of the video and on the web page at phone size.
+
+**Over the big building's door** (`42-greza-36`): the same plate with four lines: `- Fakulteti i Teknologjisë Ushqimore`, `- Fakulteti i Gjeoshkencave`, `- Fakulteti i Edukimit`, `- Fakulteti Juridik`.
+
+**The seal:** your own simplified drawing: a ring, and inside it an open book above a pointed shield, in white and blue. No tiny text. Use it on both signs, on the gate and on the front of the big building's box (`73-video2023-0110`).
+
+The web page's small label stays `FIMK`.
+
+## 5. How to make it real
+
+**Film scene (no limits except memory and time)**
+
+- `work/build_campus.py` stays the single source. Put things that are only for the film in a collection called `FILM`, which is never exported.
+- **Sky:** light the scene with one real sky from `assets/` plus a matching sun lamp in the same direction. Turn it so that the sun stands in the south-west and the entrance court gets warm light. Try both skies on the same frame, then choose.
+- **Materials:** colour, roughness and bump for everything the camera comes close to. Nothing is perfectly clean, flat or one colour. Vary each panel and slab a little in tone and roughness. Add faint dirt near the ground, under window sills and at the joints.
+- **Edges:** a small bevel on stone, frames, steps and kerbs, so that edges catch the light.
+- **Real depth:** panel joints, window frames, reveals, handrails and the sign plate have thickness.
+- **Plants:** real tree and grass models, instanced, with random size, rotation and tint. Full grass only near the camera path.
+- **Colour:** AgX, natural contrast, exposure like a good phone photo. Compare with the photos, not with other renders.
+
+**Cycles on this laptop, measured on your first scene:** Intel Arc 140V through oneAPI, 1920 × 1080, 96 samples with denoising, 25 s for a frame over the park and 46 s in front of the entrance.
+
+- Budget: **45 s per frame on average, 7 hours at most for the whole video.** Measure five frames along the path before you start the long render, and lower samples, light bounces or grass until it fits.
+- Render single PNG frames to `work/film_frames/` in a background process, skipping frames that exist, so an interruption costs nothing. Look in on it regularly. Build the MP4 from the frames at the end, with Blender.
+- First render 24 frames in a row from two places and check them for **flicker** and crawling noise.
+
+**Web model**
+
+- Bake what makes it look real and costs a phone nothing: soft shadows and bounced light from Cycles into one or two textures on a second UV set, for the ground and FIMK first.
+- Good small tiling textures for stone, terracotta, paving, asphalt and grass, 512 to 1024 px, WebP.
+- Reflections from a small blurred version of the same sky, `campus-v1-env.hdr`. Filmic tone mapping. The sun in the same direction as in the film.
+- Trees as a few crossed leaf cards with soft edges, not solid lumps.
+- The web page should look like the same place at the same hour as the film. Your code refuses files over 6 MB: raise that to 10.
+
+## 6. Order of work
+
+1. Read `PROGRESS.md`, then this file. Open the photos named here again, **one by one at full size**, not only as small sheets. Note in `work/REVIEW-2.md` what you see in each that your model lacks.
+2. New camera path with a quick EEVEE preview, `out/flight_preview.mp4`. Check it from start to end. From then on there is always a new video to show.
+3. Signs and gate. Then light and sky. Then glass, stone, terracotta, paving. Then plants and ground. Then town and hills. Then the small things.
+4. Review rounds in Cycles on eight fixed views, at full size, each beside its photo:
+
+| View | Beside |
+|---|---|
+| Gate from outside | `42-greza-27` |
+| Rectorate from the road | `42-greza-20`, `73-video2023-0085` |
+| FIMK box and right wing from the street | `42-greza-28` |
+| Court with the box | `42-greza-05` |
+| Entrance, end of the flight | `42-greza-08` |
+| FIMK back | `73-video2023-0710` |
+| FIMK front from the air | `73-video2023-0135` |
+| Whole campus | `01-campus-aerial-from-west` |
+
+   In each round, write the **five things that most give it away as computer-made**, fix them, render again. At least **six rounds**. Judge like a strict photographer who wants to prove it is fake. Crop into details too: one window, one corner, one step, one tree.
+5. Long Cycles render of the video. While it runs, build the web model and the page, as long as that does not slow the render much.
+6. Poster in Cycles, 1920 × 1080: the best frame of the court with the sign.
+7. Final checks, then the report.
+
+Update `PROGRESS.md` after every step. If you are interrupted, continue from there. If usage or time runs low: video first, web page second, views from behind last.
+
+## 7. Done means all of this
+
+- [ ] `out/flight.mp4` follows section 3, is rendered in Cycles, and you looked at a frame from every second of it
+- [ ] The barrier opens, the camera touches nothing, and the speed has no jumps
+- [ ] In the last second the sign can be read word for word, and it matches section 4 letter by letter
+- [ ] All 22 points of section 2 are fixed. `work/REVIEW-2.md` names for each one the render that proves it
+- [ ] At least six review rounds are written down, with pictures in `work/rounds/`
+- [ ] `out/before-after.jpg`: five pairs, `v1` beside now, and the photo beside them
+- [ ] `check_glb.py` passes on `out/campus.glb`, and the counts of `GOAL.md` section 9 are still right
+- [ ] `out/poster.jpg`, `out/camera_path.json` and `out/campus.blend` are new and belong to the same version of the model
+- [ ] `build_site.cmd` ends with `SITE BUILD OK`, the page has no errors at both sizes, the new flight plays on it, and skip, drag, zoom, tap, reduced motion and `onFail` still work
+- [ ] Only the listed files were changed in `site/`
+- [ ] `REPORT.md` is rewritten: what changed, numbers, which files from `assets/` were used, what was not tested, and the five weakest points, honestly

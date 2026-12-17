@@ -1,4 +1,4 @@
-"""Checks campus.glb against the limits in GOAL.md. Plain Python, nothing to install.
+"""Checks campus.glb against the limits in GOAL-2.md. Plain Python, nothing to install.
 
 Usage: python check_glb.py <campus.glb> <campus_local.json>
 Exit code 0 = every check passed.
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 REQUIRED = ["FIMK", "BIG_BUILDING", "RECTORATE", "DORMITORY", "CANTEEN", "GROUND", "ROADS", "TREES", "CITY"]
-MAX_MB, MAX_TRIANGLES, MAX_DRAWS, MAX_MATERIALS, MAX_FIMK_TRIANGLES = 6, 150_000, 120, 25, 60_000
+MAX_MB, MAX_TRIANGLES, MAX_DRAWS, MAX_MATERIALS, MAX_FIMK_TRIANGLES = 10, 250_000, 150, 35, 120_000
 HEIGHTS = {"FIMK": (12, 24), "BIG_BUILDING": (20, 36), "RECTORATE": (6, 18), "DORMITORY": (14, 26), "CANTEEN": (5, 15)}
 TOLERANCE = 3.0  # metres the model may stick out of the OpenStreetMap outline
 
