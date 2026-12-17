@@ -4,6 +4,8 @@ Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for a
 
 | File | What it is |
 | --- | --- |
+| **`MEGA-PLANI.md`** | **The road, step by step** (Albanian, by Flutura, 16 Dec): today → workshop → pilot → growth. Joins every team doc, resolves the conflicts, roles, what Genti asked of Flutura, the museum inside CampusCare, financing options for the team to decide, the new votes. |
+| `FLUTURA-FIMK-LIVING-MUSEUM.md` | Flutura's full museum plan: rooms, "from memory to action", QR route, admin panel, 12 weeks, 1,000 € proposal, the pitch moment. |
 | **`PLANI-FINAL.md`** | **Start here.** The final plan in Albanian: three doors (Gjej, Pyet, Bashkohu), the assistant, where we use AI and where not, teams, the 3D map, the pitch demo, the UMIB pilot and the voting table. |
 | `CampusCare - Plani per Grezen.docx` | The short version: two pages in Albanian, written for Greza, good for anyone who wants the idea quickly. Download it to open it in Word. |
 | **`idete/`** | The team's brain of ideas: every idea with its status, decisions and why, lessons, how SMU, StudentHub and Viber fit together, and a short diary. Add yours. |
