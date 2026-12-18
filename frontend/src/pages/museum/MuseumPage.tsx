@@ -5,10 +5,9 @@ import {
   useCallback,
   useEffect,
   useState,
-  type KeyboardEvent,
   type ReactNode
 } from 'react';
-import { Link, Navigate, Route, Routes, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { ACHIEVEMENTS, CAMPUSCARE_PROJECT, FACULTY, PROTOTYPE_NOTICE, REMOVAL_REQUEST } from './museumContent';
 import type { Campus3DFailReason } from './campus3d/Campus3D';
@@ -29,7 +28,7 @@ function usePageTitle(title: string) {
   }, [title]);
 }
 
-function MuseumHeader() {
+function MuseumHeader({ campusOpen }: { campusOpen: boolean }) {
   return (
     <header className="mz-header">
       <Link to="/muzeu" className="mz-brand">
@@ -40,41 +39,26 @@ function MuseumHeader() {
         </span>
       </Link>
       <nav aria-label="Muzeu" className="mz-header-nav">
-        <Link to="/muzeu/kampusi">Kampusi</Link>
-        <Link to="/muzeu/fimk">Salla e FIMK-së</Link>
+        {campusOpen ? <Link to="/muzeu">Kampusi</Link> : null}
+        <Link to="/muzeu/fimk">Muzeu i FIMK-së</Link>
         <Link to="/">CampusCare</Link>
       </nav>
     </header>
   );
 }
 
-function Entrance() {
-  usePageTitle(MUSEUM_TITLE);
-  return (
-    <section className="mz-entrance" aria-labelledby="mz-entrance-title">
-      <p className="mz-kicker">{FACULTY.university}</p>
-      <h1 id="mz-entrance-title">
-        Çdo gjeneratë lë diçka pas.
-        <span>Çka do të lërë e jona?</span>
-      </h1>
-      <p className="mz-lead">
-        Projektet, garat dhe njerëzit e {FACULTY.nameOf} në një vend. I hapur për këdo: studentë, nxënës, prindër dhe
-        alumni.
-      </p>
-      <div className="mz-actions">
-        <Link className="mz-button mz-button-primary" to="/muzeu/kampusi">Hyr në muze</Link>
-        <Link className="mz-button" to="/muzeu/fimk">Shko drejt te salla e FIMK-së</Link>
-      </div>
-      <p className="mz-notice">{PROTOTYPE_NOTICE}</p>
-    </section>
-  );
-}
+// #61 (Genti's plan): /muzeu opens on the 3D campus. Campus3D does the rest by itself:
+// the view from above, the film, and the choice of faculty. FIMK opens the museum (/muzeu/fimk).
+// When the 3D cannot run (no WebGL, the file does not arrive, it crashes or reports onFail),
+// the visitor goes straight to the museum. Nobody is left outside.
 
-// FL3 (#17): the one switch for the 3D campus. Decided on Saturday evening (G4). Off: the page is the drawing.
-// To try the 3D on a preview or on the live site before switching it on, open /muzeu/kampusi?3d=1.
-const SHOW_3D = false;
+// The one switch. If the 3D is not ready, set it to false and /muzeu opens the museum.
+// Per visit: ?3d=0 skips the 3D (for a weak connection at the demo), ?3d=1 tries it while the switch is off.
+const SHOW_3D = true;
+// If the 3D file has not arrived by then, go to the museum. The film has its own limit inside Campus3D.
+const LOAD_TIMEOUT_MS = 12_000;
 
-// Loaded only on /muzeu/kampusi, and only when the 3D is on. three.js never reaches other pages.
+// Loaded only on /muzeu, and only when the 3D is wanted. three.js never reaches other pages.
 const Campus3D = lazy(() => import('./campus3d/Campus3D'));
 
 function hasWebGL() {
@@ -89,7 +73,14 @@ function hasWebGL() {
   }
 }
 
-// If the 3D crashes, or its file does not arrive, the visitor sees the drawing. Never an empty space.
+function want3D(searchParams: URLSearchParams) {
+  const asked = searchParams.get('3d');
+  if (asked === '0') return false;
+  if (asked === '1') return true;
+  return SHOW_3D;
+}
+
+// If the 3D crashes, or its file does not arrive, the page sends the visitor to the museum.
 class Campus3DBoundary extends Component<{ onCrash: () => void; children: ReactNode }, { crashed: boolean }> {
   state = { crashed: false };
 
@@ -106,96 +97,79 @@ class Campus3DBoundary extends Component<{ onCrash: () => void; children: ReactN
   }
 }
 
-function CampusDrawing({ onOpenFimk }: { onOpenFimk: () => void }) {
-  const onKey = (event: KeyboardEvent<SVGGElement>) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      onOpenFimk();
-    }
-  };
-
-  return (
-    <svg viewBox="0 0 640 380" role="group" aria-label="Ilustrim i kampusit">
-      <rect className="mz-map-ground" x="0" y="0" width="640" height="380" rx="18" />
-      <path className="mz-map-path" d="M40 300 C180 260 260 300 340 240 S520 150 610 170" />
-      <path className="mz-map-path" d="M320 360 C330 300 300 240 330 180 S350 80 330 20" />
-      <circle className="mz-map-tree" cx="110" cy="230" r="14" />
-      <circle className="mz-map-tree" cx="140" cy="250" r="10" />
-      <circle className="mz-map-tree" cx="560" cy="250" r="16" />
-      <circle className="mz-map-tree" cx="420" cy="320" r="12" />
-      <g className="mz-map-soon" aria-hidden="true">
-        <rect x="70" y="80" width="130" height="90" rx="8" />
-        <text x="135" y="130">së shpejti</text>
-      </g>
-      <g className="mz-map-soon" aria-hidden="true">
-        <rect x="440" y="40" width="140" height="80" rx="8" />
-        <text x="510" y="85">së shpejti</text>
-      </g>
-      <g className="mz-map-soon" aria-hidden="true">
-        <rect x="460" y="270" width="120" height="70" rx="8" />
-        <text x="520" y="310">së shpejti</text>
-      </g>
-      <g
-        className="mz-map-active"
-        role="link"
-        tabIndex={0}
-        aria-label="Hape sallën e FIMK-së"
-        onClick={onOpenFimk}
-        onKeyDown={onKey}
-      >
-        <rect x="220" y="110" width="190" height="110" rx="10" />
-        <rect className="mz-map-door" x="300" y="180" width="30" height="40" rx="4" />
-        <text className="mz-map-label" x="315" y="155">FIMK</text>
-      </g>
-    </svg>
-  );
+// Rendered next to Campus3D inside the same Suspense, so it mounts only once the 3D file has arrived.
+function Arrived({ onArrive }: { onArrive: () => void }) {
+  useEffect(() => {
+    onArrive();
+  }, [onArrive]);
+  return null;
 }
 
-function CampusMap() {
+type CampusHomeProps = {
+  failReason: Campus3DFailReason | null;
+  onFail: (reason: Campus3DFailReason) => void;
+};
+
+function CampusHome({ failReason, onFail }: CampusHomeProps) {
   usePageTitle(`Kampusi · ${MUSEUM_TITLE}`);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const want3D = SHOW_3D || searchParams.get('3d') === '1';
-  const [failReason, setFailReason] = useState<Campus3DFailReason | null>(() =>
-    want3D && !hasWebGL() ? 'no-webgl' : null
-  );
+  const wanted = want3D(searchParams);
+  const [webgl] = useState(() => !wanted || hasWebGL());
+  const [arrived, setArrived] = useState(false);
 
   const openFimk = useCallback(() => navigate('/muzeu/fimk'), [navigate]);
-  // The component promises to call this at most once. Keep the first reason anyway.
-  const onFail = useCallback((reason: Campus3DFailReason) => {
-    setFailReason((current) => current ?? reason);
-  }, []);
   const onCrash = useCallback(() => onFail('load-error'), [onFail]);
+  const onArrive = useCallback(() => setArrived(true), []);
 
-  const show3D = want3D && failReason === null;
+  useEffect(() => {
+    if (wanted && !webgl) onFail('no-webgl');
+  }, [wanted, webgl, onFail]);
+
+  useEffect(() => {
+    if (!wanted || !webgl || arrived || failReason !== null) return;
+    const timer = window.setTimeout(() => onFail('timeout'), LOAD_TIMEOUT_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [wanted, webgl, arrived, failReason, onFail]);
+
+  if (!wanted || !webgl || failReason !== null) {
+    return <Navigate to="/muzeu/fimk" replace />;
+  }
 
   return (
     <section className="mz-section" aria-labelledby="mz-campus-title">
-      <p className="mz-kicker">Hapi 1</p>
-      <h1 id="mz-campus-title">Kampusi</h1>
-      <p className="mz-lead">Zgjidh një ndërtesë. Tani është e hapur vetëm FIMK-ja. Të tjerat vijnë më vonë.</p>
-      <figure className="mz-map" data-campus-view={show3D ? '3d' : 'drawing'} data-3d-fail={failReason ?? undefined}>
-        {show3D ? (
-          <div className="mz-3d-slot">
-            <Campus3DBoundary onCrash={onCrash}>
-              <Suspense fallback={<CampusDrawing onOpenFimk={openFimk} />}>
-                <Campus3D onOpenFimk={openFimk} onFail={onFail} />
-              </Suspense>
-            </Campus3DBoundary>
-          </div>
-        ) : (
-          <>
-            <CampusDrawing onOpenFimk={openFimk} />
-            <figcaption>Ilustrim i thjeshtë, jo hartë e saktë e kampusit.</figcaption>
-          </>
-        )}
+      <h1 id="mz-campus-title" className="mz-campus-title">Kampusi i UMIB-së</h1>
+      <figure className="mz-map" data-campus-view="3d">
+        <div className="mz-3d-slot">
+          <Campus3DBoundary onCrash={onCrash}>
+            <Suspense
+              fallback={
+                <p className="mz-3d-wait" role="status">
+                  Po hapet kampusi…
+                </p>
+              }
+            >
+              <Arrived onArrive={onArrive} />
+              <Campus3D onOpenFimk={openFimk} onFail={onFail} />
+            </Suspense>
+          </Campus3DBoundary>
+        </div>
       </figure>
-      <div className="mz-actions">
-        <Link className="mz-button mz-button-primary" to="/muzeu/fimk">Hyr në FIMK</Link>
-      </div>
+      <p className="mz-skip-3d">
+        <Link to="/muzeu/fimk">Hyr direkt në muze, pa kampusin 3D</Link>
+      </p>
     </section>
   );
 }
+
+// Old links and QR codes pointed to /muzeu/kampusi. Keep them working.
+function OldCampusLink() {
+  const { search } = useLocation();
+  return <Navigate to={{ pathname: '/muzeu', search }} replace />;
+}
+
 
 function ActionCards() {
   const cards = [
@@ -238,11 +212,12 @@ function FacultyHall() {
 
   return (
     <section className="mz-section" aria-labelledby="mz-hall-title">
-      <p className="mz-kicker">Hapi 2 · {FACULTY.shortName}</p>
+      <p className="mz-kicker">Muzeu · {FACULTY.shortName}</p>
       <h1 id="mz-hall-title">{FACULTY.name}</h1>
       <p className="mz-lead">
         Çka kanë arritur studentët para teje, dhe si mund të bëhesh edhe ti pjesë e kapitullit të ardhshëm.
       </p>
+      <p className="mz-notice">{PROTOTYPE_NOTICE}</p>
 
       <section className="mz-block" aria-labelledby="mz-wall-title">
         <h2 id="mz-wall-title">Muri i arritjeve</h2>
@@ -398,14 +373,21 @@ function formatDate(iso: string) {
 }
 
 export default function MuseumPage() {
+  // Kept here, not in CampusHome, so that after one failure the header stops offering the campus.
+  const [campusFail, setCampusFail] = useState<Campus3DFailReason | null>(null);
+  // Campus3D promises to call onFail at most once. Keep the first reason anyway.
+  const onCampusFail = useCallback((reason: Campus3DFailReason) => {
+    setCampusFail((current) => current ?? reason);
+  }, []);
+
   return (
     <div className="mz-page" lang="sq">
       <a className="mz-skip" href="#mz-main">Kalo te përmbajtja</a>
-      <MuseumHeader />
+      <MuseumHeader campusOpen={SHOW_3D && campusFail === null} />
       <main id="mz-main" className="mz-main">
         <Routes>
-          <Route index element={<Entrance />} />
-          <Route path="kampusi" element={<CampusMap />} />
+          <Route index element={<CampusHome failReason={campusFail} onFail={onCampusFail} />} />
+          <Route path="kampusi" element={<OldCampusLink />} />
           <Route path="fimk" element={<FacultyHall />} />
           <Route path="fimk/campuscare" element={<ProjectPage />} />
           <Route path="*" element={<Navigate to="/muzeu" replace />} />
