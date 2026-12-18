@@ -1,7 +1,17 @@
-import { useEffect, useState, type KeyboardEvent } from 'react';
-import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import {
+  Component,
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useState,
+  type KeyboardEvent,
+  type ReactNode
+} from 'react';
+import { Link, Navigate, Route, Routes, useNavigate, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { ACHIEVEMENTS, CAMPUSCARE_PROJECT, FACULTY, PROTOTYPE_NOTICE, REMOVAL_REQUEST } from './museumContent';
+import type { Campus3DFailReason } from './campus3d/Campus3D';
 import './museum.css';
 
 // Public museum (M0). Open to everyone, no account needed.
@@ -60,57 +70,125 @@ function Entrance() {
   );
 }
 
-function CampusMap() {
-  usePageTitle(`Kampusi · ${MUSEUM_TITLE}`);
-  const navigate = useNavigate();
-  const openFimk = () => navigate('/muzeu/fimk');
+// FL3 (#17): the one switch for the 3D campus. Decided on Saturday evening (G4). Off: the page is the drawing.
+// To try the 3D on a preview or on the live site before switching it on, open /muzeu/kampusi?3d=1.
+const SHOW_3D = false;
+
+// Loaded only on /muzeu/kampusi, and only when the 3D is on. three.js never reaches other pages.
+const Campus3D = lazy(() => import('./campus3d/Campus3D'));
+
+function hasWebGL() {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
+    // Give the test context back at once: browsers allow only a few at a time.
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return gl !== null;
+  } catch {
+    return false;
+  }
+}
+
+// If the 3D crashes, or its file does not arrive, the visitor sees the drawing. Never an empty space.
+class Campus3DBoundary extends Component<{ onCrash: () => void; children: ReactNode }, { crashed: boolean }> {
+  state = { crashed: false };
+
+  static getDerivedStateFromError() {
+    return { crashed: true };
+  }
+
+  componentDidCatch() {
+    this.props.onCrash();
+  }
+
+  render() {
+    return this.state.crashed ? null : this.props.children;
+  }
+}
+
+function CampusDrawing({ onOpenFimk }: { onOpenFimk: () => void }) {
   const onKey = (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      openFimk();
+      onOpenFimk();
     }
   };
+
+  return (
+    <svg viewBox="0 0 640 380" role="group" aria-label="Ilustrim i kampusit">
+      <rect className="mz-map-ground" x="0" y="0" width="640" height="380" rx="18" />
+      <path className="mz-map-path" d="M40 300 C180 260 260 300 340 240 S520 150 610 170" />
+      <path className="mz-map-path" d="M320 360 C330 300 300 240 330 180 S350 80 330 20" />
+      <circle className="mz-map-tree" cx="110" cy="230" r="14" />
+      <circle className="mz-map-tree" cx="140" cy="250" r="10" />
+      <circle className="mz-map-tree" cx="560" cy="250" r="16" />
+      <circle className="mz-map-tree" cx="420" cy="320" r="12" />
+      <g className="mz-map-soon" aria-hidden="true">
+        <rect x="70" y="80" width="130" height="90" rx="8" />
+        <text x="135" y="130">së shpejti</text>
+      </g>
+      <g className="mz-map-soon" aria-hidden="true">
+        <rect x="440" y="40" width="140" height="80" rx="8" />
+        <text x="510" y="85">së shpejti</text>
+      </g>
+      <g className="mz-map-soon" aria-hidden="true">
+        <rect x="460" y="270" width="120" height="70" rx="8" />
+        <text x="520" y="310">së shpejti</text>
+      </g>
+      <g
+        className="mz-map-active"
+        role="link"
+        tabIndex={0}
+        aria-label="Hape sallën e FIMK-së"
+        onClick={onOpenFimk}
+        onKeyDown={onKey}
+      >
+        <rect x="220" y="110" width="190" height="110" rx="10" />
+        <rect className="mz-map-door" x="300" y="180" width="30" height="40" rx="4" />
+        <text className="mz-map-label" x="315" y="155">FIMK</text>
+      </g>
+    </svg>
+  );
+}
+
+function CampusMap() {
+  usePageTitle(`Kampusi · ${MUSEUM_TITLE}`);
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const want3D = SHOW_3D || searchParams.get('3d') === '1';
+  const [failReason, setFailReason] = useState<Campus3DFailReason | null>(() =>
+    want3D && !hasWebGL() ? 'no-webgl' : null
+  );
+
+  const openFimk = useCallback(() => navigate('/muzeu/fimk'), [navigate]);
+  // The component promises to call this at most once. Keep the first reason anyway.
+  const onFail = useCallback((reason: Campus3DFailReason) => {
+    setFailReason((current) => current ?? reason);
+  }, []);
+  const onCrash = useCallback(() => onFail('load-error'), [onFail]);
+
+  const show3D = want3D && failReason === null;
 
   return (
     <section className="mz-section" aria-labelledby="mz-campus-title">
       <p className="mz-kicker">Hapi 1</p>
       <h1 id="mz-campus-title">Kampusi</h1>
       <p className="mz-lead">Zgjidh një ndërtesë. Tani është e hapur vetëm FIMK-ja. Të tjerat vijnë më vonë.</p>
-      <figure className="mz-map">
-        <svg viewBox="0 0 640 380" role="group" aria-label="Ilustrim i kampusit">
-          <rect className="mz-map-ground" x="0" y="0" width="640" height="380" rx="18" />
-          <path className="mz-map-path" d="M40 300 C180 260 260 300 340 240 S520 150 610 170" />
-          <path className="mz-map-path" d="M320 360 C330 300 300 240 330 180 S350 80 330 20" />
-          <circle className="mz-map-tree" cx="110" cy="230" r="14" />
-          <circle className="mz-map-tree" cx="140" cy="250" r="10" />
-          <circle className="mz-map-tree" cx="560" cy="250" r="16" />
-          <circle className="mz-map-tree" cx="420" cy="320" r="12" />
-          <g className="mz-map-soon" aria-hidden="true">
-            <rect x="70" y="80" width="130" height="90" rx="8" />
-            <text x="135" y="130">së shpejti</text>
-          </g>
-          <g className="mz-map-soon" aria-hidden="true">
-            <rect x="440" y="40" width="140" height="80" rx="8" />
-            <text x="510" y="85">së shpejti</text>
-          </g>
-          <g className="mz-map-soon" aria-hidden="true">
-            <rect x="460" y="270" width="120" height="70" rx="8" />
-            <text x="520" y="310">së shpejti</text>
-          </g>
-          <g
-            className="mz-map-active"
-            role="link"
-            tabIndex={0}
-            aria-label="Hape sallën e FIMK-së"
-            onClick={openFimk}
-            onKeyDown={onKey}
-          >
-            <rect x="220" y="110" width="190" height="110" rx="10" />
-            <rect className="mz-map-door" x="300" y="180" width="30" height="40" rx="4" />
-            <text className="mz-map-label" x="315" y="155">FIMK</text>
-          </g>
-        </svg>
-        <figcaption>Ilustrim i thjeshtë, jo hartë e saktë e kampusit.</figcaption>
+      <figure className="mz-map" data-campus-view={show3D ? '3d' : 'drawing'} data-3d-fail={failReason ?? undefined}>
+        {show3D ? (
+          <div className="mz-3d-slot">
+            <Campus3DBoundary onCrash={onCrash}>
+              <Suspense fallback={<CampusDrawing onOpenFimk={openFimk} />}>
+                <Campus3D onOpenFimk={openFimk} onFail={onFail} />
+              </Suspense>
+            </Campus3DBoundary>
+          </div>
+        ) : (
+          <>
+            <CampusDrawing onOpenFimk={openFimk} />
+            <figcaption>Ilustrim i thjeshtë, jo hartë e saktë e kampusit.</figcaption>
+          </>
+        )}
       </figure>
       <div className="mz-actions">
         <Link className="mz-button mz-button-primary" to="/muzeu/fimk">Hyr në FIMK</Link>

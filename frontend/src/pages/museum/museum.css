@@ -140,6 +140,9 @@
 /* Map */
 .mz-map { margin: 1.5rem 0 0; }
 .mz-map svg { display: block; width: 100%; height: auto; max-height: 460px; }
+/* FL3: the 3D campus gets a fixed height, so the page does not jump while it loads. */
+.mz-3d-slot { display: flex; flex-direction: column; height: clamp(320px, 62vw, 540px); }
+.mz-3d-slot > svg { flex: 1; min-height: 0; max-height: none; }
 .mz-map figcaption { margin-top: 0.5rem; color: var(--mz-muted); font-size: 0.85rem; }
 .mz-map-ground { fill: var(--mz-green-soft); }
 .mz-map-path { fill: none; stroke: var(--mz-surface); stroke-width: 14; stroke-linecap: round; }
