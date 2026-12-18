@@ -1,3 +1,4 @@
+import { env } from '../config/env.js';
 import { authRepository } from '../repositories/auth.repository.js';
 import type { PublicUser, User } from '../types/user.js';
 import { passwordUtils } from '../utils/password.js';
@@ -8,13 +9,13 @@ import {
   validateRegisterPayload
 } from '../utils/validation.js';
 import { AppError } from '../utils/httpError.js';
+import { isApprovedAdminEmail } from '../utils/adminAccess.js';
 import { twoFactorService } from '../modules/security/twoFactor.service.js';
 import { auditService } from '../modules/security/audit.service.js';
 
-const APPROVED_ADMIN_EMAIL = 'fluturahysenni@gmail.com';
-
+// The approved admin address comes from ADMIN_EMAIL (FL2, #16). Without it, no admin gets in.
 function assertAdminIsAuthorized(user: User) {
-  if (user.role === 'admin' && user.email.toLowerCase() !== APPROVED_ADMIN_EMAIL) {
+  if (user.role === 'admin' && !isApprovedAdminEmail(user.email, env.adminEmail)) {
     throw new AppError(403, 'This admin account is not authorized to access the admin workspace.');
   }
 }

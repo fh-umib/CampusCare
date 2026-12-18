@@ -36,6 +36,15 @@ function requiredInProduction(name: 'DATABASE_URL' | 'JWT_SECRET' | 'FRONTEND_UR
   return value;
 }
 
+// The only address that may open the admin workspace. Never in the code: the repository is public.
+function readAdminEmail() {
+  const value = process.env.ADMIN_EMAIL?.trim().toLowerCase() ?? '';
+  if (nodeEnv === 'production' && !value) {
+    console.warn('ADMIN_EMAIL is not set: nobody can open the admin workspace.');
+  }
+  return value;
+}
+
 const jwtSecret = requiredInProduction('JWT_SECRET');
 if (nodeEnv === 'production' && jwtSecret.length < 32) {
   throw new Error('JWT_SECRET must contain at least 32 characters in production.');
@@ -47,6 +56,7 @@ export const env = Object.freeze({
   databaseUrl: requiredInProduction('DATABASE_URL'),
   jwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN?.trim() || '7d',
+  adminEmail: readAdminEmail(),
   frontendUrl: requiredInProduction(
     'FRONTEND_URL',
     process.env.CLIENT_URL?.trim() || (nodeEnv === 'production' ? '' : 'http://localhost:5173')
