@@ -6,6 +6,7 @@ import { AppError } from '../utils/httpError.js';
 import { optionalBoolean, optionalEnum, requireCurrentUser, requireEnum, requireObject, requireString, requireUuid } from '../utils/moduleValidation.js';
 import { supportService } from '../modules/support/support.service.js';
 import { auditService } from '../modules/security/audit.service.js';
+import { isCrisis } from '../modules/safety/crisis.js';
 
 const helpCategories = [
   'subject',
@@ -67,7 +68,8 @@ export const helpRequestService = {
       })
     ]);
     await auditService.record({actor:user,action:'support_request_created',entityType:'help_request',entityId:created.id,metadata:{anonymous:created.isAnonymous,category:created.category}});
-    return created;
+    // T2: the request is always saved. Only the student who wrote it gets the flag.
+    return isCrisis(`${created.title} ${created.description}`)?{...created,showHelpCard:true as const}:created;
   },
 
   reply: async (id: string, payload: unknown, currentUser: PublicUser | undefined) => {
