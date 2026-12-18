@@ -29,11 +29,14 @@ export type Fact = {
 const CALENDAR = {
   sourceName: 'Kalendari akademik 2026/2027, UMIB',
   sourceUrl: 'https://umib.net/wp-content/uploads/2026/12/KALENDARI-2026-2027.pdf',
-  sourceVersion: 'versioni i publikuar në dhjetor 2026, lexuar më 15.12.2026',
+  sourceVersion: 'versioni i publikuar në dhjetor 2026, lexuar më 15.12.2026, kontrolluar për herë të dytë më 18.12.2026',
   validUntil: '2027-09-30',
-  checked: false
+  // T6, 18.12.2026: every calendar fact compared date by date with the PDF
+  // (sha256 d2f11ed9c64de999e2121b56724ee5a6a3c5eb10d171d2a4bb22ad2dcb81f45b). All match.
+  checked: true
 } as const;
 
+// The SMU paths stay unchecked until someone opens SMU and confirms every button name.
 const SMU_GUIDE = {
   sourceName: 'Udhëzuesi ynë për SMU-në',
   sourceUrl: 'https://smu.umib.net',
@@ -91,7 +94,7 @@ export const facts: Fact[] = [
 
   // Planprogrami dhe festat
   { id: 'planprogrami', question: 'Kur mund ta ndërroj planprogramin?', answer: 'Kërkesa për ndërrimin e planprogramit në të njëjtin drejtim bëhej nga 05.10.2026 deri më 15.10.2026. Vendimet dilnin deri më 26.10.2026.', tags: [['planprogram']], notIf: WHEN, years: [2026], ...CALENDAR },
-  { id: 'festat', question: 'Ku i shoh festat zyrtare?', answer: 'Kalendari i UMIB-së nuk i liston festat. Shiko njoftimin zyrtar në rks-gov.net.', tags: [['festa']], notIf: ['mesim', 'periudha', 'paraqit'], years: [], ...CALENDAR },
+  { id: 'festat', question: 'Ku i shoh festat zyrtare?', answer: 'Kalendari i UMIB-së nuk i liston festat. Për festat zyrtare në Kosovë, kalendari të dërgon te njoftimi në rks-gov.net.', tags: [['festa']], notIf: ['mesim', 'periudha', 'paraqit'], years: [], ...CALENDAR },
 
   // Udhëzuesit për SMU-në (ku, jo kur)
   { id: 'smu-paraqitja', question: 'Ku i paraqes provimet në SMU?', answer: 'Në SMU: Lëndët → Paraqit provimet.', tags: [['where', 'paraqit']], years: [], ...SMU_GUIDE },

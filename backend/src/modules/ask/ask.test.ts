@@ -88,8 +88,19 @@ test('a crisis question gets help, never a fact', () => {
 });
 
 test('unchecked facts are never served unless asked for', () => {
-  assert.ok(facts.every((fact) => fact.checked === false), 'K1 has no second check yet; update this test when T6 is done');
-  assert.deepEqual(answerQuestion('Kur paraqiten provimet e janarit?', { now: NOW }), { status: 'unknown', facts: [] });
+  // T6: the calendar facts are checked; the SMU paths are not yet. Other sources keep their own state.
+  const calendar = facts.filter((fact) => fact.sourceName.startsWith('Kalendari akademik'));
+  const smu = facts.filter((fact) => fact.id.startsWith('smu-'));
+  assert.ok(calendar.length >= 29 && calendar.every((fact) => fact.checked === true));
+  assert.ok(smu.length === 7 && smu.every((fact) => fact.checked === false));
+  assert.deepEqual(answerQuestion('Ku e marr vërtetimin?', { now: NOW }), { status: 'unknown', facts: [] });
+  assert.equal(answerQuestion('Ku e marr vërtetimin?', { includeUnchecked: true, now: NOW }).status, 'found');
+});
+
+test('checked calendar facts are served in production mode', () => {
+  const result = answerQuestion('Kur paraqiten provimet e janarit?', { now: NOW });
+  assert.equal(result.status, 'found');
+  assert.match(result.facts[0].answer, /19\.01\.2027/);
 });
 
 test('facts past their validity are not served', () => {
