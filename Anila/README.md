@@ -11,5 +11,6 @@ Everything I plan, suggest or review is written here, for the whole team to read
 | [TEKSTET-SHQIP.md](TEKSTET-SHQIP.md) | Albanian texts for the demo flow, the help card, the privacy page, and the list of untrue texts to remove | F7, F6 |
 | [INTERVISTAT-DHE-REZULTATET.md](INTERVISTAT-DHE-REZULTATET.md) | Interview plan, notes table, Viber vs CampusCare timing sheet, results for Day 1 | Research, demo 0:25 |
 | [PROPOZIM-ASISTENTI.md](PROPOZIM-ASISTENTI.md) | Proposal: the assistant that knows SMU, the campus plan, UMIB history and news; who does what, and when | A4, after the pitch |
+| [K2-KAMPUSI.md](K2-KAMPUSI.md) | Sheet for walking the building: where each room and office is, for the assistant | K2 |
 
 Rules: no names, emails or phone numbers from survey or interview answers here. The repo is public.

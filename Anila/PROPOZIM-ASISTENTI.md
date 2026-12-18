@@ -45,6 +45,21 @@ The plan says: **"Not before the pitch: … any new AI."** So, two steps:
 1. **For the demo (now):** add campus-plan and history facts to the assistant that already works. No AI service, so it cannot invent anything, and it works even without internet to OpenAI.
 2. **After the pitch:** Flutura adds the language model on top, only to understand more ways of asking. The answer text still comes from our facts.
 
+## Started (18 Dec)
+
+- PR #40: Flutura's fix is done. "vetvrasje" written without ë now shows the help card.
+- **PR #52 (A8): first step.** The assistant knows FIMK's achievements, from the museum text, each with its umib.net article.
+- [K2-KAMPUSI.md](K2-KAMPUSI.md): the sheet for walking the building.
+
+## Events, hackathons, polls, student elections
+
+| Topic | In the app today? | In the assistant? | Proposal |
+|---|---|---|---|
+| **Hackathons and events** | Yes: "Hakatone dhe evente" (`/opportunities`), built by Flutura. Events, teams, requests to join | No | After the pitch: "What events are coming?" answers with the next events from that page, with a link. They are posted by people, not official, so the answer says who posted it |
+| **Past wins** | In the museum | **Yes, PR #52** | Done |
+| **Polls (sondazhe)** | **No.** Only named in the plan ("GJEJ: njoftime, dokumente, sondazhe") | No | A small feature: a mentor or admin asks one question, students answer anonymously, results shown only above a minimum number of answers (small-groups rule, T5). Needs an owner |
+| **Student elections (zgjedhjet studentore)** | **No** | No | **Information only:** dates, how to vote, candidates' lists, from the **official** source (student parliament / umib.net), as normal facts. **No voting in CampusCare**: a real vote needs verified student identity and the university's approval |
+
 ## Rules for every fact
 
 - One source per fact: a document, a link, or "checked on site by Anila, date".
