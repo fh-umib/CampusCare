@@ -12,7 +12,7 @@ export { normalize };
 
 export type AskStatus = 'found' | 'choose' | 'unknown' | 'help';
 
-export type PublicFact = Pick<Fact, 'id' | 'question' | 'answer' | 'sourceName' | 'sourceUrl' | 'sourceVersion' | 'validUntil' | 'checked'>;
+export type PublicFact = Pick<Fact, 'id' | 'question' | 'answer' | 'sourceName' | 'sourceUrl' | 'sourceVersion' | 'validUntil' | 'checked' | 'sample'>;
 
 export type AskResult = { status: AskStatus; facts: PublicFact[] };
 
@@ -69,6 +69,14 @@ const IDEAS: Record<string, { stems: string[]; exact?: string[] }> = {
   kosovoai: { stems: ['kosovo ai', 'ai for business'] },
   healthcare: { stems: ['healthcare', 'humanoid', 'best business idea'] },
   cyber: { stems: ['cyber', 'kibernet', 'capture the flag'] },
+  event: { stems: ['event', 'ngjarj', 'aktivitet', 'konferenc', 'workshop', 'punetori'] },
+  ardhshem: { stems: ['ardhshem', 'vijne', 'vjen', 'upcoming'] },
+  sondazh: { stems: ['sondazh', 'anket', 'pyetesor'] },
+  // Not "zgjedh" alone: "zgjedh lëndët" means choosing courses.
+  zgjedhje: { stems: ['zgjedhjet', 'zgjedhjeve', 'zgjedhje stud', 'parlament', 'kandidat', 'votim', 'votoj', 'votohet'] },
+  biblioteka: { stems: ['bibliotek', 'librari'] },
+  zyra: { stems: ['zyra', 'zyren', 'referent', 'administrat', 'sekretari'] },
+  salla: { stems: ['salla', 'sallen', 'kabinet', 'laborator', 'amfiteat', 'klasa', 'klasen'] },
   where: { stems: [], exact: ['ku', 'si', 'where'] }
 };
 
@@ -132,8 +140,8 @@ export function detectYears(question: string) {
 }
 
 function toPublic(fact: Fact): PublicFact {
-  const { id, question, answer, sourceName, sourceUrl, sourceVersion, validUntil, checked } = fact;
-  return { id, question, answer, sourceName, sourceUrl, sourceVersion, validUntil, checked };
+  const { id, question, answer, sourceName, sourceUrl, sourceVersion, validUntil, checked, sample = false } = fact;
+  return { id, question, answer, sourceName, sourceUrl, sourceVersion, validUntil, checked, sample };
 }
 
 function yearAllowed(fact: Fact, years: Set<number>) {

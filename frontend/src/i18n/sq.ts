@@ -38,6 +38,7 @@ export const sq = {
     assistant: 'Asistenti i studimit',
     skills: 'Aftësitë',
     events: 'Hakatone dhe evente',
+    polls: 'Sondazhe dhe zgjedhje',
     profile: 'Profili',
     users: 'Përdoruesit',
     auditLogs: 'Regjistri i veprimeve',

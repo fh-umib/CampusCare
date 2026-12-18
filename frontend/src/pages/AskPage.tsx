@@ -10,7 +10,14 @@ import type { AskFact, AskResult } from '../types/ask';
  * When we do not know, we say so and point to a person.
  */
 
-const EXAMPLES = ['Kur paraqiten provimet e janarit?', 'Kur fillon semestri veror?', 'Ku e marr vërtetimin?'];
+const EXAMPLES = [
+  'Kur paraqiten provimet e janarit?',
+  'Ku e marr vërtetimin?',
+  'Ku është biblioteka?',
+  'Çfarë kanë fituar studentët e FIMK-së?',
+  'Cilat evente vijnë?',
+  'Kur janë zgjedhjet studentore?'
+];
 
 function formatDate(value: string) {
   const [year, month, day] = value.split('-');
@@ -18,18 +25,34 @@ function formatDate(value: string) {
 }
 
 function Answer({ fact }: { fact: AskFact }) {
+  // Links to a page of CampusCare open here; links to umib.net open in a new tab.
+  const inApp = fact.sourceUrl.startsWith('/');
+  const linkClass = 'font-semibold text-[var(--cc-accent)] underline';
   return (
-    <article className="rounded-2xl border border-[var(--cc-border)] bg-[var(--cc-surface)] p-5">
+    <article
+      className={`rounded-2xl border bg-[var(--cc-surface)] p-5 ${fact.sample ? 'border-dashed border-[var(--cc-warning-border,#e6c46b)]' : 'border-[var(--cc-border)]'}`}
+    >
+      {fact.sample ? (
+        <p className="mb-3 inline-block rounded-lg bg-[var(--cc-warning-bg,#fff7e0)] px-2 py-1 text-xs font-extrabold uppercase text-[var(--cc-warning-text,#7a5600)]">
+          Shembull për demo, jo i vërtetë
+        </p>
+      ) : null}
       <p className="text-sm font-semibold text-[var(--cc-muted)]">{fact.question}</p>
       <p className="mt-2 text-xl font-bold leading-snug">{fact.answer}</p>
       <p className="mt-4 text-sm text-[var(--cc-muted)]">
-        Burimi:{' '}
-        <a className="font-semibold text-[var(--cc-accent)] underline" href={fact.sourceUrl} target="_blank" rel="noreferrer">
-          {fact.sourceName}
-        </a>
+        {inApp ? 'Shiko: ' : 'Burimi: '}
+        {inApp ? (
+          <Link className={linkClass} to={fact.sourceUrl}>
+            {fact.sourceName}
+          </Link>
+        ) : (
+          <a className={linkClass} href={fact.sourceUrl} target="_blank" rel="noreferrer">
+            {fact.sourceName}
+          </a>
+        )}
         , {fact.sourceVersion}. Vlen deri më {formatDate(fact.validUntil)}.
       </p>
-      {!fact.checked ? (
+      {!fact.checked && !fact.sample ? (
         <p className="mt-3 inline-block rounded-lg border border-[var(--cc-warning-border,#e6c46b)] bg-[var(--cc-warning-bg,#fff7e0)] px-2 py-1 text-xs font-bold text-[var(--cc-warning-text,#7a5600)]">
           Ende pa kontrollin e dytë. Vetëm për provë.
         </p>

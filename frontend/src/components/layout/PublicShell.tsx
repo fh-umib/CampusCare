@@ -29,6 +29,9 @@ export function PublicShell({ children }: { children: ReactNode }) {
             <NavLink to="/pyet" className={link}>
               Pyet
             </NavLink>
+            <NavLink to="/sondazhet" className={link}>
+              Sondazhet
+            </NavLink>
             {isAuthenticated ? (
               <NavLink to="/dashboard" className={link}>
                 Paneli

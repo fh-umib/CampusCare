@@ -87,9 +87,38 @@ test('FIMK achievements: the list, each one by name, and nothing invented', () =
   for (const question of ['Sa është çmimi i parkingut?', 'Ai nuk erdhi në provim', 'Kush e themeloi UMIB-in?', 'Ku është salla S105?']) {
     assert.equal(ask(question).status === 'found' && ask(question).facts[0].id.startsWith('fimk'), false, question);
   }
-  // No calendar or history we do not have: these stay "Nuk e di".
+  // History we have no source for stays "Nuk e di".
   assert.equal(ask('Kush e themeloi UMIB-in?').status, 'unknown');
-  assert.equal(ask('Ku është salla S105?').status, 'unknown');
+});
+
+test('demo: events, polls, elections, and campus examples that are always marked', () => {
+  const cases: Array<[string, string]> = [
+    ['Cilat evente vijne?', 'app-eventet'],
+    ['kur eshte hakatoni i ardhshem', 'app-eventet'],
+    ['A ka ndonje sondazh?', 'app-sondazhet'],
+    ['Kur jane zgjedhjet studentore?', 'app-zgjedhjet'],
+    ['si votohet per parlamentin studentor', 'app-zgjedhjet'],
+    ['Ku eshte biblioteka?', 'kampus-biblioteka'],
+    ['ku eshte zyra e studenteve', 'kampus-zyra'],
+    ['Ku është salla S105?', 'kampus-salla'],
+    ['ku e gjej kabinetin e fizikes', 'kampus-salla']
+  ];
+  for (const [question, id] of cases) {
+    const result = ask(question);
+    assert.equal(result.status, 'found', question);
+    assert.equal(result.facts[0].id, id, question);
+  }
+  // Every campus example says so in its own words and carries the flag.
+  for (const fact of facts.filter((item) => item.id.startsWith('kampus-'))) {
+    assert.equal(fact.sample, true, fact.id);
+    assert.match(fact.answer, /^SHEMBULL, jo e vërtetë/, fact.id);
+  }
+  // Without the demo switch, no example and no unchecked fact is ever served.
+  assert.equal(answerQuestion('Ku eshte biblioteka?', { now: NOW }).status, 'unknown');
+  // Election dates are never guessed.
+  assert.doesNotMatch(ask('Kur jane zgjedhjet studentore?').facts[0].answer, /\d{2}\.\d{2}\.\d{4}/);
+  // "Zgjedh lëndët" is choosing courses, not elections.
+  assert.notEqual(ask('Si i zgjedh lendet zgjedhore?').facts[0]?.id, 'app-zgjedhjet');
 });
 
 test('look-alike words do not give a wrong fact', () => {
@@ -124,7 +153,7 @@ test('facts past their validity are not served', () => {
 
 test('every answer carries its source, version and validity', () => {
   for (const fact of facts) {
-    assert.ok(fact.answer && fact.sourceName && fact.sourceUrl.startsWith('https://') && fact.sourceVersion, fact.id);
+    assert.ok(fact.answer && fact.sourceName && (fact.sourceUrl.startsWith('https://') || fact.sourceUrl.startsWith('/')) && fact.sourceVersion, fact.id);
     assert.match(fact.validUntil, /^\d{4}-\d{2}-\d{2}$/, fact.id);
     assert.ok(fact.tags.length && fact.tags.every((set) => set.length), fact.id);
   }

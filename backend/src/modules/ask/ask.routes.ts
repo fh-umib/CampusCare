@@ -1,5 +1,4 @@
 import { Router } from 'express';
-import { env } from '../../config/env.js';
 import { successResponse } from '../../utils/apiResponse.js';
 import { AppError } from '../../utils/httpError.js';
 import { answerQuestion, MAX_QUESTION_LENGTH } from './ask.match.js';
@@ -11,9 +10,11 @@ import { answerQuestion, MAX_QUESTION_LENGTH } from './ask.match.js';
  * how often we had no answer, so we know what is missing.
  */
 
-// Unchecked facts are served only outside production, and only when asked for, so the
-// team can try the page before the second check (T6) is done.
-const includeUnchecked = env.nodeEnv !== 'production' && process.env.ASK_INCLUDE_UNCHECKED === 'true';
+// DEMO SWITCH. Facts without the second check (T6), and the "Shembull" examples, are
+// served only when ASK_INCLUDE_UNCHECKED=true is set on the server. Set it on the demo
+// server only; the page then marks every such answer. Without it, nothing unchecked
+// is ever shown.
+const includeUnchecked = process.env.ASK_INCLUDE_UNCHECKED === 'true';
 
 let unknownCount = 0;
 export const askStats = () => ({ unknownCount });

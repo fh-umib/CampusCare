@@ -9,6 +9,8 @@ export type AskFact = {
   sourceVersion: string;
   validUntil: string;
   checked: boolean;
+  /** A made-up example for the demo, always marked on the page. */
+  sample?: boolean;
 };
 
 export type AskResult = { status: AskStatus; facts: AskFact[] };

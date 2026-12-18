@@ -41,7 +41,8 @@ const navigationGroups: Array<{ label: string; items: NavItem[] }> = [
     label: sq.nav.groups.join,
     items: [
       { label: sq.nav.skills, to: '/skill-map', icon: 'skills' },
-      { label: sq.nav.events, to: '/opportunities', icon: 'events' }
+      { label: sq.nav.events, to: '/opportunities', icon: 'events' },
+      { label: sq.nav.polls, to: '/sondazhet', icon: 'users' }
     ]
   },
   {

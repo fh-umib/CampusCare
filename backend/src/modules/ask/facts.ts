@@ -24,6 +24,8 @@ export type Fact = {
   sourceVersion: string;
   validUntil: string;
   checked: boolean;
+  /** A made-up example for the demo. Shown only with the demo switch, always marked. */
+  sample?: boolean;
 };
 
 const CALENDAR = {
@@ -48,6 +50,25 @@ const ACHIEVEMENT = {
   sourceName: 'umib.net, lajmet e FIMK-së',
   validUntil: '2027-09-30',
   checked: false
+} as const;
+
+// Facts about CampusCare itself: where to find something in the app.
+const IN_APP = {
+  sourceName: 'CampusCare',
+  sourceVersion: 'demo, dhjetor 2026',
+  validUntil: '2027-09-30',
+  checked: false
+} as const;
+
+// Campus plan: EXAMPLES ONLY until Anila and Greza walk the building (Anila/K2-KAMPUSI.md).
+// Replace each one with what is really on the door, then set sample: false.
+const CAMPUS_SAMPLE = {
+  sourceName: 'Plani i kampusit (K2), ende pa u plotësuar',
+  sourceUrl: '/pyet',
+  sourceVersion: 'shembull për demo',
+  validUntil: '2027-09-30',
+  checked: false,
+  sample: true
 } as const;
 
 // Date facts are about "when", so a "where/how" question rules them out.
@@ -116,5 +137,15 @@ export const facts: Fact[] = [
   { id: 'fimk-kru', question: 'Çfarë fitoi FIMK në hackathonin e KRU “Mitrovica”?', answer: 'Vendin e dytë (nëntor 2026). Studentë të vitit të parë, në ekip me studentë nga universitete të tjera, propozuan zgjidhje me të dhëna për ta ulur ujin e pafaturuar.', tags: [['kru'], ['kru', 'fitore']], years: [2026], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/studentet-e-fimk-fitojne-vendin-e-dyte-ne-hackathonin-e-kru-mitrovica/', sourceVersion: 'lajm i 17.11.2026' },
   { id: 'fimk-kosovo-ai', question: 'Çfarë fitoi FIMK në Kosovo AI Hackathon?', answer: 'Dy ekipe të FIMK-së zunë vendin e dytë dhe të tretë në kategorinë “AI for Business” (tetor 2026).', tags: [['kosovoai'], ['kosovoai', 'fitore']], years: [2026], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/studentet-e-fimk-ut-fitojne-vendin-e-dyte-dhe-te-trete-ne-kosovo-ai-hackathon/', sourceVersion: 'lajm i 05.10.2026' },
   { id: 'fimk-healthcare', question: 'Çfarë fitoi FIMK në Prishtina Innovate Healthcare Hackathon?', answer: 'Çmimin “Best Business Idea” (prill 2025), për idenë e një roboti humanoid si asistent digjital për shëndetin.', tags: [['healthcare'], ['healthcare', 'fitore']], years: [2025], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/tre-studente-te-fimk-ut-shperblehen-me-cmimin-best-business-idea/', sourceVersion: 'lajm i 11.04.2025' },
+  // Eventet, sondazhet, zgjedhjet: where to find them in CampusCare.
+  { id: 'app-eventet', question: 'Ku i gjej hakatonet dhe eventet që vijnë?', answer: 'Hakatonet dhe eventet që vijnë janë te faqja “Hakatone dhe evente” në CampusCare (menyja Bashkohu). Aty krijon ose gjen ekip dhe kërkon të bashkohesh.', tags: [['event'], ['fitore', 'ardhshem']], years: [], ...IN_APP, sourceUrl: '/opportunities' },
+  { id: 'app-sondazhet', question: 'Ku janë sondazhet?', answer: 'Sondazhet e hapura janë te faqja “Sondazhet”. Përgjigjet janë anonime dhe rezultatet shfaqen vetëm kur kanë votuar të paktën 5 veta.', tags: [['sondazh']], years: [], ...IN_APP, sourceUrl: '/sondazhet' },
+  { id: 'app-zgjedhjet', question: 'Kur janë zgjedhjet studentore?', answer: 'Datat zyrtare të zgjedhjeve studentore nuk janë ende në burimet tona, prandaj nuk po i hamendësojmë. Kur të shpallen, i gjen te Sondazhet → Zgjedhjet studentore dhe te Njoftimet. Votimi nuk bëhet në CampusCare.', tags: [['zgjedhje']], years: [], ...IN_APP, sourceUrl: '/sondazhet' },
+
+  // Plani i kampusit: SHEMBUJ.
+  { id: 'kampus-biblioteka', question: 'Ku është biblioteka?', answer: 'SHEMBULL, jo e vërtetë: “Biblioteka është në katin përdhes, majtas nga hyrja kryesore.” Kështu do të duket përgjigja kur ta plotësojmë planin e kampusit.', tags: [['biblioteka']], years: [], ...CAMPUS_SAMPLE },
+  { id: 'kampus-zyra', question: 'Ku është zyra e studentëve?', answer: 'SHEMBULL, jo e vërtetë: “Zyra e studentëve është në katin e parë, dera e tretë djathtas nga shkallët.” Kështu do të duket përgjigja kur ta plotësojmë planin e kampusit.', tags: [['zyra']], years: [], ...CAMPUS_SAMPLE },
+  { id: 'kampus-salla', question: 'Ku është salla ose kabineti?', answer: 'SHEMBULL, jo e vërtetë: “Salla S105 është në katin e parë, shkallët majtas nga hyrja, dera e tretë djathtas.” Për çdo sallë e kabinet do të tregojmë katin dhe rrugën, sapo ta plotësojmë planin e kampusit.', tags: [['salla']], years: [], ...CAMPUS_SAMPLE },
+
   { id: 'fimk-cyber', question: 'Çfarë fitoi FIMK në Kosovo Cyber Challenge?', answer: 'Vendin e parë në garën kombëtare për siguri kibernetike (qershor 2021), nga studentë të Informatikës Inxhinierike.', tags: [['cyber'], ['cyber', 'fitore']], years: [2021], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/studentet-e-informatikes-inxhinierike-fitues-te-gares-per-siguri-kibernitike/', sourceVersion: 'lajm i 22.06.2021' }
 ];
