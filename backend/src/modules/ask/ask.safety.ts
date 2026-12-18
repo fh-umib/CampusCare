@@ -10,8 +10,14 @@ import { normalize } from './ask.text.js';
  */
 const PHRASES = [
   // Albanian, written without ë/ç because the text is normalized first
-  'vetevras',
+  // "vetëvrasje", "vetvrasje" (most people write it without ë: Flutura, review of #40),
+  // and the spoken "me u vetvra".
+  'vetevra',
+  'vetvra',
+  'vetevrit',
+  'vetvrit',
   'vras veten',
+  'vras vetveten',
   'me vra veten',
   'me vrare veten',
   'dua te vdes',
@@ -26,7 +32,9 @@ const PHRASES = [
   'ti jap fund jetes',
   'jetes sime fund',
   'vetelendim',
+  'vetlendim',
   'lendoj veten',
+  'lendoj vetveten',
   'me lendu veten',
   'pres veten',
   'me pre veten',

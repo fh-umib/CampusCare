@@ -78,6 +78,13 @@ test('a crisis question gets help, never a fact', () => {
   assert.equal(ask('I want to kill myself').status, 'help');
   assert.equal(isCrisis('Dua të vdes'), true);
   assert.equal(isCrisis('Kur vdes afati i paraqitjes?'), false);
+  // Written without ë, the most common way (Flutura's review of #40).
+  assert.equal(isCrisis('po mendoj per vetvrasje'), true);
+  assert.equal(isCrisis('VETVRASJE'), true);
+  assert.equal(isCrisis('dua me u vetvra'), true);
+  assert.equal(isCrisis('po e lendoj vetveten'), true);
+  assert.equal(isCrisis('vetlendim'), true);
+  assert.equal(ask('po mendoj per vetvrasje').status, 'help');
 });
 
 test('unchecked facts are never served unless asked for', () => {
