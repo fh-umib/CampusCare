@@ -7,9 +7,10 @@ import { useTheme } from './context/ThemeContext';
 export default function App() {
   const { hasPreference } = useTheme();
   const { pathname } = useLocation();
-  // The public museum opens straight away for visitors, without the theme question.
-  const isMuseum = pathname === '/muzeu' || pathname.startsWith('/muzeu/');
-  if (!hasPreference && !isMuseum) return <ThemeWelcome />;
+  // Public pages open straight away, without the theme question: the museum, and the
+  // links students share in Viber (Njoftimet, Pyet).
+  const isPublic = ['/muzeu', '/njoftimet', '/pyet'].some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  if (!hasPreference && !isPublic) return <ThemeWelcome />;
   return (
     <>
       <ScrollToTop />
