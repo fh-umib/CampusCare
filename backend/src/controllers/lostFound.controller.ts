@@ -4,12 +4,12 @@ import { successResponse } from '../utils/apiResponse.js';
 
 export const lostFoundController = {
   list: async (request: Request, response: Response) => {
-    const data = await lostFoundService.list(request.query);
+    const data = await lostFoundService.list(request.query, request.currentUser);
     successResponse(response, 'Lost and found items retrieved', data);
   },
 
   getById: async (request: Request, response: Response) => {
-    const data = await lostFoundService.getById(request.params.id);
+    const data = await lostFoundService.view(request.params.id, request.currentUser);
     successResponse(response, 'Lost and found item retrieved', data);
   },
 
