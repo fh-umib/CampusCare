@@ -6,6 +6,9 @@ import { getApiErrorMessage } from '../services/apiClient';
 import { stressService } from '../services/stressService';
 import type { StressLevel, StressRecord, StressSummary } from '../types/stress';
 import { formatDate } from '../utils/formatDate';
+import { HelpCard } from '../components/safety/HelpCard';
+import { TalkToSomeoneCard } from '../components/safety/TalkToSomeoneCard';
+import { wasDismissedToday } from '../components/safety/talkOffer';
 
 type Role = 'student' | 'mentor' | 'admin';
 type IconName = 'pulse' | 'shield' | 'subject' | 'calendar' | 'records' | 'trend' | 'attention' | 'insight' | 'arrow';
@@ -146,6 +149,7 @@ function StressForm({ onSaved }: { onSaved: (record: StressRecord) => void }) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [offerTalk, setOfferTalk] = useState(false);
   const selected = levelDetails[form.stress_level];
 
   async function handleSubmit(event: FormEvent) {
@@ -161,6 +165,8 @@ function StressForm({ onSaved }: { onSaved: (record: StressRecord) => void }) {
         note: form.note.trim() || undefined
       });
       onSaved(created);
+      // Level 4 or 5: offer a conversation, at most once a day after "Jo tani".
+      setOfferTalk(form.stress_level >= 4 && !wasDismissedToday());
       setForm({ subject: '', stress_level: 3, note: '' });
       setMessage('Stress check-in saved. Thank you for taking a moment to notice how you feel.');
     } catch {
@@ -174,6 +180,7 @@ function StressForm({ onSaved }: { onSaved: (record: StressRecord) => void }) {
     <form className="st-card st-form" id="stress-form" onSubmit={handleSubmit}>
       <SectionHeading eyebrow="Personal check-in" title="Log exam pressure" description="Share only what feels useful. This is a reflection tool, not a grade." />
       {message ? <div className="st-alert st-alert-success">{message}</div> : null}
+      {offerTalk ? <TalkToSomeoneCard onClose={() => setOfferTalk(false)} /> : null}
       {error ? <div className="st-alert st-alert-error">{error}</div> : null}
       <label>
         <span className="st-field-label">Subject</span>
@@ -676,6 +683,8 @@ export default function StressTrackerPage() {
             <div style={{ marginTop: '1rem' }}><Guidance role={role} /></div>
           </>
         ) : null}
+
+        <div style={{ marginTop: '1rem' }}><HelpCard /></div>
 
         {!isLoading && role === 'mentor' ? (
           <>

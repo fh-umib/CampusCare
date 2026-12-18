@@ -7,6 +7,7 @@ import { helpRequestService } from '../services/helpRequestService';
 import type { HelpRequest, HelpRequestCategory, HelpRequestStatus } from '../types/helpRequest';
 import { formatDate } from '../utils/formatDate';
 import { SupportChat } from '../components/support/SupportChat';
+import { HelpCard } from '../components/safety/HelpCard';
 import { useSearchParams } from 'react-router-dom';
 
 type Priority = 'high' | 'medium' | 'low';
@@ -409,7 +410,11 @@ export default function HelpRequestsPage() {
   const [statusFilter, setStatusFilter] = useState<HelpRequestStatus | 'all'>('all');
   const [categoryFilter, setCategoryFilter] = useState<HelpRequestCategory | 'all'>('all');
   const [priorityFilter, setPriorityFilter] = useState<Priority | 'all'>('all');
-  const [form, setForm] = useState({ title: '', category: 'programming' as HelpRequestCategory, description: '', isAnonymous: true });
+  // "Po" on the stress card opens this page with ?category=academic_stress. Only the
+  // category is passed, never the private note.
+  const linkedCategory = searchParams.get('category');
+  const startCategory = categories.includes(linkedCategory as HelpRequestCategory) ? (linkedCategory as HelpRequestCategory) : 'programming';
+  const [form, setForm] = useState({ title: '', category: startCategory, description: '', isAnonymous: true });
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -704,6 +709,7 @@ export default function HelpRequestsPage() {
             </section>
           </>
         ) : null}
+        <div style={{ marginTop: '1rem' }}><HelpCard /></div>
       </div>
     </>
   );
