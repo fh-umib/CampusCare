@@ -1,9 +1,7 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AuthTopAction, AuthTopActionStyles } from '../components/auth/AuthTopAction';
 import { CampusCareLogoMark } from '../components/brand/CampusCareLogoMark';
-import { ButtonSpinner } from '../components/ui/LoadingStates';
-import { authService } from '../services/authService';
 import type { UserRole } from '../types/roles';
 
 type RecoveryIconName = 'privacy' | 'role' | 'manual' | 'arrow';
@@ -48,14 +46,19 @@ function RecoveryIcon({ name, size = 20 }: { name: RecoveryIconName; size?: numb
   );
 }
 
+// Automatic password reset does not exist yet: the backend endpoint only acknowledges
+// the request and nobody receives it. Until it works, this page says so and tells the
+// person to write to the team. Set VITE_SUPPORT_EMAIL to show a "Write to us" button.
+const supportEmail = (import.meta.env.VITE_SUPPORT_EMAIL as string | undefined)?.trim() || '';
+
 const roleCopy: Record<UserRole, { title: string; detail: string }> = {
   student: {
-    title: 'Student account recovery',
-    detail: 'Prepare a recovery request for your personal support and wellbeing workspace.'
+    title: 'Student account',
+    detail: 'For now, only the CampusCare team can restore access to your account.'
   },
   mentor: {
-    title: 'Mentor account recovery',
-    detail: 'Prepare access recovery for your guidance and student-support workspace.'
+    title: 'Mentor account',
+    detail: 'For now, only the CampusCare team can restore access to your account.'
   },
   admin: {
     title: 'Protected admin recovery',
@@ -69,32 +72,7 @@ function getRole(value: string | null): UserRole {
 
 export default function ForgotPasswordPage() {
   const [searchParams] = useSearchParams();
-  const initialRole = getRole(searchParams.get('role'));
-  const [email, setEmail] = useState('');
-  const [role, setRole] = useState<UserRole>(initialRole);
-  const [error, setError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isComplete, setIsComplete] = useState(false);
-
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    setError('');
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Enter a valid email address to continue.');
-      return;
-    }
-
-    try {
-      setIsSubmitting(true);
-      await authService.forgotPassword({ email: email.trim(), role });
-      setIsComplete(true);
-    } catch {
-      setError('Recovery could not be prepared right now. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  }
+  const role = getRole(searchParams.get('role'));
 
   return (
     <main className="auth-page recovery-page">
@@ -162,81 +140,43 @@ export default function ForgotPasswordPage() {
         <div className="recovery-layout">
           <aside className="recovery-aside">
             <CampusCareLogoMark size={58} variant="dark" />
-            <h1>Reset your CampusCare password</h1>
-            <p>Enter the email connected to your account. We will guide you through the recovery step available for this project version.</p>
+            <h1>Forgot your password?</h1>
+            <p>Automatic password reset is not ready yet, so we do not send any email. Write to us and we will help you get back in.</p>
             <div className="recovery-points">
               <div className="recovery-point">
                 <span className="recovery-point-icon"><RecoveryIcon name="privacy" /></span>
-                <div><strong>Account privacy</strong><span>The response never confirms whether an email exists.</span></div>
+                <div><strong>Never send your password</strong><span>Only tell us the email you registered with.</span></div>
               </div>
               <div className="recovery-point">
                 <span className="recovery-point-icon"><RecoveryIcon name="role" /></span>
                 <div><strong>{roleCopy[role].title}</strong><span>{roleCopy[role].detail}</span></div>
               </div>
-              <div className="recovery-point">
-                <span className="recovery-point-icon"><RecoveryIcon name="manual" /></span>
-                <div><strong>Demo-friendly process</strong><span>Reset links are not sent by email in this project version.</span></div>
-              </div>
             </div>
           </aside>
 
           <section className="recovery-card">
-            {!isComplete ? (
-              <>
-                <span className="recovery-role-pill"><RecoveryIcon name="role" size={14} />{role} recovery</span>
-                <h2>Prepare password recovery</h2>
-                <p>Provide your account email and workspace role. This request does not change your current password.</p>
-                {error ? <div className="alert-error mt-3">{error}</div> : null}
-                <form className="recovery-form" onSubmit={handleSubmit}>
-                  <label>
-                    <span className="field-label">Email</span>
-                    <input
-                      autoComplete="email"
-                      className="input"
-                      required
-                      type="email"
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                    />
-                  </label>
-                  <label>
-                    <span className="field-label">Role</span>
-                    <select className="input" value={role} onChange={(event) => setRole(event.target.value as UserRole)}>
-                      <option value="student">Student</option>
-                      <option value="mentor">Mentor</option>
-                      <option value="admin">Admin</option>
-                    </select>
-                  </label>
-                  <div className="recovery-actions">
-                    <button aria-busy={isSubmitting} className="btn-primary flex min-h-11 items-center justify-center gap-2" disabled={isSubmitting} type="submit">
-                      {isSubmitting ? <><ButtonSpinner />Preparing recovery...</> : 'Continue recovery'}
-                    </button>
-                    <Link className="btn-secondary flex min-h-11 items-center justify-center text-center" to={`/login?role=${role}`}>
-                      Back to sign in
-                    </Link>
-                  </div>
-                </form>
-              </>
-            ) : (
-              <div className="recovery-success">
-                <span className="recovery-success-icon"><RecoveryIcon name={role === 'admin' ? 'manual' : 'privacy'} /></span>
-                <h2>{role === 'admin' ? 'Admin recovery is manual' : 'Recovery request prepared'}</h2>
-                <p>
-                  {role === 'admin'
-                    ? 'Admin password recovery is handled manually by the project owner. Use the prepared admin account or contact the owner for access.'
-                    : 'If this account exists, password recovery can be handled by the platform administrator. In this project version, reset links are not sent by email.'}
-                </p>
-                <div className="recovery-actions mt-4">
-                  <Link className="btn-primary flex min-h-11 items-center justify-center text-center" to={`/login?role=${role}`}>
-                    {role === 'admin' ? 'Back to admin sign in' : 'Back to sign in'}
-                  </Link>
-                  <Link className="btn-secondary flex min-h-11 items-center justify-center text-center" to={role === 'admin' ? '/' : '/start'}>
-                    {role === 'admin' ? 'Back to landing' : 'Choose another role'}
-                  </Link>
-                </div>
-                <p className="recovery-demo-note">No password has been changed and no email has been sent.</p>
+            <div className="recovery-success">
+              <span className="recovery-success-icon"><RecoveryIcon name="manual" /></span>
+              <h2>Write to us</h2>
+              <p>
+                {role === 'admin'
+                  ? 'Admin access is restored manually by the project owner.'
+                  : supportEmail
+                    ? 'Send us the email you registered with. We will help you get back in. Never send your password.'
+                    : 'Ask the CampusCare team directly. Tell them the email you registered with, never your password.'}
+              </p>
+              <div className="recovery-actions mt-4">
+                {supportEmail && role !== 'admin' ? (
+                  <a className="btn-primary flex min-h-11 items-center justify-center text-center" href={`mailto:${supportEmail}?subject=CampusCare%20password`}>
+                    Write to us
+                  </a>
+                ) : null}
+                <Link className="btn-secondary flex min-h-11 items-center justify-center text-center" to={`/login?role=${role}`}>
+                  Back to sign in
+                </Link>
               </div>
-            )}
+              <p className="recovery-demo-note">Your password has not been changed.</p>
+            </div>
           </section>
         </div>
       </div>

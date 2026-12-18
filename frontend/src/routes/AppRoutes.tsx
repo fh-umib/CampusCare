@@ -22,6 +22,9 @@ import AIStudyAssistantPage from '../pages/AIStudyAssistantPage';
 import AuditLogsPage from '../pages/AuditLogsPage';
 import AdminUsersPage from '../pages/AdminUsersPage';
 import ForbiddenPage from '../pages/ForbiddenPage';
+import AskPage from '../pages/AskPage';
+import AnnouncementsPage from '../pages/AnnouncementsPage';
+import PollsPage from '../pages/PollsPage';
 
 export function AppRoutes() {
   return (
@@ -32,6 +35,10 @@ export function AppRoutes() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/start" element={<RoleEntryPage />} />
       <Route path="/muzeu/*" element={<MuseumRoute />} />
+      <Route path="/pyet" element={<AskPage />} />
+      <Route path="/njoftimet" element={<AnnouncementsPage />} />
+      <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
+      <Route path="/sondazhet" element={<PollsPage />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />

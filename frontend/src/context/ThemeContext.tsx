@@ -1,4 +1,4 @@
-import { createContext, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 
 export type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'campuscare-theme';
@@ -21,15 +21,31 @@ function storedTheme(): Theme | null {
   }
 }
 
+// No question at the start (A7): until someone picks a theme, follow the phone's setting.
+const darkQuery = '(prefers-color-scheme: dark)';
+
+function phoneTheme(): Theme {
+  return typeof window !== 'undefined' && window.matchMedia?.(darkQuery).matches ? 'dark' : 'light';
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const initial = storedTheme();
-  const [theme, updateTheme] = useState<Theme>(initial ?? 'light');
+  const [theme, updateTheme] = useState<Theme>(initial ?? phoneTheme());
   const [hasPreference, setHasPreference] = useState(Boolean(initial));
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
+
+  // If the phone switches to dark mode at night, follow it, unless the person chose.
+  useEffect(() => {
+    if (hasPreference || !window.matchMedia) return;
+    const media = window.matchMedia(darkQuery);
+    const follow = () => updateTheme(media.matches ? 'dark' : 'light');
+    media.addEventListener('change', follow);
+    return () => media.removeEventListener('change', follow);
+  }, [hasPreference]);
 
   function setTheme(nextTheme: Theme) {
     updateTheme(nextTheme);
