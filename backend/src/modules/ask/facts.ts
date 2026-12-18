@@ -42,6 +42,14 @@ const SMU_GUIDE = {
   checked: false
 } as const;
 
+// FIMK achievements: the same text as the museum (frontend/src/pages/museum/museumContent.ts),
+// each with its umib.net article. No names of people, as in the museum.
+const ACHIEVEMENT = {
+  sourceName: 'umib.net, lajmet e FIMK-së',
+  validUntil: '2027-09-30',
+  checked: false
+} as const;
+
 // Date facts are about "when", so a "where/how" question rules them out.
 const WHEN = ['where'];
 
@@ -100,5 +108,13 @@ export const facts: Fact[] = [
   { id: 'smu-materialet', question: 'Ku janë materialet e profesorit?', answer: 'Në SMU: Shkarko → Shkarko materialet mësimore.', tags: [['material']], years: [], ...SMU_GUIDE },
   { id: 'smu-syllabusi', question: 'Ku është syllabusi?', answer: 'Në SMU: Shkarko → Syllabusi.', tags: [['syllabus']], years: [], ...SMU_GUIDE },
   { id: 'smu-bursa', question: 'Ku aplikoj për bursë?', answer: 'Në SMU: Njoftimet/Tjera → Apliko për bursë.', tags: [['bursa']], years: [], ...SMU_GUIDE },
-  { id: 'smu-orari', question: 'Ku është orari i provimeve?', answer: 'Në SMU: Orari → Orari i provimeve.', tags: [['where', 'orari']], notIf: ['mesim'], years: [], ...SMU_GUIDE }
+  { id: 'smu-orari', question: 'Ku është orari i provimeve?', answer: 'Në SMU: Orari → Orari i provimeve.', tags: [['where', 'orari']], notIf: ['mesim'], years: [], ...SMU_GUIDE },
+
+  // Arritjet e FIMK-së (historia dhe të rejat). Same text as the museum.
+  { id: 'fimk-arritjet', question: 'Çfarë kanë fituar studentët e FIMK-së?', answer: 'Disa nga arritjet e fundit: SheSafe Online Regional Hackathon, vendi i parë (2026); Hackathoni i KRU “Mitrovica”, vendi i dytë (2026); Kosovo AI Hackathon, vendi i dytë dhe i tretë (2026); Prishtina Innovate Healthcare Hackathon, çmimi “Best Business Idea” (2025); Kosovo Cyber Challenge, vendi i parë (2021). Secila ka lajmin e vet te Muzeu i FIMK-së.', tags: [['fitore']], years: [], ...ACHIEVEMENT, sourceUrl: 'https://umib.net', sourceVersion: '5 lajme në umib.net, 2021–2026, të lexuara për muzeun në dhjetor 2026' },
+  { id: 'fimk-shesafe', question: 'Çfarë fitoi FIMK në SheSafe Hackathon?', answer: 'Vendin e parë në SheSafe Online Regional Hackathon (dhjetor 2026), me SHEild: një prototip që duket si kalkulator, por në një menu të fshehur u jep grave dhe vajzave udhëzime dhe mënyrë për të kërkuar mbështetje. Në finale ishin 18 projekte nga gjashtë vende.', tags: [['shesafe'], ['shesafe', 'fitore']], years: [2026], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/studentet-e-fimk-ut-fitojne-vendin-e-pare-ne-shesafe-online-regional-hackathon-me-projektin-sheild/', sourceVersion: 'lajm i 02.12.2026' },
+  { id: 'fimk-kru', question: 'Çfarë fitoi FIMK në hackathonin e KRU “Mitrovica”?', answer: 'Vendin e dytë (nëntor 2026). Studentë të vitit të parë, në ekip me studentë nga universitete të tjera, propozuan zgjidhje me të dhëna për ta ulur ujin e pafaturuar.', tags: [['kru'], ['kru', 'fitore']], years: [2026], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/studentet-e-fimk-fitojne-vendin-e-dyte-ne-hackathonin-e-kru-mitrovica/', sourceVersion: 'lajm i 17.11.2026' },
+  { id: 'fimk-kosovo-ai', question: 'Çfarë fitoi FIMK në Kosovo AI Hackathon?', answer: 'Dy ekipe të FIMK-së zunë vendin e dytë dhe të tretë në kategorinë “AI for Business” (tetor 2026).', tags: [['kosovoai'], ['kosovoai', 'fitore']], years: [2026], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/studentet-e-fimk-ut-fitojne-vendin-e-dyte-dhe-te-trete-ne-kosovo-ai-hackathon/', sourceVersion: 'lajm i 05.10.2026' },
+  { id: 'fimk-healthcare', question: 'Çfarë fitoi FIMK në Prishtina Innovate Healthcare Hackathon?', answer: 'Çmimin “Best Business Idea” (prill 2025), për idenë e një roboti humanoid si asistent digjital për shëndetin.', tags: [['healthcare'], ['healthcare', 'fitore']], years: [2025], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/tre-studente-te-fimk-ut-shperblehen-me-cmimin-best-business-idea/', sourceVersion: 'lajm i 11.04.2025' },
+  { id: 'fimk-cyber', question: 'Çfarë fitoi FIMK në Kosovo Cyber Challenge?', answer: 'Vendin e parë në garën kombëtare për siguri kibernetike (qershor 2021), nga studentë të Informatikës Inxhinierike.', tags: [['cyber'], ['cyber', 'fitore']], years: [2021], ...ACHIEVEMENT, sourceUrl: 'https://umib.net/studentet-e-informatikes-inxhinierike-fitues-te-gares-per-siguri-kibernitike/', sourceVersion: 'lajm i 22.06.2021' }
 ];
