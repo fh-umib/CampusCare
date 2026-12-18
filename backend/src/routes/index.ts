@@ -17,6 +17,7 @@ import { reportRoutes } from '../modules/reports/report.routes.js';
 import { aiRoutes } from '../modules/ai/ai.routes.js';
 import { supportRoutes } from '../modules/support/support.routes.js';
 import { securityRoutes } from '../modules/security/security.routes.js';
+import { askRoutes } from '../modules/ask/ask.routes.js';
 
 export const apiRoutes = Router();
 apiRoutes.use('/admin/users', adminUsersRoutes);
@@ -48,3 +49,4 @@ apiRoutes.use('/reports', reportRoutes);
 apiRoutes.use('/ai', aiRoutes);
 apiRoutes.use('/support', supportRoutes);
 apiRoutes.use('/security',securityRoutes);
+apiRoutes.use('/ask', askRoutes);
