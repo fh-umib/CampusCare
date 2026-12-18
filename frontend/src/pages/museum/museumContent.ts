@@ -26,6 +26,19 @@ export const FACULTY = {
   university: 'Universiteti “Isa Boletini” në Mitrovicë'
 };
 
+// Shown at the entrance and in the footer.
+export const PROTOTYPE_NOTICE = 'Ky është prototip i studentëve të ekipit CampusCare, jo faqe zyrtare e UMIB-së.';
+
+// "Hiqe këtë": anyone in an item, or who has a reason, can ask us to remove it. We remove it within 48 hours.
+// The contact must be a team address, never a personal one. Until the team has its own email address,
+// requests go to the project's GitHub. The link carries only the item's title, nothing about the visitor.
+export const REMOVAL_REQUEST = {
+  hours: 48,
+  contactLabel: 'faqja e projektit në GitHub',
+  url: (itemTitle: string) =>
+    `https://github.com/fh-umib/CampusCare/issues/new?title=${encodeURIComponent(`Hiqe nga muzeu: ${itemTitle}`)}`
+};
+
 export const ACHIEVEMENTS: MuseumAchievement[] = [
   {
     id: 'shesafe-2026',
@@ -96,7 +109,7 @@ export const CAMPUSCARE_PROJECT = {
     'Njoftimet e fakultetit humbin nëpër grupe të mëdha. Shumë studentë kanë turp të pyesin, ose nuk dinë kë të pyesin.',
   idea: 'Një vend ku studenti e gjen informacionin, pyet anonimisht një njeri, dhe gjen ekip për projekte e gara.',
   built: [
-    'Ndihmë anonime nga mentorët, me bisedë në kohë reale',
+    'Kërkesa për ndihmë te mentorët',
     'Ngjarje dhe hackathone, me ekipe dhe kërkesa për t’u bashkuar',
     'SkillMap për të gjetur shokë ekipi sipas aftësive',
     'Ky muze: kujtesa e fakultetit, e hapur për këdo'

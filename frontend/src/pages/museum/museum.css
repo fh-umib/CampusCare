@@ -163,6 +163,8 @@
 .mz-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .mz-tags li { padding: 0.1rem 0.55rem; border: 1px solid var(--mz-line); border-radius: 999px; color: var(--mz-muted); font-size: 0.8rem; }
 .mz-source { margin-top: auto; padding-top: 0.4rem; color: var(--mz-green) !important; font-size: 0.9rem; font-weight: 700; }
+.mz-remove { align-self: flex-start; color: var(--mz-muted) !important; font-size: 0.82rem; text-decoration: underline; }
+.mz-notice { max-width: 640px; margin: 0.5rem 0 0; padding: 0.6rem 0.8rem; border-left: 3px solid var(--mz-line); color: var(--mz-muted); font-size: 0.9rem; }
 .mz-list { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.2rem; list-style: disc; }
 
 .mz-project-link {
