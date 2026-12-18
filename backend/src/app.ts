@@ -7,8 +7,10 @@ import { apiRoutes } from './routes/index.js';
 import { AppError } from './utils/httpError.js';
 import { requestContext } from './middleware/requestContext.js';
 import { successResponse } from './utils/apiResponse.js';
+import { securityHeaders } from './middleware/securityHeaders.js';
 
 export const app = express();
+app.disable('x-powered-by');
 
 const allowedOrigins = new Set(
   [
@@ -31,6 +33,7 @@ const corsOptions: CorsOptions = {
   }
 };
 
+app.use(securityHeaders);
 app.use(cors(corsOptions));
 app.use(requestContext);
 app.use(express.json({ limit: '100kb' }));
