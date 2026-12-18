@@ -20,6 +20,18 @@ export const errorHandler: ErrorRequestHandler = (error, request, response, _nex
     return;
   }
 
+  // T7: a broken or too large request body is the client's mistake, not a server error,
+  // and the parser's own text stays out of the answer.
+  const parserType = (error as { type?: unknown } | null)?.type;
+  if (parserType === 'entity.parse.failed') {
+    errorResponse(response, 'The request body is not valid JSON.', [], 400, 'INVALID_JSON');
+    return;
+  }
+  if (parserType === 'entity.too.large') {
+    errorResponse(response, 'The request is too large.', [], 413, 'PAYLOAD_TOO_LARGE');
+    return;
+  }
+
   logger.error('unhandled_error', {
     requestId: request.requestId,
     message: error instanceof Error ? error.message : 'Unknown error',
