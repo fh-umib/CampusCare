@@ -120,11 +120,11 @@ function Badge({ children, color, background }: { children: ReactNode; color: st
   return <span className="sh-badge" style={{ color, background }}>{children}</span>;
 }
 
-function RequestCard({ request, selected, onSelect }: { request: HelpRequest; selected: boolean; onSelect: () => void }) {
+function RequestCard({ request, selected, onSelect, forStudent = false }: { request: HelpRequest; selected: boolean; onSelect: () => void; forStudent?: boolean }) {
   const priority = getPriority(request);
   const priorityDetails = priorityMeta[priority];
   const category = categoryMeta[request.category];
-  const status = statusMeta[request.status];
+  const status = forStudent ? studentStatus(request) : statusMeta[request.status];
   const anonymous = request.isAnonymous || request.studentName === 'Anonymous Student';
 
   return (
@@ -134,16 +134,15 @@ function RequestCard({ request, selected, onSelect }: { request: HelpRequest; se
           <h3>{request.title}</h3>
           <p>{anonymous ? 'Anonymous Student' : request.studentName} · {formatDate(request.createdAt)}</p>
         </div>
-        <Badge color={priorityDetails.color} background={priorityDetails.background}>{priorityDetails.label}</Badge>
+        {forStudent ? null : <Badge color={priorityDetails.color} background={priorityDetails.background}>{priorityDetails.label}</Badge>}
       </div>
       <p className="sh-preview">{request.description.length > 145 ? `${request.description.slice(0, 145)}...` : request.description}</p>
       <div className="sh-card-footer">
         <div className="sh-badge-row">
           <Badge color={category.color} background={category.background}>{category.label}</Badge>
           <Badge color={status.color} background={status.background}>{status.label}</Badge>
-          <span className="sh-reply-count">{request.replies?.length ?? 0} replies</span>
         </div>
-        <button className="sh-thread-link" type="button">Open thread <Icon name="arrow" size={22} color="#0d9e8a" background="transparent" /></button>
+        <button className="sh-thread-link" type="button" onClick={(event) => { event.stopPropagation(); onSelect(); }}>Hap bisedën <Icon name="arrow" size={22} color="#0d9e8a" background="transparent" /></button>
       </div>
     </article>
   );
@@ -190,65 +189,60 @@ function Filters({
   );
 }
 
+/**
+ * What the student sees about their own request. "A mentor is replying" only once a
+ * mentor has actually replied (the request is then "answered"), never before.
+ */
+function studentStatus(request: HelpRequest) {
+  if (request.status === 'closed') return { label: 'U zgjidh', color: 'var(--cc-neutral)', background: 'var(--cc-neutral-bg)' };
+  if (request.status === 'answered') return { label: 'Një mentor po të përgjigjet', color: 'var(--cc-info)', background: 'var(--cc-info-bg)' };
+  return { label: 'U dërgua', color: 'var(--cc-success)', background: 'var(--cc-success-bg)' };
+}
+
+/**
+ * One request, and one place to reply: the chat below this panel. Mentors get a single
+ * "U zgjidh" button instead of three status buttons.
+ */
 function DetailPanel({
   request,
-  reply,
   canManageStatus,
-  onReplyChange,
-  onReply,
-  onStatus
+  onResolve
 }: {
   request: HelpRequest | null;
-  reply: string;
   canManageStatus: boolean;
-  onReplyChange: (value: string) => void;
-  onReply: () => void;
-  onStatus: (status: HelpRequestStatus) => void;
+  onResolve: () => void;
 }) {
   if (!request) {
-    return <div className="sh-card sh-detail-empty"><UIEmptyState icon="request" title="Select a request" description="Choose a request from the list to review details, replies, and status." /></div>;
+    return <div className="sh-card sh-detail-empty"><UIEmptyState icon="request" title="Zgjidh një kërkesë" description="Hape një kërkesë nga lista për ta lexuar dhe për t'u përgjigjur në bisedë." /></div>;
   }
 
   const category = categoryMeta[request.category];
-  const status = statusMeta[request.status];
+  const status = canManageStatus ? statusMeta[request.status] : studentStatus(request);
   const priority = priorityMeta[getPriority(request)];
   const anonymous = request.isAnonymous || request.studentName === 'Anonymous Student';
 
   return (
     <article className="sh-card sh-detail">
-      <span className="sh-eyebrow">Selected request</span>
+      <span className="sh-eyebrow">Kërkesa e hapur</span>
       <h2>{request.title}</h2>
-      <p className="sh-detail-meta">{anonymous ? 'Anonymous Student' : request.studentName} · {formatDate(request.createdAt)}</p>
+      <p className="sh-detail-meta">{anonymous ? 'Student anonim' : request.studentName} · {formatDate(request.createdAt)}</p>
       <div className="sh-badge-row">
         <Badge color={category.color} background={category.background}>{category.label}</Badge>
         <Badge color={status.color} background={status.background}>{status.label}</Badge>
-        <Badge color={priority.color} background={priority.background}>{priority.label} priority</Badge>
+        {canManageStatus ? <Badge color={priority.color} background={priority.background}>{priority.label} priority</Badge> : null}
       </div>
       <div className="sh-description">{request.description}</div>
-      <div className="sh-replies">
-        <h3>Replies</h3>
-        {request.replies?.length ? request.replies.map((item) => (
-          <div className="sh-reply" key={item.id}>
-            <p>{item.message}</p>
-            <span>{item.replierName} · {formatDate(item.createdAt)}</span>
-          </div>
-        )) : <UIEmptyState compact icon="request" title="No replies yet" description="A calm, useful response can move this thread forward." variant="soft" />}
-      </div>
-      <div className="sh-reply-form">
-        <label htmlFor={`reply-${request.id}`}>Write a supportive reply</label>
-        {canManageStatus ? <p className="sh-reply-guidance">Reply with clarity, kindness, and one useful next step.</p> : null}
-        <textarea id={`reply-${request.id}`} placeholder="Offer a clear next step without asking for private information." value={reply} onChange={(event) => onReplyChange(event.target.value)} />
-        <button className="sh-primary-button" type="button" disabled={!reply.trim()} onClick={onReply}><Icon name="reply" size={24} color="#ffffff" background="transparent" />Send reply</button>
-      </div>
       {canManageStatus ? (
-        <div className="sh-status-actions">
-          <span>Status actions</span>
-          <div>
-            {statuses.map((item) => (
-              <button key={item} type="button" disabled={request.status === item} onClick={() => onStatus(item)}>Mark {item}</button>
-            ))}
-          </div>
-        </div>
+        <>
+          <p className="sh-reply-guidance" style={{ marginTop: '1rem' }}>
+            Përgjigju në bisedën më poshtë. Mos e shkruaj emrin ose numrin e studentit.
+          </p>
+          {request.status !== 'closed' ? (
+            <div className="sh-status-actions">
+              <button type="button" onClick={onResolve}>U zgjidh</button>
+            </div>
+          ) : null}
+        </>
       ) : null}
     </article>
   );
@@ -416,7 +410,6 @@ export default function HelpRequestsPage() {
   const [categoryFilter, setCategoryFilter] = useState<HelpRequestCategory | 'all'>('all');
   const [priorityFilter, setPriorityFilter] = useState<Priority | 'all'>('all');
   const [form, setForm] = useState({ title: '', category: 'programming' as HelpRequestCategory, description: '', isAnonymous: true });
-  const [replyText, setReplyText] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -432,7 +425,6 @@ export default function HelpRequestsPage() {
       setIsLoading(true);
       const data = await helpRequestService.list();
       setRequests(data);
-      setSelectedId((current) => current || data[0]?.id || '');
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {
@@ -474,28 +466,12 @@ export default function HelpRequestsPage() {
     }
   }
 
-  async function handleReply(id: string) {
-    const reply = replyText[id]?.trim();
-    if (!reply) return;
+  async function handleResolve(id: string) {
     try {
       setError('');
       setMessage('');
-      await helpRequestService.reply(id, reply);
-      setReplyText((current) => ({ ...current, [id]: '' }));
-      setMessage('Reply sent.');
-      await loadRequests();
-      setSelectedId(id);
-    } catch (err) {
-      setError(getApiErrorMessage(err));
-    }
-  }
-
-  async function handleStatus(id: string, status: HelpRequestStatus) {
-    try {
-      setError('');
-      setMessage('');
-      await helpRequestService.updateStatus(id, status);
-      setMessage('Help request status updated.');
+      await helpRequestService.updateStatus(id, 'closed');
+      setMessage('Kërkesa u shënua si e zgjidhur.');
       await loadRequests();
       setSelectedId(id);
     } catch (err) {
@@ -518,19 +494,16 @@ export default function HelpRequestsPage() {
     }).sort(sortRequests);
   }, [categoryFilter, priorityFilter, search, statusFilter, visibleRequests]);
 
+  // Nothing opens by itself: the mentor or student chooses which request to open.
   const selectedRequest = useMemo(
-    () => requestedId && selectedId === requestedId ? filteredRequests.find((request) => request.id === selectedId) ?? null : filteredRequests.find((request) => request.id === selectedId) ?? filteredRequests[0] ?? null,
-    [filteredRequests, requestedId, selectedId]
+    () => filteredRequests.find((request) => request.id === selectedId) ?? null,
+    [filteredRequests, selectedId]
   );
 
   const commonCategory = useMemo(() => {
     const entries = categories.map((category) => ({ category, count: globalSummary.categoryCounts[category] })).sort((a, b) => b.count - a.count);
     return entries[0]?.count ? categoryMeta[entries[0].category].label : 'No data';
   }, [globalSummary.categoryCounts]);
-
-  const latestReply = studentRequests
-    .flatMap((request) => request.replies ?? [])
-    .sort((left, right) => new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime())[0];
 
   const hero = role === 'student'
     ? { eyebrow: 'Student support space', title: 'Ask safely. Get support without pressure.', description: 'Silent Help gives you a calm space to ask for academic, project, teamwork, or exam support, anonymously if you choose.' }
@@ -642,8 +615,7 @@ export default function HelpRequestsPage() {
                   {[
                     ['My open requests', summary.open, 'help', '#0d9e8a'],
                     ['Answered requests', summary.answered, 'reply', '#2563eb'],
-                    ['Anonymous requests', summary.anonymous, 'anonymous', '#0891b2'],
-                    ['Latest reply', latestReply ? formatDate(latestReply.createdAt) : 'None yet', 'status', '#64748b']
+                    ['Anonymous requests', summary.anonymous, 'anonymous', '#0891b2']
                   ].map(([label, value, icon, color]) => (
                     <article className="sh-card sh-stat sh-lift" key={String(label)}>
                       <Icon name={icon as IconName} color={String(color)} background={`${String(color)}12`} />
@@ -667,9 +639,9 @@ export default function HelpRequestsPage() {
                 {!filteredRequests.length ? studentRequests.length
                   ? <HelpfulEmpty title="No matching requests" text="Try changing the search, status, category, or priority filter." />
                   : <HelpfulEmpty title="No help requests yet" text="Create your first request when you need academic, project, teamwork, or exam support." actionHref="#create-request" actionLabel="Create request" /> : null}
-                <div className="sh-list">{filteredRequests.map((request) => <RequestCard key={request.id} request={request} selected={selectedRequest?.id === request.id} onSelect={() => setSelectedId(request.id)} />)}</div>
+                <div className="sh-list">{filteredRequests.map((request) => <RequestCard key={request.id} request={request} selected={selectedRequest?.id === request.id} onSelect={() => setSelectedId(request.id)} forStudent />)}</div>
               </div>
-              <div><DetailPanel request={selectedRequest} reply={selectedRequest ? replyText[selectedRequest.id] ?? '' : ''} canManageStatus={false} onReplyChange={(value) => selectedRequest && setReplyText((current) => ({ ...current, [selectedRequest.id]: value }))} onReply={() => selectedRequest && void handleReply(selectedRequest.id)} onStatus={(status) => selectedRequest && void handleStatus(selectedRequest.id, status)} />{selectedRequest?<SupportChat helpRequestId={selectedRequest.id} role="student"/>:null}</div>
+              <div><DetailPanel request={selectedRequest} canManageStatus={false} onResolve={() => undefined} />{selectedRequest?<SupportChat helpRequestId={selectedRequest.id} role="student"/>:null}</div>
             </section>
             <article className="sh-card sh-guidance"><div className="sh-section-head"><div><h2>When to use Silent Help</h2><p>Your request can be anonymous. Write only what you are comfortable sharing.</p></div><Icon name="help" /></div><ul><li>When a subject feels confusing.</li><li>When a project or code issue blocks you.</li><li>When teamwork becomes stressful.</li><li>When exam pressure feels high.</li></ul></article>
           </>
@@ -679,7 +651,6 @@ export default function HelpRequestsPage() {
               {[
                 ['Open requests', globalSummary.open, 'help', '#0d9e8a'],
                 ['Answered requests', globalSummary.answered, 'reply', '#2563eb'],
-                ['Replies recorded', globalSummary.replies, 'status', '#059669'],
                 ['Most active area', commonCategory, 'category', '#0f2647']
               ].map(([label, value, icon, color]) => <article className="sh-card sh-stat sh-lift" key={String(label)}><Icon name={icon as IconName} color={String(color)} background={`${String(color)}12`} /><strong style={{ color: String(color) }}>{value}</strong><p>{label}</p></article>)}
             </section>
@@ -697,7 +668,7 @@ export default function HelpRequestsPage() {
                   : <HelpfulEmpty title="No requests in the queue" text="Student support requests will appear here when they need mentor attention." /> : null}
                 <div className="sh-list">{filteredRequests.map((request) => <RequestCard key={request.id} request={request} selected={selectedRequest?.id === request.id} onSelect={() => setSelectedId(request.id)} />)}</div>
               </div>
-              <div><DetailPanel request={selectedRequest} reply={selectedRequest ? replyText[selectedRequest.id] ?? '' : ''} canManageStatus onReplyChange={(value) => selectedRequest && setReplyText((current) => ({ ...current, [selectedRequest.id]: value }))} onReply={() => selectedRequest && void handleReply(selectedRequest.id)} onStatus={(status) => selectedRequest && void handleStatus(selectedRequest.id, status)} />{selectedRequest?<SupportChat helpRequestId={selectedRequest.id} role="mentor"/>:null}</div>
+              <div><DetailPanel request={selectedRequest} canManageStatus onResolve={() => selectedRequest && void handleResolve(selectedRequest.id)} />{selectedRequest?<SupportChat helpRequestId={selectedRequest.id} role="mentor"/>:null}</div>
             </section>
             <section className="sh-analytics-grid">
               <StatusVisual requests={requests} title="Request progress" />
@@ -725,11 +696,11 @@ export default function HelpRequestsPage() {
             <section className="sh-main-grid" id="request-queue">
               <div>
                 <Filters search={search} status={statusFilter} category={categoryFilter} priority={priorityFilter} onSearch={setSearch} onStatus={setStatusFilter} onCategory={setCategoryFilter} onPriority={setPriorityFilter} />
-                <div className="sh-card sh-table"><table><thead><tr><th>Request</th><th>Category</th><th>Status</th><th>Priority</th><th>Student</th><th>Date</th><th>Replies</th><th>Action</th></tr></thead><tbody>{filteredRequests.map((request) => <tr key={request.id}><td><strong>{request.title}</strong></td><td>{categoryMeta[request.category].label}</td><td><Badge color={statusMeta[request.status].color} background={statusMeta[request.status].background}>{statusMeta[request.status].label}</Badge></td><td><Badge color={priorityMeta[getPriority(request)].color} background={priorityMeta[getPriority(request)].background}>{priorityMeta[getPriority(request)].label}</Badge></td><td>{request.isAnonymous ? 'Anonymous Student' : request.studentName}</td><td>{formatDate(request.createdAt)}</td><td>{request.replies?.length ?? 0}</td><td><button type="button" onClick={() => setSelectedId(request.id)}>Review</button></td></tr>)}</tbody></table>{!filteredRequests.length ? requests.length
+                <div className="sh-card sh-table"><table><thead><tr><th>Request</th><th>Category</th><th>Status</th><th>Priority</th><th>Student</th><th>Date</th><th>Action</th></tr></thead><tbody>{filteredRequests.map((request) => <tr key={request.id}><td><strong>{request.title}</strong></td><td>{categoryMeta[request.category].label}</td><td><Badge color={statusMeta[request.status].color} background={statusMeta[request.status].background}>{statusMeta[request.status].label}</Badge></td><td><Badge color={priorityMeta[getPriority(request)].color} background={priorityMeta[getPriority(request)].background}>{priorityMeta[getPriority(request)].label}</Badge></td><td>{request.isAnonymous ? 'Anonymous Student' : request.studentName}</td><td>{formatDate(request.createdAt)}</td><td><button type="button" onClick={() => setSelectedId(request.id)}>Review</button></td></tr>)}</tbody></table>{!filteredRequests.length ? requests.length
                   ? <HelpfulEmpty title="No matching requests" text="Try changing the search, status, category, or priority filter." />
                   : <HelpfulEmpty title="No Silent Help records yet" text="Support trends will appear after students begin using Silent Help." /> : null}</div>
               </div>
-              <div><DetailPanel request={selectedRequest} reply={selectedRequest ? replyText[selectedRequest.id] ?? '' : ''} canManageStatus onReplyChange={(value) => selectedRequest && setReplyText((current) => ({ ...current, [selectedRequest.id]: value }))} onReply={() => selectedRequest && void handleReply(selectedRequest.id)} onStatus={(status) => selectedRequest && void handleStatus(selectedRequest.id, status)} /><div className="sh-card sh-guidance"><div className="sh-section-head"><div><h2>Support insights</h2><p>Useful signals from the current request set.</p></div><Icon name="chart" /></div><ul><li>{commonCategory} is the most active category.</li><li>{globalSummary.categoryCounts.academic_stress} academic stress requests are visible and should be reviewed carefully.</li><li>{globalSummary.open} open requests should be prioritized before closed threads.</li><li>Response coverage is currently {responseCoverage}%.</li></ul></div></div>
+              <div><DetailPanel request={selectedRequest} canManageStatus onResolve={() => selectedRequest && void handleResolve(selectedRequest.id)} /><div className="sh-card sh-guidance"><div className="sh-section-head"><div><h2>Support insights</h2><p>Useful signals from the current request set.</p></div><Icon name="chart" /></div><ul><li>{commonCategory} is the most active category.</li><li>{globalSummary.categoryCounts.academic_stress} academic stress requests are visible and should be reviewed carefully.</li><li>{globalSummary.open} open requests should be prioritized before closed threads.</li><li>Response coverage is currently {responseCoverage}%.</li></ul></div></div>
             </section>
           </>
         ) : null}
