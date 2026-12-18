@@ -61,6 +61,14 @@ const IDEAS: Record<string, { stems: string[]; exact?: string[] }> = {
   material: { stems: ['material'] },
   syllabus: { stems: ['syllab', 'silab'] },
   bursa: { stems: ['burs'] },
+  // FIMK achievements (from the museum, each with a umib.net article).
+  // Not "cmim" (also means price) and not "ai" (also means "he").
+  fitore: { stems: ['fitoi', 'fituan', 'fituar', 'fitues', 'fitore', 'arritj', 'hackathon', 'hakaton'], exact: ['gara', 'garat', 'garen', 'garave', 'gare'] },
+  shesafe: { stems: ['shesafe', 'sheild'] },
+  kru: { stems: ['ujesjelles', 'kru mitrovica'], exact: ['kru'] },
+  kosovoai: { stems: ['kosovo ai', 'ai for business'] },
+  healthcare: { stems: ['healthcare', 'humanoid', 'best business idea'] },
+  cyber: { stems: ['cyber', 'kibernet', 'capture the flag'] },
   where: { stems: [], exact: ['ku', 'si', 'where'] }
 };
 

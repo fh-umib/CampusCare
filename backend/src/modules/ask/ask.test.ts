@@ -67,6 +67,31 @@ test('two similar facts make the student choose instead of guessing', () => {
   assert.ok(result.facts.every((fact) => fact.id.endsWith('paraqitja')));
 });
 
+test('FIMK achievements: the list, each one by name, and nothing invented', () => {
+  const cases: Array<[string, string]> = [
+    ['Çfarë kanë fituar studentët e FIMK-së?', 'fimk-arritjet'],
+    ['cilat gara i ka fitu fakulteti', 'fimk-arritjet'],
+    ['Cka fitoi FIMK ne SheSafe?', 'fimk-shesafe'],
+    ['sheild hackathon', 'fimk-shesafe'],
+    ['Kosovo AI hackathon', 'fimk-kosovo-ai'],
+    ['hakatoni i KRU Mitrovica', 'fimk-kru'],
+    ['kosovo cyber challenge', 'fimk-cyber'],
+    ['robot humanoid healthcare', 'fimk-healthcare']
+  ];
+  for (const [question, id] of cases) {
+    const result = ask(question);
+    assert.equal(result.status, 'found', question);
+    assert.equal(result.facts[0].id, id, question);
+  }
+  // Words that look similar but mean something else.
+  for (const question of ['Sa është çmimi i parkingut?', 'Ai nuk erdhi në provim', 'Kush e themeloi UMIB-in?', 'Ku është salla S105?']) {
+    assert.equal(ask(question).status === 'found' && ask(question).facts[0].id.startsWith('fimk'), false, question);
+  }
+  // No calendar or history we do not have: these stay "Nuk e di".
+  assert.equal(ask('Kush e themeloi UMIB-in?').status, 'unknown');
+  assert.equal(ask('Ku është salla S105?').status, 'unknown');
+});
+
 test('look-alike words do not give a wrong fact', () => {
   for (const question of ['Sa kushton parkingu?', 'Kur jane pushimet e dimrit?', 'A mund ta ndrroj drejtimin?']) {
     assert.equal(ask(question).status, 'unknown', question);
