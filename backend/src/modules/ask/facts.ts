@@ -1,0 +1,104 @@
+/**
+ * Verified facts for "Pyet CampusCare" (A4). Source of truth: Anila/K1-FAKTET.md.
+ *
+ * The assistant never writes a date itself. It only picks one of these facts, and the
+ * answer text below is shown exactly as written here.
+ *
+ * `checked` becomes true only after a second person has compared the fact with the
+ * source (task T6). Unchecked facts are never served in production.
+ *
+ * `tags` lists the ideas a question must contain for this fact to match. Several lists
+ * mean "any of these". `notIf` lists ideas that rule the fact out. The ideas themselves
+ * are defined in ask.match.ts.
+ */
+
+export type Fact = {
+  id: string;
+  question: string;
+  answer: string;
+  tags: string[][];
+  notIf?: string[];
+  years: number[];
+  sourceName: string;
+  sourceUrl: string;
+  sourceVersion: string;
+  validUntil: string;
+  checked: boolean;
+};
+
+const CALENDAR = {
+  sourceName: 'Kalendari akademik 2026/2027, UMIB',
+  sourceUrl: 'https://umib.net/wp-content/uploads/2026/12/KALENDARI-2026-2027.pdf',
+  sourceVersion: 'versioni i publikuar në dhjetor 2026, lexuar më 15.12.2026',
+  validUntil: '2027-09-30',
+  checked: false
+} as const;
+
+const SMU_GUIDE = {
+  sourceName: 'Udhëzuesi ynë për SMU-në',
+  sourceUrl: 'https://smu.umib.net',
+  sourceVersion: 'draft, 15.12.2026, rruga ende pa u konfirmuar në SMU',
+  validUntil: '2027-09-30',
+  checked: false
+} as const;
+
+// Date facts are about "when", so a "where/how" question rules them out.
+const WHEN = ['where'];
+
+export const facts: Fact[] = [
+  // Afati i janarit
+  { id: 'jan-paraqitja', question: 'Kur paraqiten provimet e janarit?', answer: 'Provimet e afatit të janarit paraqiten nga 19.01.2027 deri më 30.01.2027.', tags: [['paraqit', 'janar']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'jan-orari', question: 'Kur del orari i provimeve të janarit?', answer: 'Orari i provimeve të janarit shpallet më 18.01.2027.', tags: [['orari', 'janar']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'jan-provimet', question: 'Kur mbahen provimet e afatit të janarit?', answer: 'Provimet e afatit të janarit mbahen nga 02.02.2027 deri më 27.02.2027.', tags: [['periudha', 'janar']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'jan-notat', question: 'Deri kur vendosen notat e janarit në SMU?', answer: 'Notat e afatit të janarit vendosen në SMU deri më 06.03.2027.', tags: [['notat', 'janar']], notIf: WHEN, years: [2027], ...CALENDAR },
+
+  // Semestri
+  { id: 'semestri-veror', question: 'Kur fillon dhe mbaron semestri veror?', answer: 'Semestri veror zgjat nga 16.02.2027 deri më 31.05.2027.', tags: [['semestr', 'veror']], notIf: WHEN, years: [2027], ...CALENDAR },
+
+  // Afati i prillit
+  { id: 'prill-provimet', question: 'Kur është afati i prillit?', answer: 'Afati i prillit (dy provime) mbahet nga 20.04.2027 deri më 30.04.2027.', tags: [['periudha', 'prill']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'prill-paraqitja', question: 'Kur paraqiten provimet e prillit?', answer: 'Provimet e prillit paraqiten nga 12.04.2027 deri më 19.04.2027.', tags: [['paraqit', 'prill']], notIf: WHEN, years: [2027], ...CALENDAR, sourceVersion: `${CALENDAR.sourceVersion}. Kalendari shkruan "12.4.2026"; viti i saktë është 2027` },
+  { id: 'prill-orari', question: 'Kur del orari i provimeve të prillit?', answer: 'Orari i provimeve të prillit shpallet më 05.04.2027.', tags: [['orari', 'prill']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'prill-notat', question: 'Kur vendosen notat e prillit në SMU?', answer: 'Notat e afatit të prillit vendosen në SMU nga 20.04.2027 deri më 04.05.2027.', tags: [['notat', 'prill']], notIf: WHEN, years: [2027], ...CALENDAR },
+
+  // Afati i qershorit
+  { id: 'qershor-provimet', question: 'Kur është afati i qershorit?', answer: 'Provimet e afatit të qershorit mbahen nga 01.06.2027 deri më 30.06.2027.', tags: [['periudha', 'qershor']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'qershor-paraqitja', question: 'Kur paraqiten provimet e qershorit?', answer: 'Provimet e qershorit paraqiten nga 18.05.2027 deri më 29.05.2027.', tags: [['paraqit', 'qershor']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'qershor-orari', question: 'Kur del orari i provimeve të qershorit?', answer: 'Orari i provimeve të qershorit shpallet më 25.05.2027.', tags: [['orari', 'qershor']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'qershor-notat', question: 'Kur vendosen notat e qershorit në SMU?', answer: 'Notat e afatit të qershorit vendosen në SMU nga 01.06.2027 deri më 11.07.2027.', tags: [['notat', 'qershor']], notIf: WHEN, years: [2027], ...CALENDAR },
+
+  // Afati i shtatorit
+  { id: 'shtator-provimet', question: 'Kur është afati i shtatorit?', answer: 'Provimet e afatit të shtatorit mbahen nga 01.09.2027 deri më 30.09.2027.', tags: [['periudha', 'shtator']], notIf: [...WHEN, 'transf'], years: [2027], ...CALENDAR },
+  { id: 'shtator-paraqitja', question: 'Kur paraqiten provimet e shtatorit?', answer: 'Provimet e shtatorit paraqiten nga 16.08.2027 deri më 27.08.2027.', tags: [['paraqit', 'shtator']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'shtator-orari', question: 'Kur del orari i provimeve të shtatorit?', answer: 'Orari i provimeve të shtatorit shpallet më 25.08.2027.', tags: [['orari', 'shtator']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'shtator-notat', question: 'Kur vendosen notat e shtatorit në SMU?', answer: 'Notat e afatit të shtatorit vendosen në SMU nga 02.09.2027 deri më 02.10.2027.', tags: [['notat', 'shtator']], notIf: WHEN, years: [2027], ...CALENDAR },
+
+  // Afati i tetorit (për kusht)
+  { id: 'tetor-kusht', question: 'Kur ishte afati për kusht në tetor?', answer: 'Afati për kusht (dy provime): paraqitja 13.10 – 20.10.2026, provimet 20.10 – 26.10.2026.', tags: [['kusht'], ['tetor']], notIf: [...WHEN, 'transf'], years: [2026], ...CALENDAR },
+
+  // Regjistrimi i semestrit
+  { id: 'regjistrimi-veror', question: 'Kur regjistrohet semestri veror?', answer: 'Semestri veror regjistrohet nga 15.02.2027 deri më 03.03.2027.', tags: [['regjistr', 'semestr', 'veror'], ['regjistr', 'veror']], notIf: [...WHEN, 'transf'], years: [2027], ...CALENDAR },
+  { id: 'regjistrimi-dimeror', question: 'Kur regjistrohej semestri dimëror?', answer: 'Semestri dimëror u regjistrua nga 01.10.2026 deri më 29.10.2026.', tags: [['regjistr', 'dimeror']], notIf: [...WHEN, 'transf'], years: [2026], ...CALENDAR },
+
+  // Transferi
+  { id: 'transfer-shkurt-aplikimi', question: 'Kur aplikoj për transfer në shkurt?', answer: 'Për transfer në afatin e shkurtit aplikohet nga 02.02.2027 deri më 11.02.2027.', tags: [['transf', 'shkurt']], notIf: [...WHEN, 'vendim', 'regjistr'], years: [2027], ...CALENDAR },
+  { id: 'transfer-shkurt-vendimet', question: 'Kur dalin vendimet për transfer në shkurt?', answer: 'Vendimet për transfer (afati i shkurtit) nxirren nga 15.02.2027 deri më 22.02.2027.', tags: [['transf', 'vendim', 'shkurt']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'transfer-shkurt-regjistrimi', question: 'Kur regjistrohem pas transferit në shkurt?', answer: 'Pas transferit të shkurtit, regjistrimi i semestrit dhe fotografimi bëhen më 25 dhe 26.02.2027.', tags: [['transf', 'regjistr', 'shkurt']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'transfer-shtator-aplikimi', question: 'Kur aplikoj për transfer në shtator?', answer: 'Për transfer në afatin e shtatorit aplikohet nga 01.09.2027 deri më 14.09.2027.', tags: [['transf', 'shtator']], notIf: [...WHEN, 'vendim', 'regjistr'], years: [2027], ...CALENDAR },
+  { id: 'transfer-shtator-vendimet', question: 'Kur dalin vendimet për transfer në shtator?', answer: 'Vendimet për transfer (afati i shtatorit) nxirren nga 15.09.2027 deri më 21.09.2027.', tags: [['transf', 'vendim', 'shtator']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'transfer-shtator-regjistrimi', question: 'Kur regjistrohem pas transferit në shtator?', answer: 'Pas transferit të shtatorit, regjistrimi i semestrit dhe fotografimi bëhen më 24 dhe 25.09.2027.', tags: [['transf', 'regjistr', 'shtator']], notIf: WHEN, years: [2027], ...CALENDAR },
+  { id: 'transfer-kushtet', question: 'Kush i bën njoftimet dhe kushtet e transferit?', answer: 'Njoftimet dhe kushtet e transferit i bëjnë njësitë akademike, pra fakulteti yt.', tags: [['transf', 'kusht'], ['transf', 'njoftim']], years: [], ...CALENDAR },
+
+  // Planprogrami dhe festat
+  { id: 'planprogrami', question: 'Kur mund ta ndërroj planprogramin?', answer: 'Kërkesa për ndërrimin e planprogramit në të njëjtin drejtim bëhej nga 05.10.2026 deri më 15.10.2026. Vendimet dilnin deri më 26.10.2026.', tags: [['planprogram']], notIf: WHEN, years: [2026], ...CALENDAR },
+  { id: 'festat', question: 'Ku i shoh festat zyrtare?', answer: 'Kalendari i UMIB-së nuk i liston festat. Shiko njoftimin zyrtar në rks-gov.net.', tags: [['festa']], notIf: ['mesim', 'periudha', 'paraqit'], years: [], ...CALENDAR },
+
+  // Udhëzuesit për SMU-në (ku, jo kur)
+  { id: 'smu-paraqitja', question: 'Ku i paraqes provimet në SMU?', answer: 'Në SMU: Lëndët → Paraqit provimet.', tags: [['where', 'paraqit']], years: [], ...SMU_GUIDE },
+  { id: 'smu-transkripta', question: 'Ku e shoh transkriptën?', answer: 'Në SMU: Lëndët → Transkripta e notave.', tags: [['transkript'], ['where', 'notat']], years: [], ...SMU_GUIDE },
+  { id: 'smu-vertetimi', question: 'Ku e marr vërtetimin?', answer: 'Në SMU: Shkarko → Vërtetimi ONLINE.', tags: [['vertetim']], years: [], ...SMU_GUIDE },
+  { id: 'smu-materialet', question: 'Ku janë materialet e profesorit?', answer: 'Në SMU: Shkarko → Shkarko materialet mësimore.', tags: [['material']], years: [], ...SMU_GUIDE },
+  { id: 'smu-syllabusi', question: 'Ku është syllabusi?', answer: 'Në SMU: Shkarko → Syllabusi.', tags: [['syllabus']], years: [], ...SMU_GUIDE },
+  { id: 'smu-bursa', question: 'Ku aplikoj për bursë?', answer: 'Në SMU: Njoftimet/Tjera → Apliko për bursë.', tags: [['bursa']], years: [], ...SMU_GUIDE },
+  { id: 'smu-orari', question: 'Ku është orari i provimeve?', answer: 'Në SMU: Orari → Orari i provimeve.', tags: [['where', 'orari']], notIf: ['mesim'], years: [], ...SMU_GUIDE }
+];

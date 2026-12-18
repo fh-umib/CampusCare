@@ -22,6 +22,7 @@ import AIStudyAssistantPage from '../pages/AIStudyAssistantPage';
 import AuditLogsPage from '../pages/AuditLogsPage';
 import AdminUsersPage from '../pages/AdminUsersPage';
 import ForbiddenPage from '../pages/ForbiddenPage';
+import AskPage from '../pages/AskPage';
 
 export function AppRoutes() {
   return (
@@ -32,6 +33,7 @@ export function AppRoutes() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/start" element={<RoleEntryPage />} />
       <Route path="/muzeu/*" element={<MuseumRoute />} />
+      <Route path="/pyet" element={<AskPage />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
