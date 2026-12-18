@@ -7,6 +7,8 @@ import { optionalBoolean, optionalEnum, requireCurrentUser, requireEnum, require
 import { supportService } from '../modules/support/support.service.js';
 import { auditService } from '../modules/security/audit.service.js';
 import { isCrisis } from '../modules/safety/crisis.js';
+import { supportRepository } from '../modules/support/support.repository.js';
+import { presentHelpRequest, type HelpRequestRecord } from './helpRequest.presenter.js';
 
 const helpCategories = [
   'subject',
@@ -29,15 +31,14 @@ export const helpRequestService = {
       status: optionalEnum(query.status, helpStatuses, 'status'),
       category: optionalEnum(query.category, helpCategories, 'category')
     });
-    if(user.role==='student')return requests.filter(request=>request.userId===user.id);
-    return requests.map(request=>request.isAnonymous?{...request,userId:null,studentName:'Anonymous Student'}:request);
+    const visible=user.role==='student'?requests.filter(request=>request.userId===user.id):requests;
+    return visible.map(request=>presentHelpRequest(request as HelpRequestRecord,user));
   },
 
   getById: async (id: string, currentUser: PublicUser | undefined) => {
     const user=requireCurrentUser(currentUser);
     const helpRequest = await authorizedRequest(id,user);
-    if(user.role==='admin')return{...helpRequest,userId:helpRequest.isAnonymous?null:helpRequest.userId,studentName:helpRequest.isAnonymous?'Anonymous Student':helpRequest.studentName,replies:[]};
-    return user.role==='mentor'&&helpRequest.isAnonymous?{...helpRequest,userId:null,studentName:'Anonymous Student'}:helpRequest;
+    return presentHelpRequest(helpRequest as HelpRequestRecord,user);
   },
 
   create: async (payload: unknown, currentUser: PublicUser | undefined) => {
@@ -84,6 +85,9 @@ export const helpRequestService = {
     const user=requireCurrentUser(currentUser);
     const helpRequest = await authorizedRequest(id,user);
     const status = requireEnum(requireObject(payload).status, helpStatuses, 'status');
+    // T1: only the mentor who took this request changes its status.
+    const conversation=user.role==='mentor'?await supportRepository.findByHelpRequest(id,{id:user.id,role:user.role,fullName:user.fullName}):null;
+    if(!conversation||conversation.mentorUserId!==user.id)throw new AppError(403,'Only the mentor assigned to this request can change its status.',[],'HELP_REQUEST_STATUS_FORBIDDEN');
     const updated = await helpRequestRepository.updateStatus(id, status);
 
     if (!updated) {
@@ -100,6 +104,6 @@ export const helpRequestService = {
       });
     }
     await auditService.record({actor:user,action:status==='closed'?'support_request_resolved':'support_request_status_changed',entityType:'help_request',entityId:id,metadata:{status}});
-    return updated;
+    return presentHelpRequest(updated as HelpRequestRecord,user);
   }
 };
