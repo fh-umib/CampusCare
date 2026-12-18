@@ -268,10 +268,6 @@ export default function OnboardingPage() {
                   ))}
                 </select>
               </label>
-              <label>
-                <span className="field-label">Active student confirmation</span>
-                <input className="input" value="Faculty student profile" readOnly />
-              </label>
               <label className="lg:col-span-2">
                 <span className="field-label">Reason for joining CampusCare</span>
                 <textarea

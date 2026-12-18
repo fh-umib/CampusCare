@@ -5,27 +5,9 @@ import { getApiErrorMessage } from '../services/apiClient';
 import { CampusCareLogoMark } from '../components/brand/CampusCareLogoMark';
 import { AuthTopAction, AuthTopActionStyles } from '../components/auth/AuthTopAction';
 import { ButtonSpinner } from '../components/ui/LoadingStates';
+import { sq } from '../i18n/sq';
 
-const rolePanels = {
-  student: {
-    eyebrow: 'Student support workspace',
-    title: 'Return to your personal CampusCare space.',
-    description: 'Track your support requests, add skills, check in with stress and mood, and follow campus reports.',
-    benefits: ['Personal dashboard', 'Anonymous help threads', 'Stress and mood check-ins']
-  },
-  mentor: {
-    eyebrow: 'Mentor support view',
-    title: 'Support students with clearer context.',
-    description: 'Review help requests, understand repeated support topics, and use SkillMap to guide collaboration.',
-    benefits: ['Requests needing attention', 'Student support trends', 'SkillMap overview']
-  },
-  admin: {
-    eyebrow: 'Admin management view',
-    title: 'Open the protected CampusCare overview.',
-    description: 'Monitor global activity, review module status, and keep the student support platform organized.',
-    benefits: ['Global statistics', 'Status management', 'Module activity overview']
-  }
-};
+const rolePanels = sq.login.panels;
 
 export default function LoginPage() {
   const { login, verifyTwoFactor } = useAuth();
@@ -51,7 +33,7 @@ export default function LoginPage() {
     setError('');
 
     if (!email.trim() || !password) {
-      setError('Email and password are required.');
+      setError(sq.login.errors.required);
       return;
     }
 
@@ -59,7 +41,7 @@ export default function LoginPage() {
       setIsSubmitting(true);
       if (challengeToken) {
         if (!/^\d{6}$/.test(verificationCode)) {
-          setError('Enter the 6-digit code from your authenticator app.');
+          setError(sq.login.errors.code);
           return;
         }
         await verifyTwoFactor(challengeToken, verificationCode);
@@ -86,8 +68,8 @@ export default function LoginPage() {
             CampusCare
           </Link>
           <div className="auth-top-actions flex flex-wrap gap-2">
-            <AuthTopAction accent icon="role" to="/start">Choose role</AuthTopAction>
-            <AuthTopAction icon="home" to="/">Back to landing</AuthTopAction>
+            <AuthTopAction accent icon="role" to="/start">{sq.login.chooseRole}</AuthTopAction>
+            <AuthTopAction icon="home" to="/">{sq.common.backHome}</AuthTopAction>
           </div>
         </div>
 
@@ -102,25 +84,25 @@ export default function LoginPage() {
             <div className="auth-hero-secondary mt-5 grid gap-2">
               {rolePanel.benefits.map((benefit, index) => (
                 <div key={benefit} className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5">
-                  <p className="text-xs font-bold uppercase tracking-wide text-cyan-100">After login {index + 1}</p>
+                  <p className="text-xs font-bold uppercase tracking-wide text-cyan-100">{sq.login.afterLogin} {index + 1}</p>
                   <p className="mt-1 text-sm font-semibold text-white">{benefit}</p>
                 </div>
               ))}
             </div>
 
             <div className="auth-hero-secondary mt-5 rounded-xl border border-white/10 bg-white/5 p-3">
-              <p className="text-sm font-semibold text-white">CampusCare access</p>
+              <p className="text-sm font-semibold text-white">{sq.login.accessTitle}</p>
               <p className="mt-1 text-xs leading-5 text-white/60">
-                Sign in with your account to open the dashboard and modules that match your role.
+                {sq.login.accessText}
               </p>
             </div>
           </aside>
 
           <div className="auth-form-panel premium-card flex min-w-0 flex-col justify-center p-5 md:p-6">
             <span className="badge-green">{rolePanel.eyebrow}</span>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#071527]">{challengeToken ? 'Verify your identity' : 'Sign in to CampusCare'}</h2>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#071527]">{challengeToken ? sq.login.verifyTitle : sq.login.title}</h2>
             <p className="mt-1 text-sm leading-5 text-slate-600">
-              {challengeToken ? 'Enter the 6-digit code from your authenticator app to continue.' : 'Welcome back. Continue to your role-aware dashboard and active support workspace.'}
+              {challengeToken ? sq.login.verifyText : sq.login.subtitle}
             </p>
 
             {successMessage ? <div className="alert-success mt-3">{successMessage}</div> : null}
@@ -128,7 +110,7 @@ export default function LoginPage() {
 
             <form className="mt-4 space-y-3" onSubmit={handleSubmit}>
               {!challengeToken ? <label className="block">
-                <span className="field-label">Email</span>
+                <span className="field-label">{sq.login.email}</span>
                 <input
                   autoComplete="email"
                   className="input"
@@ -140,12 +122,12 @@ export default function LoginPage() {
               </label> : null}
               {!challengeToken ? <label className="block">
                 <span className="flex items-center justify-between gap-3">
-                  <span className="field-label">Password</span>
+                  <span className="field-label">{sq.login.password}</span>
                   <Link
                     className="text-xs font-semibold text-teal-700 transition hover:text-teal-900"
                     to={`/forgot-password?role=${roleKey}`}
                   >
-                    Forgot password?
+                    {sq.login.forgot}
                   </Link>
                 </span>
                 <input
@@ -156,11 +138,11 @@ export default function LoginPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                 />
-              </label> : <label className="block"><span className="field-label">Verification code</span><input autoComplete="one-time-code" autoFocus className="input text-center text-xl tracking-[.35em]" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required value={verificationCode} onChange={(event) => setVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} /></label>}
+              </label> : <label className="block"><span className="field-label">{sq.login.code}</span><input autoComplete="one-time-code" autoFocus className="input text-center text-xl tracking-[.35em]" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required value={verificationCode} onChange={(event) => setVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} /></label>}
               <button aria-busy={isSubmitting} className="btn-primary flex w-full items-center justify-center gap-2" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? <><ButtonSpinner />{challengeToken ? 'Verifying...' : 'Signing in...'}</> : challengeToken ? 'Verify and continue' : 'Sign in'}
+                {isSubmitting ? <><ButtonSpinner />{challengeToken ? sq.login.verifying : sq.login.submitting}</> : challengeToken ? sq.login.verify : sq.login.submit}
               </button>
-              {challengeToken ? <button className="btn-secondary w-full" type="button" onClick={() => { setChallengeToken(''); setVerificationCode(''); setError(''); }}>Back to sign in</button> : null}
+              {challengeToken ? <button className="btn-secondary w-full" type="button" onClick={() => { setChallengeToken(''); setVerificationCode(''); setError(''); }}>{sq.login.backToLogin}</button> : null}
             </form>
 
             {roleKey === 'admin' ? (
@@ -180,34 +162,34 @@ export default function LoginPage() {
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-[#0b1d35]">Admin workspace access</p>
+                      <p className="font-semibold text-[#0b1d35]">{sq.login.adminTitle}</p>
                       <span className="rounded-full border border-teal-200 bg-white/70 px-2 py-0.5 text-[0.62rem] font-extrabold uppercase tracking-wide text-teal-700">
-                        Restricted role
+                        {sq.login.adminBadge}
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-5 text-slate-600">
-                      Admin accounts are created manually for platform management.
+                      {sq.login.adminText}
                     </p>
                   </div>
                 </div>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   <Link className="btn-secondary flex min-h-11 w-full items-center justify-center text-center" to="/start">
-                    Choose another role
+                    {sq.login.otherRole}
                   </Link>
                   <Link className="btn-secondary flex min-h-11 w-full items-center justify-center text-center" to="/">
-                    Back to landing
+                    {sq.common.backHome}
                   </Link>
                 </div>
                 <p className="mt-3 border-t border-teal-200/70 pt-3 text-xs text-slate-500">
-                  Student and mentor accounts can still be created normally.
+                  {sq.login.adminFooter}
                 </p>
               </div>
             ) : (
               <div className="mt-4 grid gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm text-slate-600">
-                <p className="font-semibold text-slate-900">New to CampusCare?</p>
-                <p className="text-xs leading-5">Choose your role first so registration can guide you through the correct setup path.</p>
+                <p className="font-semibold text-slate-900">{sq.login.newTitle}</p>
+                <p className="text-xs leading-5">{sq.login.newText}</p>
                 <Link className="btn-secondary w-full" to="/start">
-                  Create an account
+                  {sq.login.create}
                 </Link>
               </div>
             )}

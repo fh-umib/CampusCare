@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { sq } from '../i18n/sq';
 import { AuthTopAction, AuthTopActionStyles } from '../components/auth/AuthTopAction';
 import { CampusCareLogoMark } from '../components/brand/CampusCareLogoMark';
 
@@ -48,43 +49,12 @@ function RoleIcon({ name, size = 22 }: { name: RoleIconName; size?: number }) {
 }
 
 const roles = [
-  {
-    title: 'Student',
-    badge: 'Personal workspace',
-    description: 'For active students who need academic support, skills, wellbeing check-ins, and campus reports.',
-    features: ['Ask anonymously', 'Track stress and mood', 'Share skills'],
-    action: 'Continue as Student',
-    to: '/register?role=student',
-    icon: 'student' as RoleIconName,
-    protected: false
-  },
-  {
-    title: 'Mentor',
-    badge: 'Guidance workspace',
-    description: 'For mentors who review student requests, reply supportively, and follow academic wellbeing signals.',
-    features: ['Review requests', 'Notice trends', 'Support students'],
-    action: 'Continue as Mentor',
-    to: '/register?role=mentor',
-    icon: 'mentor' as RoleIconName,
-    protected: false
-  },
-  {
-    title: 'Admin',
-    badge: 'Protected access',
-    description: 'For authorized staff who monitor activity, module status, and campus support trends.',
-    features: ['Platform overview', 'Reports and trends', 'Manual access only'],
-    action: 'Admin sign in',
-    to: '/login?role=admin',
-    icon: 'admin' as RoleIconName,
-    protected: true
-  }
+  { ...sq.entry.cards.student, to: '/register?role=student', icon: 'student' as RoleIconName, protected: false },
+  { ...sq.entry.cards.mentor, to: '/register?role=mentor', icon: 'mentor' as RoleIconName, protected: false },
+  { ...sq.entry.cards.admin, to: '/login?role=admin', icon: 'admin' as RoleIconName, protected: true }
 ];
 
-const steps = [
-  ['01', 'Choose role'],
-  ['02', 'Create account or sign in'],
-  ['03', 'Enter your workspace']
-];
+const steps = sq.entry.steps.map((label, index) => [`0${index + 1}`, label]);
 
 export default function RoleEntryPage() {
   return (
@@ -307,21 +277,21 @@ export default function RoleEntryPage() {
             <CampusCareLogoMark size={40} variant="light" />
             <span>
               <strong>CampusCare</strong>
-              <span>Student support platform</span>
+              <span>{sq.common.appTagline}</span>
             </span>
           </Link>
           <div className="auth-top-actions flex flex-wrap gap-2">
-            <AuthTopAction accent icon="login" to="/login">Already have an account</AuthTopAction>
-            <AuthTopAction icon="home" to="/">Back to landing</AuthTopAction>
+            <AuthTopAction accent icon="login" to="/login">{sq.entry.haveAccount}</AuthTopAction>
+            <AuthTopAction icon="home" to="/">{sq.common.backHome}</AuthTopAction>
           </div>
         </header>
 
         <section className="role-entry-intro">
           <div>
-            <span className="role-entry-eyebrow"><i />Role-first entry</span>
-            <h1 className="role-entry-title">Choose your CampusCare workspace.</h1>
+            <span className="role-entry-eyebrow"><i />{sq.entry.eyebrow}</span>
+            <h1 className="role-entry-title">{sq.entry.title}</h1>
             <p className="role-entry-copy">
-              Start with the role that matches how you use CampusCare. Each workspace opens a different experience for support, guidance, or platform management.
+              Zgjidh rolin tënd. Studentët kërkojnë ndihmë, mentorët përgjigjen.
             </p>
           </div>
           <div className="role-entry-steps" aria-label="CampusCare entry steps">
@@ -352,7 +322,7 @@ export default function RoleEntryPage() {
                   <span className="role-entry-feature" key={feature}><i />{feature}</span>
                 ))}
               </div>
-              {role.protected ? <p className="role-entry-admin-note">Admin accounts are created manually.</p> : null}
+              {role.protected ? <p className="role-entry-admin-note">{sq.entry.adminNote}</p> : null}
               <span className="role-entry-action">
                 {role.action}
                 <RoleIcon name="arrow" size={17} />
@@ -362,7 +332,7 @@ export default function RoleEntryPage() {
         </section>
 
         <div className="role-entry-trust" aria-label="CampusCare platform qualities">
-          {['Anonymous support', 'Role-aware dashboards', 'Academic wellbeing', 'Campus reports'].map((item) => (
+          {sq.entry.trust.map((item) => (
             <span key={item}><i />{item}</span>
           ))}
         </div>

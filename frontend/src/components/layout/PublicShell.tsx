@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { CampusCareLogoMark } from '../brand/CampusCareLogoMark';
+import { useAuth } from '../../context/AuthContext';
 
 /**
  * Frame for the public Albanian pages (Njoftimet, Pyet). Open without an account,
  * phone first, readable in light and dark mode.
  */
 export function PublicShell({ children }: { children: ReactNode }) {
+  const { isAuthenticated } = useAuth();
   const link = ({ isActive }: { isActive: boolean }) =>
     `inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-bold ${
       isActive ? 'bg-[var(--cc-accent)] text-white dark:text-[#06261f]' : 'text-[var(--cc-text)] hover:bg-[var(--cc-surface-soft)]'
@@ -27,9 +29,15 @@ export function PublicShell({ children }: { children: ReactNode }) {
             <NavLink to="/pyet" className={link}>
               Pyet
             </NavLink>
-            <NavLink to="/login" className={link}>
-              Hyr
-            </NavLink>
+            {isAuthenticated ? (
+              <NavLink to="/dashboard" className={link}>
+                Paneli
+              </NavLink>
+            ) : (
+              <NavLink to="/login" className={link}>
+                Hyr
+              </NavLink>
+            )}
           </nav>
         </div>
       </header>

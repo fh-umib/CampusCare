@@ -4,6 +4,7 @@ import { CampusCareLogoMark } from '../brand/CampusCareLogoMark';
 import { NotificationBell } from './NotificationBell';
 import { useAuth } from '../../context/AuthContext';
 import { ThemeToggle } from '../theme/ThemeToggle';
+import { sq } from '../../i18n/sq';
 
 type NavIconName = 'dashboard' | 'help' | 'stress' | 'mood' | 'skills' | 'lostFound' | 'profile' | 'assistant' | 'logout' | 'events' | 'users';
 
@@ -12,40 +13,62 @@ type NavItem = {
   to: string;
   icon: NavIconName;
   adminOnly?: boolean;
+  studentOnly?: boolean;
 };
 
+// Menu for the demo path (A7): Gjej · Pyet · Bashkohu, then the account.
+// Njoftimet and Pyet CampusCare are public pages, so they open in the public frame.
 const navigationGroups: Array<{ label: string; items: NavItem[] }> = [
   {
-    label: 'Overview',
-    items: [{ label: 'Dashboard', to: '/dashboard', icon: 'dashboard' }]
-  },
-  {
-    label: 'Support',
+    label: sq.nav.groups.find,
     items: [
-      { label: 'Silent Help', to: '/silent-help', icon: 'help' },
-      { label: 'ExamStress', to: '/stress-tracker', icon: 'stress' },
-      { label: 'MoodCampus', to: '/mood-campus', icon: 'mood' }
-      ,{ label: 'AI Study Assistant', to: '/ai-study-assistant', icon: 'assistant' }
+      { label: sq.nav.dashboard, to: '/dashboard', icon: 'dashboard' },
+      { label: sq.nav.announcements, to: '/njoftimet', icon: 'events' },
+      { label: sq.nav.lostFound, to: '/lost-found', icon: 'lostFound' }
     ]
   },
   {
-    label: 'Campus',
+    label: sq.nav.groups.ask,
     items: [
-      { label: 'SkillMap', to: '/skill-map', icon: 'skills' },
-      { label: 'Hackathons & Events', to: '/opportunities', icon: 'events' },
-      { label: 'Lost & Found', to: '/lost-found', icon: 'lostFound' }
+      { label: sq.nav.askCampusCare, to: '/pyet', icon: 'assistant' },
+      { label: sq.nav.help, to: '/silent-help', icon: 'help' },
+      { label: sq.nav.stress, to: '/stress-tracker', icon: 'stress' },
+      { label: sq.nav.mood, to: '/mood-campus', icon: 'mood' },
+      { label: sq.nav.assistant, to: '/ai-study-assistant', icon: 'assistant', studentOnly: true }
     ]
   },
   {
-    label: 'Account',
-    items: [{ label: 'Profile', to: '/profile', icon: 'profile' }, { label: 'Users', to: '/admin/users', icon: 'users', adminOnly: true }, { label: 'Audit Logs', to: '/audit-logs', icon: 'profile', adminOnly: true }]
+    label: sq.nav.groups.join,
+    items: [
+      { label: sq.nav.skills, to: '/skill-map', icon: 'skills' },
+      { label: sq.nav.events, to: '/opportunities', icon: 'events' }
+    ]
+  },
+  {
+    label: sq.nav.groups.account,
+    items: [
+      { label: sq.nav.profile, to: '/profile', icon: 'profile' },
+      { label: sq.nav.users, to: '/admin/users', icon: 'users', adminOnly: true },
+      { label: sq.nav.auditLogs, to: '/audit-logs', icon: 'profile', adminOnly: true }
+    ]
   }
 ];
 
 const navItems = navigationGroups.flatMap((group) => group.items);
-const mobileBottomItems = navItems.filter((item) =>
-  ['dashboard', 'help', 'stress', 'mood', 'skills', 'profile'].includes(item.icon)
-);
+const mobileBottomItems: Array<NavItem & { short: string }> = [
+  { label: sq.nav.dashboard, short: sq.nav.short.dashboard, to: '/dashboard', icon: 'dashboard' },
+  { label: sq.nav.announcements, short: sq.nav.short.announcements, to: '/njoftimet', icon: 'events' },
+  { label: sq.nav.askCampusCare, short: sq.nav.short.ask, to: '/pyet', icon: 'assistant' },
+  { label: sq.nav.help, short: sq.nav.short.help, to: '/silent-help', icon: 'help' },
+  { label: sq.nav.stress, short: sq.nav.short.stress, to: '/stress-tracker', icon: 'stress' },
+  { label: sq.nav.profile, short: sq.nav.short.profile, to: '/profile', icon: 'profile' }
+];
+
+function canSee(item: NavItem, role?: string) {
+  if (item.adminOnly && role !== 'admin') return false;
+  if (item.studentOnly && role !== 'student') return false;
+  return true;
+}
 
 const iconPaths: Record<NavIconName, ReactNode> = {
   users: (<><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 4v2"/></>),
@@ -130,9 +153,9 @@ function NavIcon({ name, size = 19 }: { name: NavIconName; size?: number }) {
 }
 
 function roleLabel(role?: string) {
-  if (role === 'admin') return 'Admin workspace';
-  if (role === 'mentor') return 'Mentor workspace';
-  return 'Student workspace';
+  if (role === 'admin') return sq.roles.workspace.admin;
+  if (role === 'mentor') return sq.roles.workspace.mentor;
+  return sq.roles.workspace.student;
 }
 
 function roleBadgeClass(role?: string) {
@@ -176,7 +199,7 @@ export function AuthenticatedLayout() {
         className="sr-only z-[10001] rounded-xl bg-[#0d9e8a] px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         href="#main-content"
       >
-        Skip to content
+        {sq.common.skipToContent}
       </a>
       <aside
         className="cc-inverse hidden min-h-screen w-[272px] shrink-0 flex-col border-r border-white/10 p-4 text-white shadow-[12px_0_36px_rgba(7,21,39,.12)] lg:flex"
@@ -190,7 +213,7 @@ export function AuthenticatedLayout() {
             <CampusCareLogoMark size={44} variant="dark" />
             <div className="min-w-0">
               <p className="truncate text-[1.02rem] font-extrabold leading-tight text-white">CampusCare</p>
-              <p className="mt-1 truncate text-[0.72rem] text-white/80">Student support platform</p>
+              <p className="mt-1 truncate text-[0.72rem] text-white/80">{sq.common.appTagline}</p>
             </div>
           </div>
           <div className={`mt-3 inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.08em] ${sidebarRoleClass(user?.role)}`}>
@@ -199,14 +222,14 @@ export function AuthenticatedLayout() {
           </div>
         </div>
 
-        <nav aria-label="Primary navigation" className="mt-4 min-h-0 flex-1 space-y-3.5">
+        <nav aria-label={sq.nav.label} className="mt-4 min-h-0 flex-1 space-y-3.5">
           {navigationGroups.map((group) => (
             <div key={group.label}>
               <p className="mb-1.5 px-3 text-[0.61rem] font-extrabold uppercase tracking-[0.16em] text-white/80">
                 {group.label}
               </p>
               <div className="space-y-1">
-                {group.items.filter((item) => (!item.adminOnly || user?.role === 'admin') && (item.icon !== 'assistant' || user?.role === 'student')).map((item) => (
+                {group.items.filter((item) => canSee(item, user?.role)).map((item) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
@@ -250,22 +273,19 @@ export function AuthenticatedLayout() {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold text-white">{user?.fullName}</p>
               <span className={`mt-1 inline-flex rounded-full border px-2 py-0.5 text-[0.58rem] font-extrabold uppercase tracking-[0.07em] ${sidebarRoleClass(user?.role)}`}>
-                {user?.role}
+                {sq.roles[user?.role ?? 'student']}
               </span>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3">
-            <span className="flex items-center gap-2 text-[0.67rem] font-medium text-white/80">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#67e3d6]" />
-              24/7 support
-            </span>
+          {/* "24/7 support" was removed: nobody watches CampusCare all the time (A2). */}
+          <div className="mt-3 flex items-center justify-end gap-3 border-t border-white/[0.07] pt-3">
             <button
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.12] bg-white/[0.05] px-2.5 py-1.5 text-[0.68rem] font-bold text-white/75 transition hover:border-rose-300/25 hover:bg-rose-300/10 hover:text-rose-100"
               type="button"
               onClick={handleLogout}
             >
               <NavIcon name="logout" size={15} />
-              Logout
+              {sq.common.logout}
             </button>
           </div>
         </div>
@@ -287,22 +307,22 @@ export function AuthenticatedLayout() {
               <ThemeToggle />
               <NotificationBell />
               <span className={`rounded-full px-3 py-1.5 text-[0.68rem] font-extrabold uppercase tracking-wide ring-1 ${roleBadgeClass(user?.role)}`}>
-                {user?.role} view
+                {sq.roles[user?.role ?? 'student']}
               </span>
               <button
                 className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-teal-200 hover:bg-teal-50 hover:text-teal-800"
                 type="button"
                 onClick={handleLogout}
               >
-                Logout
+                {sq.common.logout}
               </button>
             </div>
           </div>
           <nav
-            aria-label="Mobile module navigation"
+            aria-label={sq.nav.mobileLabel}
             className="mobile-module-nav mt-3 flex snap-x gap-2 overflow-x-auto px-0.5 pb-1 lg:hidden"
           >
-            {navItems.filter((item) => (!item.adminOnly || user?.role === 'admin') && (item.icon !== 'assistant' || user?.role === 'student')).map((item) => (
+            {navItems.filter((item) => canSee(item, user?.role)).map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -326,10 +346,10 @@ export function AuthenticatedLayout() {
       </div>
 
       <nav
-        aria-label="Quick mobile navigation"
+        aria-label={sq.nav.quickLabel}
         className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 gap-1 border-t border-slate-200 bg-white/95 px-2.5 py-2 shadow-[0_-8px_24px_rgba(15,23,42,.08)] backdrop-blur lg:hidden"
       >
-        {mobileBottomItems.filter((item) => !item.adminOnly).map((item) => (
+        {mobileBottomItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
@@ -343,13 +363,7 @@ export function AuthenticatedLayout() {
           >
             <NavIcon name={item.icon} size={17} />
             <span className="max-w-full truncate">
-              {item.label === 'ExamStress'
-                ? 'Stress'
-                : item.label === 'Silent Help'
-                  ? 'Help'
-                  : item.label === 'MoodCampus'
-                    ? 'Mood'
-                    : item.label}
+              {item.short}
             </span>
           </NavLink>
         ))}

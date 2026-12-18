@@ -364,7 +364,6 @@ function Hero({
       </div>
       <div className="db-hero-signal">
         <div className="db-signal-ring"><Icon name={role === 'admin' ? 'activity' : role === 'mentor' ? 'reply' : 'profile'} size={54} color={colors.cyan} background="rgba(103,227,214,.1)" /></div>
-        <span className="db-live"><i />{role === 'admin' ? 'Modules operational' : 'Workspace active'}</span>
       </div>
     </section>
   );
@@ -447,10 +446,10 @@ function MentorDashboard({ stats }: { stats: DashboardStats }) {
     { label: 'Skills Tracked', value: formatMetric(stats.totalStudentSkills ?? stats.totalSkills), helper: `${stats.totalSkills} skills in the catalog`, icon: 'skills', color: colors.blue, background: 'rgba(37,99,235,.08)' },
     { label: 'Average Stress', value: `${formatMetric(stats.averageStressLevel)} / 5`, helper: `${stats.totalStressRecords} support signals`, icon: 'stress', color: colors.amber, background: 'rgba(217,119,6,.09)' }
   ];
+  // Only real totals. "High attention" and "Standard queue" were a made-up 30% split (A2).
   const urgency = [
-    { label: 'High attention', count: Math.min(stats.openHelpRequests, Math.ceil(stats.openHelpRequests * 0.3)), color: colors.red },
-    { label: 'Standard queue', count: Math.max(0, stats.openHelpRequests - Math.ceil(stats.openHelpRequests * 0.3)), color: colors.amber },
-    { label: 'Progressed', count: supported, color: colors.teal }
+    { label: 'Waiting for a reply', count: stats.openHelpRequests, color: colors.amber },
+    { label: 'No longer open', count: supported, color: colors.teal }
   ];
 
   return (
@@ -532,7 +531,7 @@ function AdminDashboard({ stats }: { stats: DashboardStats }) {
             <div><span className="db-status db-status-red">Open support</span><strong>{stats.openHelpRequests}</strong><small>help requests</small></div>
             <div><span className="db-status db-status-amber">Open reports</span><strong>{stats.lostFoundOpen}</strong><small>lost / found</small></div>
             <div><span className="db-status db-status-green">Resolved</span><strong>{stats.lostFoundResolved}</strong><small>campus reports</small></div>
-            <div><span className="db-status db-status-blue">System</span><strong>OK</strong><small>modules available</small></div>
+            <div><span className="db-status db-status-blue">Users</span><strong>{stats.totalUsers}</strong><small>registered accounts</small></div>
           </div>
         </div>
       </div>

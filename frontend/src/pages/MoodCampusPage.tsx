@@ -6,6 +6,7 @@ import { getApiErrorMessage } from '../services/apiClient';
 import { moodService } from '../services/moodService';
 import type { MoodRecord, MoodState, MoodSummary } from '../types/mood';
 import { formatDate } from '../utils/formatDate';
+import { HelpCard } from '../components/safety/HelpCard';
 
 type Role = 'student' | 'mentor' | 'admin';
 type IconName = 'reflection' | 'spark' | 'calm' | 'tired' | 'pressure' | 'overwhelmed' | 'history' | 'people' | 'insight' | 'arrow';
@@ -621,6 +622,7 @@ export default function MoodCampusPage() {
             <div className="mc-footer-grid"><Guidance role={role} /><MoodForm onSaved={loadData} compact /></div>
           </>
         ) : null}
+        <div style={{ marginTop: '1rem' }}><HelpCard /></div>
       </div>
     </>
   );
