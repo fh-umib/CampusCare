@@ -4,8 +4,13 @@ import { realtimeService } from '../../services/realtime';
 import { supportService } from '../../services/supportService';
 import type { SupportConversation, SupportMessage } from '../../types/support';
 import type { UserRole } from '../../types/roles';
+import { sq } from '../../i18n/sq';
 
-export function SupportChat({ helpRequestId, role }: { helpRequestId: string; role: UserRole }) {
+/**
+ * The one place to reply to a help request (A5). For mentors, "U zgjidh" closes the chat
+ * and, through onResolved, the request itself, so there is only one button.
+ */
+export function SupportChat({ helpRequestId, role, onResolved }: { helpRequestId: string; role: UserRole; onResolved?: () => void }) {
   const [conversation, setConversation] = useState<SupportConversation | null>(null);
   const [messages, setMessages] = useState<SupportMessage[]>([]);
   const [input, setInput] = useState('');
@@ -66,7 +71,7 @@ export function SupportChat({ helpRequestId, role }: { helpRequestId: string; ro
     });
     const removeTyping = realtimeService.on<{ conversationId: string; displayName: string }>('support:typing', (payload) => {
       if (payload.conversationId !== conversationId) return;
-      setTyping(`${payload.displayName} is typing…`);
+      setTyping(`${payload.displayName} po shkruan…`);
       window.clearTimeout(typingTimer.current);
       typingTimer.current = window.setTimeout(() => setTyping(''), 3000);
     });
@@ -130,14 +135,17 @@ export function SupportChat({ helpRequestId, role }: { helpRequestId: string; ro
     if (!conversation) return;
     supportService
       .close(conversation.id)
-      .then(() => setConversation({ ...conversation, status: 'closed' }))
+      .then(() => {
+        setConversation({ ...conversation, status: 'closed' });
+        onResolved?.();
+      })
       .catch((e) => setError(getApiErrorMessage(e)));
   };
 
   if (loading) {
     return (
       <div className="sh-card sh-card-padding mt-4" aria-busy="true">
-        Loading secure conversation…
+        {sq.chat.loading}
       </div>
     );
   }
@@ -145,10 +153,10 @@ export function SupportChat({ helpRequestId, role }: { helpRequestId: string; ro
   if (loadFailed) {
     return (
       <div className="sh-card sh-card-padding mt-4">
-        <strong>Conversation could not be loaded</strong>
+        <strong>Biseda nuk u hap</strong>
         <p className="mt-2 text-sm text-slate-500">{error}</p>
         <button className="sh-secondary-button mt-3" onClick={() => setRetryKey((value) => value + 1)}>
-          Retry
+          {sq.common.tryAgain}
         </button>
       </div>
     );
@@ -157,8 +165,8 @@ export function SupportChat({ helpRequestId, role }: { helpRequestId: string; ro
   if (!conversation) {
     return (
       <div className="sh-card sh-card-padding mt-4">
-        <strong>Secure conversation unavailable</strong>
-        <p className="mt-2 text-sm text-slate-500">No support conversation is available for this request.</p>
+        <strong>Biseda nuk është gati</strong>
+        <p className="mt-2 text-sm text-slate-500">Kjo kërkesë ende nuk ka bisedë. Provo përsëri pas pak.</p>
       </div>
     );
   }
@@ -166,17 +174,17 @@ export function SupportChat({ helpRequestId, role }: { helpRequestId: string; ro
   const closed = conversation.status === 'closed';
 
   return (
-    <section className="sh-card sh-card-padding mt-4" aria-label="Secure support conversation">
+    <section className="sh-card sh-card-padding mt-4" aria-label={sq.chat.title}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2>Secure support conversation</h2>
+          <h2>{sq.chat.title}</h2>
           <p className="text-xs text-slate-500">
-            {conversation.participantLabel} · {conversation.status}
+            {conversation.participantLabel} · {conversation.status === 'closed' ? 'e mbyllur' : 'e hapur'}
           </p>
         </div>
         {role === 'mentor' && conversation.status === 'open' ? (
           <button className="sh-secondary-button" onClick={resolve}>
-            Resolve
+            U zgjidh
           </button>
         ) : null}
       </div>
@@ -184,8 +192,8 @@ export function SupportChat({ helpRequestId, role }: { helpRequestId: string; ro
       {conversation.isAnonymous ? (
         <p className="mt-3 rounded-xl bg-teal-50 p-3 text-xs text-teal-800">
           {role === 'student'
-            ? 'Your identity remains hidden from the mentor for this request.'
-            : 'Student identity is protected for this anonymous request.'}
+            ? 'Mentori nuk e sheh kush je.'
+            : 'Studenti është anonim. Mos e pyet për emrin ose numrin.'}
         </p>
       ) : null}
 
@@ -200,13 +208,13 @@ export function SupportChat({ helpRequestId, role }: { helpRequestId: string; ro
             >
               <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs opacity-90">
                 <strong>{message.sender.displayName}</strong>
-                <time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleString()}</time>
+                <time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleString('sq-AL')}</time>
               </div>
               <p className="whitespace-pre-wrap break-words">{message.message}</p>
             </article>
           ))
         ) : (
-          <p className="py-8 text-center text-sm text-slate-500">No messages yet. Start with a clear, respectful note.</p>
+          <p className="py-8 text-center text-sm text-slate-500">{sq.chat.empty}</p>
         )}
       </div>
 
@@ -216,18 +224,19 @@ export function SupportChat({ helpRequestId, role }: { helpRequestId: string; ro
       {error ? <div className="alert-error my-2">{error}</div> : null}
 
       <textarea
+        aria-label={sq.chat.title}
         className="textarea min-h-20 w-full"
         maxLength={2000}
         value={input}
         disabled={closed}
         onChange={(event) => change(event.target.value)}
         onKeyDown={key}
-        placeholder={closed ? 'This conversation is closed.' : 'Write a support message…'}
+        placeholder={closed ? sq.chat.closed : role === 'student' ? sq.chat.placeholderStudent : sq.chat.placeholderMentor}
       />
       <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
         <span>{input.length}/2000</span>
         <button className="sh-primary-button" disabled={!input.trim() || closed} onClick={() => void send()}>
-          Send message
+          {sq.chat.send}
         </button>
       </div>
     </section>

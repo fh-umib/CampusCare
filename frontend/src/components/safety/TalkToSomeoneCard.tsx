@@ -27,7 +27,7 @@ export function TalkToSomeoneCard({ onClose }: { onClose: () => void }) {
       <h3 id="talk-offer-title" className="text-base font-bold">
         Do të flasësh me dikë? Mund të mbetesh anonim.
       </h3>
-      <p className="mt-1 text-sm text-[var(--cc-muted)]">Një mentor të përgjigjet në bisedë. Shënimi yt privat nuk dërgohet.</p>
+      <p className="mt-1 text-sm text-[var(--cc-muted)]">Një mentor të përgjigjet në bisedë. Shënimi yt nuk kopjohet te kërkesa.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Link
           to="/silent-help?category=academic_stress"

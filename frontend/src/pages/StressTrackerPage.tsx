@@ -14,11 +14,11 @@ type Role = 'student' | 'mentor' | 'admin';
 type IconName = 'pulse' | 'shield' | 'subject' | 'calendar' | 'records' | 'trend' | 'attention' | 'insight' | 'arrow';
 
 const levelDetails: Record<StressLevel, { label: string; color: string; soft: string; message: string }> = {
-  1: { label: 'Low', color: 'var(--cc-success)', soft: 'var(--cc-success-bg)', message: 'Pressure feels manageable. Keep your steady rhythm.' },
-  2: { label: 'Mild', color: 'var(--cc-info)', soft: 'var(--cc-info-bg)', message: 'A little pressure is present. A short plan may help.' },
-  3: { label: 'Medium', color: 'var(--cc-info)', soft: 'var(--cc-info-bg)', message: 'Pause, prioritize, and choose one clear next step.' },
-  4: { label: 'High', color: 'var(--cc-warning)', soft: 'var(--cc-warning-bg)', message: 'Consider asking a mentor or classmate for support.' },
-  5: { label: 'Very High', color: 'var(--cc-danger)', soft: 'var(--cc-error-bg)', message: 'Take a breath and reach out. You do not need to carry this alone.' }
+  1: { label: 'I ulët', color: 'var(--cc-success)', soft: 'var(--cc-success-bg)', message: 'Presioni duket i përballueshëm. Vazhdo me ritmin tënd.' },
+  2: { label: 'I lehtë', color: 'var(--cc-info)', soft: 'var(--cc-info-bg)', message: 'Pak presion. Një plan i shkurtër mund të ndihmojë.' },
+  3: { label: 'Mesatar', color: 'var(--cc-info)', soft: 'var(--cc-info-bg)', message: 'Ndalu pak dhe zgjidh një hap të qartë për më tej.' },
+  4: { label: 'I lartë', color: 'var(--cc-warning)', soft: 'var(--cc-warning-bg)', message: 'Mund të pyesësh një mentor ose një shok kursi.' },
+  5: { label: 'Shumë i lartë', color: 'var(--cc-danger)', soft: 'var(--cc-error-bg)', message: 'Merr frymë dhe fol me dikë. Nuk je vetëm me këtë.' }
 };
 
 const iconPaths: Record<IconName, ReactNode> = {
@@ -80,10 +80,10 @@ function Hero({ role, total, averageLevel, highCount, topSubject }: {
   const content = role === 'student'
     ? {
         // Not called "private" until T5 is live: a high level still alerts staff today (A2).
-        eyebrow: 'Academic check-in',
-        title: 'Track exam pressure before it becomes too much.',
-        description: 'Record how each subject feels this week and notice patterns early. Small check-ins can prevent big overwhelm.',
-        badges: ['Subject-based tracking', 'Weekly stress pattern']
+        eyebrow: 'Stresi i provimeve',
+        title: 'Shëno si i ndjen provimet.',
+        description: 'Shëno çdo lëndë si të duket këtë javë. Kur e sheh herët, e përballon më lehtë.',
+        badges: ['Sipas lëndës', 'Pamja e javës']
       }
     : role === 'mentor'
       ? {
@@ -168,9 +168,9 @@ function StressForm({ onSaved }: { onSaved: (record: StressRecord) => void }) {
       // Level 4 or 5: offer a conversation, at most once a day after "Jo tani".
       setOfferTalk(form.stress_level >= 4 && !wasDismissedToday());
       setForm({ subject: '', stress_level: 3, note: '' });
-      setMessage('Stress check-in saved. Thank you for taking a moment to notice how you feel.');
+      setMessage('U ruajt. Faleminderit që ndalove një moment.');
     } catch {
-      setError('Unable to save your stress check-in right now. Please try again.');
+      setError('Nuk u ruajt. Kontrollo internetin dhe provo përsëri.');
     } finally {
       setIsSubmitting(false);
     }
@@ -178,21 +178,21 @@ function StressForm({ onSaved }: { onSaved: (record: StressRecord) => void }) {
 
   return (
     <form className="st-card st-form" id="stress-form" onSubmit={handleSubmit}>
-      <SectionHeading eyebrow="Personal check-in" title="Log exam pressure" description="Share only what feels useful. This is a reflection tool, not a grade." />
+      <SectionHeading eyebrow="Shënimi yt" title="Sa të rëndon provimi?" description="Shkruaj vetëm atë që të duket e dobishme. Nuk është notë." />
       {message ? <div className="st-alert st-alert-success">{message}</div> : null}
       {offerTalk ? <TalkToSomeoneCard onClose={() => setOfferTalk(false)} /> : null}
       {error ? <div className="st-alert st-alert-error">{error}</div> : null}
       <label>
-        <span className="st-field-label">Subject</span>
-        <input className="st-input" placeholder="e.g. Databases" value={form.subject} onChange={(event) => setForm((current) => ({ ...current, subject: event.target.value }))} />
+        <span className="st-field-label">Lënda</span>
+        <input className="st-input" placeholder="p.sh. Bazat e të dhënave" value={form.subject} onChange={(event) => setForm((current) => ({ ...current, subject: event.target.value }))} />
       </label>
       <div>
         <div className="st-slider-heading">
-          <span className="st-field-label">Stress level</span>
+          <span className="st-field-label">Niveli i stresit</span>
           <strong style={{ color: selected.color }}>{form.stress_level} · {selected.label}</strong>
         </div>
         <input
-          aria-label="Stress level from 1 to 5"
+          aria-label="Niveli i stresit nga 1 deri në 5"
           className="st-range"
           min={1}
           max={5}
@@ -205,7 +205,7 @@ function StressForm({ onSaved }: { onSaved: (record: StressRecord) => void }) {
         <div className="st-level-options">
           {([1, 2, 3, 4, 5] as StressLevel[]).map((level) => (
             <button
-              aria-label={`Select ${levelDetails[level].label} stress`}
+              aria-label={`Zgjidh: ${levelDetails[level].label}`}
               className={form.stress_level === level ? 'is-active' : ''}
               key={level}
               onClick={() => setForm((current) => ({ ...current, stress_level: level }))}
@@ -219,11 +219,11 @@ function StressForm({ onSaved }: { onSaved: (record: StressRecord) => void }) {
         <p className="st-level-message" style={{ borderColor: selected.color, background: selected.soft }}>{selected.message}</p>
       </div>
       <label>
-        <span className="st-field-label">Optional note</span>
-        <textarea className="st-input st-textarea" placeholder="What is making this subject feel difficult right now?" value={form.note} onChange={(event) => setForm((current) => ({ ...current, note: event.target.value }))} />
+        <span className="st-field-label">Shënim (nuk është i detyrueshëm)</span>
+        <textarea className="st-input st-textarea" placeholder="Çfarë e bën këtë lëndë të vështirë tani?" value={form.note} onChange={(event) => setForm((current) => ({ ...current, note: event.target.value }))} />
       </label>
       <button className="st-primary-button" disabled={isSubmitting} type="submit">
-        {isSubmitting ? <><ButtonSpinner />Saving check-in...</> : 'Save stress record'}
+        {isSubmitting ? <><ButtonSpinner />Po ruhet…</> : 'Ruaje'}
         <Icon name="arrow" size={24} color="#fff" background="transparent" />
       </button>
     </form>
@@ -381,14 +381,14 @@ function Records({ records, role }: { records: StressRecord[]; role: Role }) {
     <section className="st-card st-records" id="stress-records">
       <SectionHeading
         eyebrow={role === 'student' ? 'Personal history' : 'Operational view'}
-        title={role === 'student' ? 'Recent check-ins' : 'Recent stress records'}
-        description={role === 'student' ? 'A calm record of your latest subject check-ins.' : 'Latest visible records, with high-pressure entries shown clearly.'}
+        title={role === 'student' ? 'Shënimet e fundit' : 'Recent stress records'}
+        description={role === 'student' ? 'Shënimet e tua të fundit, sipas lëndës.' : 'Latest visible records, with high-pressure entries shown clearly.'}
       />
       {!ordered.length ? <EmptyState
-        title={role === 'student' ? 'No stress records yet' : role === 'mentor' ? 'No stress signals yet' : 'No ExamStress data yet'}
+        title={role === 'student' ? 'Ende pa shënime' : role === 'mentor' ? 'No stress signals yet' : 'No ExamStress data yet'}
         text={role === 'student' ? 'Start with one subject today. Small check-ins help you notice pressure early.' : role === 'mentor' ? 'Subject pressure patterns will appear after students record check-ins.' : 'Campus-wide academic pressure trends will appear when records are added.'}
         actionHref={role === 'student' ? '#stress-form' : undefined}
-        actionLabel={role === 'student' ? 'Save first stress record' : undefined}
+        actionLabel={role === 'student' ? 'Bëj shënimin e parë' : undefined}
       /> : (
         <div className="st-record-list">
           {ordered.slice(0, role === 'student' ? 8 : 12).map((record) => {
@@ -476,9 +476,7 @@ export default function StressTrackerPage() {
       setSummary(summaryData);
     } catch (err) {
       const detail = getApiErrorMessage(err);
-      setError(detail === 'Service is temporarily unavailable. Please try again.'
-        ? 'Unable to load ExamStress right now. Please try again.'
-        : detail);
+      setError(detail);
     } finally {
       setIsLoading(false);
     }

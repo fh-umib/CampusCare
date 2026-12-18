@@ -1,4 +1,5 @@
 import axios, { AxiosError } from 'axios';
+import { sq } from '../i18n/sq';
 
 const TOKEN_KEY = 'campuscare_token';
 export const AUTH_INVALID_EVENT = 'campuscare:auth-invalid';
@@ -32,23 +33,29 @@ export function clearStoredToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+/**
+ * The message a person sees when a request fails, in Albanian (A7). Server messages are
+ * mostly English, so we show our own text for the common cases and keep the server's
+ * text only for form checks (400), where it says which field is wrong.
+ */
 export function getApiErrorMessage(error: unknown) {
   if (axios.isAxiosError(error)) {
     const axiosError = error as AxiosError<ApiErrorBody>;
-    if (axiosError.response?.data?.code === 'EVENTS_SCHEMA_REQUIRED') {
-      return axiosError.response.data.message ?? 'Hackathons & Events needs a database update. Please contact an administrator.';
-    }
-    if (axiosError.response?.data?.code === 'AI_PROVIDER_QUOTA_UNAVAILABLE') {
-      return axiosError.response.data.message ?? 'AI Study Assistant is currently unavailable because the AI service is not enabled for this deployment. Your CampusCare account and saved study sessions are still available.';
-    }
-    if (!axiosError.response || (axiosError.response.status >= 500 && axiosError.response.status <= 599)) {
-      return 'Service is temporarily unavailable. Please try again.';
-    }
-
-    return axiosError.response?.data?.message ?? axiosError.message;
+    const status = axiosError.response?.status;
+    const code = axiosError.response?.data?.code;
+    if (code === 'EVENTS_SCHEMA_REQUIRED') return sq.errors.events;
+    if (code === 'AI_PROVIDER_QUOTA_UNAVAILABLE') return sq.errors.ai;
+    if (!axiosError.response) return sq.errors.offline;
+    if (status && status >= 500) return sq.errors.server;
+    // A 401 on login means a wrong password; anywhere else the session has ended.
+    if (status === 401) return axiosError.config?.url?.includes('/auth/login') ? sq.errors.invalidLogin : sq.errors.session;
+    if (status === 403) return sq.errors.forbidden;
+    if (status === 404) return sq.errors.notFound;
+    if (status === 429) return sq.errors.tooMany;
+    return axiosError.response.data?.message ?? sq.errors.unknown;
   }
 
-  return error instanceof Error ? error.message : 'Something went wrong';
+  return sq.errors.unknown;
 }
 
 export function getApiErrorCode(error: unknown) {
