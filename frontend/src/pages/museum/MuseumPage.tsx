@@ -1,7 +1,7 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import QRCode from 'qrcode';
-import { ACHIEVEMENTS, CAMPUSCARE_PROJECT, FACULTY } from './museumContent';
+import { ACHIEVEMENTS, CAMPUSCARE_PROJECT, FACULTY, PROTOTYPE_NOTICE, REMOVAL_REQUEST } from './museumContent';
 import './museum.css';
 
 // Public museum (M0). Open to everyone, no account needed.
@@ -55,6 +55,7 @@ function Entrance() {
         <Link className="mz-button mz-button-primary" to="/muzeu/kampusi">Hyr në muze</Link>
         <Link className="mz-button" to="/muzeu/fimk">Shko drejt te salla e FIMK-së</Link>
       </div>
+      <p className="mz-notice">{PROTOTYPE_NOTICE}</p>
     </section>
   );
 }
@@ -168,6 +169,9 @@ function FacultyHall() {
       <section className="mz-block" aria-labelledby="mz-wall-title">
         <h2 id="mz-wall-title">Muri i arritjeve</h2>
         <p className="mz-muted">Secila arritje ka burimin e vet. Emrat dhe fotot i shtojmë vetëm me pëlqimin e njerëzve.</p>
+        <p className="mz-muted">
+          Je pjesë e njërës prej tyre dhe do që ta heqim? Kliko “Hiqe këtë”. E heqim brenda {REMOVAL_REQUEST.hours} orësh.
+        </p>
         <ol className="mz-wall">
           {ACHIEVEMENTS.map((item) => (
             <li key={item.id} className="mz-card">
@@ -183,6 +187,10 @@ function FacultyHall() {
               <a className="mz-source" href={item.sourceUrl} target="_blank" rel="noreferrer">
                 Burimi: {item.sourceName}, {formatDate(item.sourceDate)}
                 <span className="mz-visually-hidden"> (hapet në dritare të re)</span>
+              </a>
+              <a className="mz-remove" href={REMOVAL_REQUEST.url(item.title)} target="_blank" rel="noreferrer">
+                Hiqe këtë
+                <span className="mz-visually-hidden">: {item.title}. Hapet {REMOVAL_REQUEST.contactLabel}, në dritare të re</span>
               </a>
             </li>
           ))}
@@ -294,6 +302,13 @@ function MuseumFooter() {
           me link te burimi dhe me përmbledhjen tonë.
         </p>
         <p>Emrat dhe fotot e njerëzve shtohen vetëm me pëlqimin e tyre. Muzeu nuk tregon asnjë të dhënë private nga CampusCare.</p>
+        <p>
+          {PROTOTYPE_NOTICE} Diçka duhet hequr? Na shkruaj te{' '}
+          <a href={REMOVAL_REQUEST.url('kërkesë')} target="_blank" rel="noreferrer">
+            {REMOVAL_REQUEST.contactLabel}
+          </a>
+          . E heqim brenda {REMOVAL_REQUEST.hours} orësh.
+        </p>
       </div>
     </footer>
   );
