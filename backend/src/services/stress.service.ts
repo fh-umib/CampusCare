@@ -41,24 +41,8 @@ export const stressService = {
         link: '/stress-tracker'
       })
     ];
-    if (stressLevel >= 4) {
-      notifications.push(
-        notificationService.create({
-          role: 'mentor',
-          type: 'stress',
-          title: 'High stress signal recorded',
-          message: 'A level 4 or 5 ExamStress check-in may need supportive attention.',
-          link: '/stress-tracker'
-        }),
-        notificationService.create({
-          role: 'admin',
-          type: 'stress',
-          title: 'ExamStress attention signal',
-          message: 'A high-pressure check-in was added to campus wellbeing activity.',
-          link: '/stress-tracker'
-        })
-      );
-    }
+    // T5: a high level does not notify mentors or admins. The student did not ask for that,
+    // and staff could not act on it. The student decides whether to ask someone (A6).
     const notificationResults = await Promise.allSettled(notifications);
     if (notificationResults.some((result) => result.status === 'rejected')) {
       logger.warn('stress_notification_delivery_failed', { stressRecordId: created.id });
