@@ -29,12 +29,32 @@ function optionalDateString(value: unknown) {
   return value;
 }
 
+type LostFoundItem = NonNullable<Awaited<ReturnType<typeof lostFoundRepository.findById>>>;
+
+/**
+ * T8: the same privacy rule as the other modules. The person who reported an item, and
+ * an admin, see who reported it. Everyone else sees the item, but no ID and no name.
+ */
+export const OTHER_REPORTER = 'Student i CampusCare';
+export function presentLostFoundItem(item: LostFoundItem, viewer: PublicUser) {
+  const isMine = item.userId === viewer.id;
+  if (isMine || viewer.role === 'admin') return { ...item, isMine };
+  return { ...item, userId: null, reporterName: OTHER_REPORTER, isMine: false };
+}
+
 export const lostFoundService = {
-  list: (query: Record<string, unknown>) => {
-    return lostFoundRepository.findAll({
+  list: async (query: Record<string, unknown>, currentUser?: PublicUser) => {
+    const user = requireCurrentUser(currentUser);
+    const items = await lostFoundRepository.findAll({
       itemType: optionalEnum(query.item_type ?? query.itemType, itemTypes, 'item_type'),
       status: optionalEnum(query.status, itemStatuses, 'status')
     });
+    return items.map((item) => presentLostFoundItem(item, user));
+  },
+
+  view: async (id: string, currentUser?: PublicUser) => {
+    const user = requireCurrentUser(currentUser);
+    return presentLostFoundItem(await lostFoundService.getById(id), user);
   },
 
   getById: async (id: string) => {
@@ -77,7 +97,7 @@ export const lostFoundService = {
       })
     ]);
     await auditService.record({ actor: user, action: 'lost_found_created', entityType: 'lost_found_item', entityId: created.id, metadata: { itemType: created.itemType } });
-    return created;
+    return presentLostFoundItem(created, user);
   },
 
   updateStatus: async (id: string, payload: unknown, currentUser: PublicUser | undefined) => {
@@ -104,6 +124,6 @@ export const lostFoundService = {
       });
     }
     await auditService.record({ actor: user, action: 'lost_found_status_changed', entityType: 'lost_found_item', entityId: id, metadata: { status } });
-    return updated;
+    return presentLostFoundItem(updated, user);
   }
 };

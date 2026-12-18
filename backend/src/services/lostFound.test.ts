@@ -47,3 +47,34 @@ test('admin retains report-management permission', async () => withMocks(async (
   assert.equal(updated?.status, 'resolved');
   assert.deepEqual(updates, ['resolved']);
 }));
+
+test('T8: reading needs an account, like the other modules', async () => {
+  const { lostFoundRoutes } = await import('../routes/lostFound.routes.js');
+  const { authenticate } = await import('../middleware/authenticate.js');
+  const layers = (lostFoundRoutes as unknown as { stack: Array<{ route: { path: string; methods: Record<string, boolean>; stack: Array<{ handle: unknown }> } }> }).stack;
+  for (const layer of layers) {
+    assert.ok(layer.route.stack.some((step) => step.handle === authenticate), `${Object.keys(layer.route.methods)[0]} ${layer.route.path}`);
+  }
+  await assert.rejects(lostFoundService.list({}, undefined));
+});
+
+test('T8: only the reporter and admins see who reported; others see no ID or name', async () => {
+  const repository = lostFoundRepository as unknown as Record<string, unknown>;
+  const original = { findAll: repository.findAll, findById: repository.findById };
+  try {
+    repository.findAll = async () => [report];
+    repository.findById = async () => report;
+    const forOther = (await lostFoundService.list({}, other))[0];
+    assert.equal(forOther.userId, null);
+    assert.equal(forOther.reporterName, 'Student i CampusCare');
+    assert.equal(forOther.isMine, false);
+    assert.equal(JSON.stringify(forOther).includes(owner.id), false);
+    const forOwner = await lostFoundService.view(report.id, owner);
+    assert.equal(forOwner.userId, owner.id);
+    assert.equal(forOwner.isMine, true);
+    const forAdmin = await lostFoundService.view(report.id, admin);
+    assert.equal(forAdmin.reporterName, 'Owner');
+  } finally {
+    Object.assign(repository, original);
+  }
+});
