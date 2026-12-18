@@ -37,7 +37,6 @@
 
 .mz-page a { color: inherit; }
 .mz-page a:focus-visible,
-.mz-map-active:focus-visible { outline: 3px solid var(--mz-green); outline-offset: 3px; }
 
 .mz-skip {
   position: absolute;
@@ -107,16 +106,6 @@
 .mz-block > h2 { margin: 0; font-size: 1.5rem; }
 
 /* Entrance */
-.mz-entrance { display: grid; min-height: min(70vh, 560px); align-content: center; gap: 1rem; }
-.mz-entrance h1 { max-width: 760px; margin: 0; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.08; }
-.mz-entrance h1 span { display: block; color: var(--mz-green); }
-@media (prefers-reduced-motion: no-preference) {
-  .mz-entrance > * { animation: mz-rise 0.7s ease both; }
-  .mz-entrance > :nth-child(2) { animation-delay: 0.12s; }
-  .mz-entrance > :nth-child(3) { animation-delay: 0.3s; }
-  .mz-entrance > :nth-child(4) { animation-delay: 0.45s; }
-}
-@keyframes mz-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* Buttons */
 .mz-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
@@ -138,19 +127,13 @@
 .mz-button-primary:hover { filter: brightness(1.08); }
 
 /* Map */
-.mz-map { margin: 1.5rem 0 0; }
-.mz-map svg { display: block; width: 100%; height: auto; max-height: 460px; }
-.mz-map figcaption { margin-top: 0.5rem; color: var(--mz-muted); font-size: 0.85rem; }
-.mz-map-ground { fill: var(--mz-green-soft); }
-.mz-map-path { fill: none; stroke: var(--mz-surface); stroke-width: 14; stroke-linecap: round; }
-.mz-map-tree { fill: var(--mz-green); opacity: 0.35; }
-.mz-map-soon rect { fill: var(--mz-soon); stroke: var(--mz-line); stroke-width: 2; }
-.mz-map-soon text { fill: var(--mz-muted); font-size: 14px; text-anchor: middle; }
-.mz-map-active { cursor: pointer; }
-.mz-map-active > rect:first-child { fill: var(--mz-surface); stroke: var(--mz-green); stroke-width: 4; transition: transform 0.2s ease; }
-.mz-map-door { fill: var(--mz-green); }
-.mz-map-label { fill: var(--mz-ink); font-family: Georgia, serif; font-size: 26px; font-weight: 700; text-anchor: middle; }
-.mz-map-active:hover > rect:first-child { stroke-width: 6; }
+.mz-map { margin: 1rem 0 0; }
+/* FL3: the 3D campus gets a fixed height, so the page does not jump while it loads. */
+.mz-3d-slot { display: flex; flex-direction: column; height: clamp(320px, 62vw, 540px); }
+.mz-campus-title { margin: 0; font-size: clamp(1.3rem, 4vw, 1.8rem); }
+.mz-3d-wait { display: grid; flex: 1; place-items: center; margin: 0; border-radius: 18px; background: var(--mz-green-soft); color: var(--mz-muted); }
+.mz-skip-3d { margin: 0.75rem 0 0; font-size: 0.9rem; }
+.mz-skip-3d a { color: var(--mz-muted); }
 
 /* Cards */
 .mz-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
