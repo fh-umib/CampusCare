@@ -88,13 +88,15 @@ export const helpRequestService = {
     // T1: only the mentor who took this request changes its status.
     const conversation=user.role==='mentor'?await supportRepository.findByHelpRequest(id,{id:user.id,role:user.role,fullName:user.fullName}):null;
     if(!conversation||conversation.mentorUserId!==user.id)throw new AppError(403,'Only the mentor assigned to this request can change its status.',[],'HELP_REQUEST_STATUS_FORBIDDEN');
-    const updated = await helpRequestRepository.updateStatus(id, status);
+    // T3: closing the request closes the chat too (one transaction), so both always agree.
+    if(status==='closed')await supportRepository.close(conversation.id,user.id);
+    const updated = status==='closed' ? await helpRequestRepository.findById(id) : await helpRequestRepository.updateStatus(id, status);
 
     if (!updated) {
       throw new AppError(404, 'Help request not found');
     }
 
-    if (helpRequest.userId) {
+    if (helpRequest.userId && helpRequest.status !== status) {
       await notificationService.create({
         userId: helpRequest.userId,
         type: 'help_request',

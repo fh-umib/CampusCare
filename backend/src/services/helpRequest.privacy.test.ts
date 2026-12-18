@@ -44,13 +44,15 @@ const leaks = (value: unknown) => {
 };
 
 async function withRepo(run: () => Promise<void>, mentorOnConversation: string | null = mentor.id) {
+  let closed = false;
   const restore = [
     patch(helpRequestRepository, {
       findAll: async () => [anonymousRequest],
-      findById: async () => anonymousRequest,
+      findById: async () => (closed ? { ...anonymousRequest, status: 'closed' } : anonymousRequest),
       updateStatus: async (_id: string, status: string) => ({ ...anonymousRequest, status })
     }),
     patch(supportRepository, {
+      close: async () => { closed = true; return { id: 'c1', status: 'closed' }; },
       findByHelpRequest: async (_id: string, actor: { id: string }) => (mentorOnConversation === null || mentorOnConversation === actor.id ? { id: 'c1', helpRequestId: anonymousRequest.id, mentorUserId: mentorOnConversation } : { id: 'c1', helpRequestId: anonymousRequest.id, mentorUserId: mentorOnConversation })
     }),
     patch(notificationService, { create: async () => ({}) }),
