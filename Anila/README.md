@@ -10,5 +10,6 @@ Everything I plan, suggest or review is written here, for the whole team to read
 | [K1-FAKTET.md](K1-FAKTET.md) | 30 facts from the official 2026/27 calendar + 7 SMU guides for the assistant, with errors found in the PDF | K1, A1 |
 | [TEKSTET-SHQIP.md](TEKSTET-SHQIP.md) | Albanian texts for the demo flow, the help card, the privacy page, and the list of untrue texts to remove | F7, F6 |
 | [INTERVISTAT-DHE-REZULTATET.md](INTERVISTAT-DHE-REZULTATET.md) | Interview plan, notes table, Viber vs CampusCare timing sheet, results for Day 1 | Research, demo 0:25 |
+| [PROPOZIM-ASISTENTI.md](PROPOZIM-ASISTENTI.md) | Proposal: the assistant that knows SMU, the campus plan, UMIB history and news; who does what, and when | A4, after the pitch |
 
 Rules: no names, emails or phone numbers from survey or interview answers here. The repo is public.
