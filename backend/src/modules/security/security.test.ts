@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { PublicUser } from '../../types/user.js';
 import { tokenUtils } from '../../utils/token.js';
-import { auditService } from './audit.service.js';
+import { auditService, PRIVATE_STUDENT_ACTIONS } from './audit.service.js';
 import { auditRepository } from './audit.repository.js';
 import { twoFactorService } from './twoFactor.service.js';
 
@@ -46,6 +46,7 @@ test('admin audit filters map to the server-side repository together', async () 
     }, user('admin'));
 
     assert.deepEqual(received, {
+      hideStudentActions: PRIVATE_STUDENT_ACTIONS,
       action: 'login',
       actor: 'Flutura',
       role: 'admin',
