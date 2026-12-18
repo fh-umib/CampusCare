@@ -76,10 +76,11 @@ function Hero({ role, total, averageLevel, highCount, topSubject }: {
 }) {
   const content = role === 'student'
     ? {
-        eyebrow: 'Private academic check-in',
+        // Not called "private" until T5 is live: a high level still alerts staff today (A2).
+        eyebrow: 'Academic check-in',
         title: 'Track exam pressure before it becomes too much.',
         description: 'Record how each subject feels this week and notice patterns early. Small check-ins can prevent big overwhelm.',
-        badges: ['Private check-in', 'Subject-based tracking', 'Weekly stress pattern']
+        badges: ['Subject-based tracking', 'Weekly stress pattern']
       }
     : role === 'mentor'
       ? {
@@ -393,7 +394,7 @@ function Records({ records, role }: { records: StressRecord[]; role: Role }) {
                 <div className="st-record-content">
                   <div>
                     <h3>{record.subject || 'General academic pressure'}</h3>
-                    <span>{role === 'student' ? 'Private check-in' : record.studentName || 'Student record'} · {formatDate(record.recordedAt)}</span>
+                    <span>{role === 'student' ? 'Your check-in' : record.studentName || 'Student record'} · {formatDate(record.recordedAt)}</span>
                   </div>
                   {record.note ? <p>{record.note}</p> : <p className="st-muted-note">No note added for this check-in.</p>}
                 </div>

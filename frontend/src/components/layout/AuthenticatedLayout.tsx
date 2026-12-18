@@ -254,11 +254,8 @@ export function AuthenticatedLayout() {
               </span>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3">
-            <span className="flex items-center gap-2 text-[0.67rem] font-medium text-white/80">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#67e3d6]" />
-              24/7 support
-            </span>
+          {/* "24/7 support" was removed: nobody watches CampusCare all the time (A2). */}
+          <div className="mt-3 flex items-center justify-end gap-3 border-t border-white/[0.07] pt-3">
             <button
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.12] bg-white/[0.05] px-2.5 py-1.5 text-[0.68rem] font-bold text-white/75 transition hover:border-rose-300/25 hover:bg-rose-300/10 hover:text-rose-100"
               type="button"

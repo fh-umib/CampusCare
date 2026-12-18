@@ -280,23 +280,12 @@ export default function LandingPage() {
         .lp-preview-brand strong,.lp-preview-brand span { display:block; }
         .lp-preview-brand strong { font-family:"Sora",sans-serif; font-size:.9rem; }
         .lp-preview-brand span { margin-top:.13rem; color:rgba(255,255,255,.78); font-size:.6rem; }
-        .lp-live { display:inline-flex; align-items:center; gap:.4rem; border:1px solid rgba(103,227,214,.2); border-radius:999px; padding:.28rem .55rem; background:rgba(103,227,214,.08); color:#b7f7ee; font-size:.56rem; font-weight:800; text-transform:uppercase; }
-        .lp-live i { width:6px; height:6px; border-radius:50%; background:#67e3d6; }
         .lp-preview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin-top:.85rem; }
         .lp-preview-module { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.55rem; min-height:65px; border:1px solid rgba(255,255,255,.08); border-radius:13px; padding:.6rem; background:rgba(255,255,255,.045); }
         .lp-preview-module-icon { display:grid; width:32px; height:32px; place-items:center; border-radius:10px; background:rgba(103,227,214,.09); color:#67e3d6; }
         .lp-preview-module strong,.lp-preview-module span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
         .lp-preview-module strong { font-size:.65rem; }
-        .lp-preview-module span { margin-top:.15rem; color:rgba(255,255,255,.78); font-size:.55rem; }
-        .lp-pulse-card { display:grid; grid-template-columns:minmax(0,1fr) 115px; align-items:center; gap:1rem; margin-top:.55rem; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:.7rem; background:rgba(255,255,255,.04); }
-        .lp-pulse-card h3 { margin:0 0 .45rem; font-size:.68rem; }
-        .lp-pulse-bars { display:grid; gap:.36rem; }
-        .lp-pulse-row { display:grid; grid-template-columns:90px minmax(0,1fr); align-items:center; gap:.5rem; color:rgba(255,255,255,.78); font-size:.53rem; }
-        .lp-pulse-track { height:5px; overflow:hidden; border-radius:999px; background:rgba(255,255,255,.08); }
-        .lp-pulse-track span { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#0d9e8a,#67e3d6); transform-origin:left; animation:lpGrow .8s ease both; }
-        .lp-pulse-score { display:grid; place-items:center; width:96px; height:96px; border-radius:50%; background:conic-gradient(#67e3d6 0 72%,rgba(255,255,255,.08) 72%); }
-        .lp-pulse-score::before { content:""; position:absolute; }
-        .lp-pulse-score span { display:grid; width:70px; height:70px; place-items:center; border-radius:50%; background:#0b1d35; color:#fff; font-family:"Sora",sans-serif; font-size:1rem; font-weight:700; }
+        .lp-preview-module span { margin-top:.15rem; color:rgba(255,255,255,.78); font-size:.55rem; white-space:normal; line-height:1.35; }
         .lp-float-card { position:absolute; z-index:2; min-width:145px; border:1px solid #dfeaf3; border-radius:12px; padding:.55rem .7rem; background:rgba(255,255,255,.94); box-shadow:0 12px 28px rgba(15,23,42,.1); animation:lpFloat 4.5s ease-in-out infinite; }
         .lp-float-card strong,.lp-float-card span { display:block; }
         .lp-float-card strong { color:#0b1d35; font-size:.61rem; }
@@ -389,8 +378,6 @@ export default function LandingPage() {
           .lp-float-card { display:none; }
           .lp-preview-grid { grid-template-columns:1fr; }
           .lp-preview { max-height:none; }
-          .lp-pulse-card { grid-template-columns:1fr; }
-          .lp-pulse-score { display:none; }
           .lp-problem-grid,.lp-module-grid,.lp-role-grid,.lp-process-grid,.lp-proof,.lp-footer-grid { grid-template-columns:1fr; }
           .lp-proof-item { border-right:0; border-bottom:1px solid #e5edf4; }
           .lp-proof-item:last-child { border-bottom:0; }
@@ -459,33 +446,22 @@ export default function LandingPage() {
                   <span className="lp-preview-logo"><CampusCareLogoMark size={54} variant="dark" /></span>
                   <span><strong>CampusCare</strong><span>Student support workspace</span></span>
                 </div>
-                <span className="lp-live"><i />Workspace active</span>
               </div>
+              {/* The preview says what each module does. No invented numbers (A2). */}
               <div className="lp-preview-grid">
                 {[
-                  ['help', 'Silent Help', '2 open requests'],
-                  ['skills', 'SkillMap', '6 profile skills'],
-                  ['stress', 'ExamStress', '3.1 weekly average'],
-                  ['mood', 'MoodCampus', 'Calm this week'],
-                  ['lostFound', 'Lost & Found', '3 campus reports'],
-                  ['dashboard', 'Dashboard', 'Activity updated']
+                  ['help', 'Silent Help', 'Ask for help, anonymously if you want'],
+                  ['skills', 'SkillMap', 'Share what you can help with'],
+                  ['stress', 'ExamStress', 'Note how exams feel, per subject'],
+                  ['mood', 'MoodCampus', 'A short daily check-in'],
+                  ['lostFound', 'Lost & Found', 'Report or find lost items'],
+                  ['dashboard', 'Dashboard', 'Your own overview']
                 ].map(([icon, title, detail]) => (
                   <div className="lp-preview-module" key={title}>
                     <span className="lp-preview-module-icon"><Icon name={icon as IconName} size={17} /></span>
                     <span><strong>{title}</strong><span>{detail}</span></span>
                   </div>
                 ))}
-              </div>
-              <div className="lp-pulse-card">
-                <div>
-                  <h3>Campus support pulse</h3>
-                  <div className="lp-pulse-bars">
-                    <div className="lp-pulse-row"><span>Help requests</span><div className="lp-pulse-track"><span style={{ width: '76%' }} /></div></div>
-                    <div className="lp-pulse-row"><span>Skill activity</span><div className="lp-pulse-track"><span style={{ width: '62%' }} /></div></div>
-                    <div className="lp-pulse-row"><span>Check-ins</span><div className="lp-pulse-track"><span style={{ width: '70%' }} /></div></div>
-                  </div>
-                </div>
-                <div className="lp-pulse-score"><span>72%</span></div>
               </div>
             </div>
           </div>
