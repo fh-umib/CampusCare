@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 // The agreement between the page and this component is exactly the type below. Do not change it on one side only.
 //
 // Until the real component arrives, this stand-in reports a load error straight away,
-// so /muzeu opens the museum, as it does today. It never leaves an empty space.
+// so /muzeu goes straight to the museum (/muzeu/fimk). It never leaves an empty space.
 
 export type Campus3DFailReason = 'no-webgl' | 'load-error' | 'timeout';
 
