@@ -81,9 +81,11 @@ test('a crisis question gets help, never a fact', () => {
 });
 
 test('unchecked facts are never served unless asked for', () => {
-  // T6: the calendar facts are checked; the SMU paths are not yet.
-  assert.ok(facts.filter((fact) => fact.id.startsWith('smu-')).every((fact) => fact.checked === false));
-  assert.ok(facts.filter((fact) => !fact.id.startsWith('smu-')).every((fact) => fact.checked === true));
+  // T6: the calendar facts are checked; the SMU paths are not yet. Other sources keep their own state.
+  const calendar = facts.filter((fact) => fact.sourceName.startsWith('Kalendari akademik'));
+  const smu = facts.filter((fact) => fact.id.startsWith('smu-'));
+  assert.ok(calendar.length >= 29 && calendar.every((fact) => fact.checked === true));
+  assert.ok(smu.length === 7 && smu.every((fact) => fact.checked === false));
   assert.deepEqual(answerQuestion('Ku e marr vërtetimin?', { now: NOW }), { status: 'unknown', facts: [] });
   assert.equal(answerQuestion('Ku e marr vërtetimin?', { includeUnchecked: true, now: NOW }).status, 'found');
 });
