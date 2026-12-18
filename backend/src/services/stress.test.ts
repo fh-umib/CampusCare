@@ -98,3 +98,25 @@ test('student stress reads are owner scoped', async () => {
     repository.findRecords = original;
   }
 });
+
+test('level 5 creates no notification for staff, only the student\'s own', async () => {
+  const repository = stressRepository as unknown as Record<string, unknown>;
+  const notifications = notificationService as unknown as Record<string, unknown>;
+  const audit = auditService as unknown as Record<string, unknown>;
+  const originals = { create: repository.create, notificationCreate: notifications.create, auditRecord: audit.record };
+  const sent: Array<Record<string, unknown>> = [];
+  try {
+    repository.create = async () => ({ ...record, stressLevel: 5 });
+    notifications.create = async (input: Record<string, unknown>) => { sent.push(input); return {}; };
+    audit.record = async () => true;
+    await stressService.create({ stress_level: 5, subject: 'Databases', note: 'Private note' }, student);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].userId, student.id);
+    assert.equal(sent.some((item) => item.role === 'mentor' || item.role === 'admin'), false);
+    assert.equal(JSON.stringify(sent).includes('Private note'), false);
+  } finally {
+    repository.create = originals.create;
+    notifications.create = originals.notificationCreate;
+    audit.record = originals.auditRecord;
+  }
+});
