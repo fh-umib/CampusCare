@@ -5,6 +5,7 @@ import { aiError } from './ai.errors.js';
 import { createAiProvider } from './ai.provider.js';
 import { aiRepository } from './ai.repository.js';
 import { safetyResponse } from './ai.safety.js';
+import { isCrisis } from '../safety/crisis.js';
 import type { AiProvider } from './ai.types.js';
 import { readConversationInput, readConversationUpdate, readMessage, readMode } from './ai.validation.js';
 import { auditService } from '../security/audit.service.js';
@@ -28,6 +29,15 @@ export const aiService = {
   archive: async (id: string, user?: PublicUser) => { const u = student(user); await owned(id, u.id); await aiRepository.archive(id, u.id); return { archived: true }; },
   message: async (id: string, payload: unknown, user: PublicUser | undefined, provider?: AiProvider, requestId?: string) => {
     const u = student(user); const conversation = await owned(id, u.id); const message = readMessage(payload); const mode = readMode((payload as { mode?: unknown }).mode ?? conversation.mode);
+    // T2: crisis first. A student in crisis gets help even when over the limits, and the
+    // message is never stored or sent to the AI provider.
+    if (isCrisis(message)) {
+      const response = safetyResponse(message)!;
+      await aiRepository.addStudentMessage(id, '[Sensitive message withheld after safety redirect]', 'redirected');
+      await aiRepository.addAssistantMessage(id, response, { inputTokens: 0, outputTokens: 0, duration: 0, safety: 'redirected' });
+      await aiRepository.touch(id);
+      return { message: response, showHelpCard: true as const, remainingToday: null };
+    }
     const now = Date.now(); if (now - (bursts.get(u.id) ?? 0) < 2000) throw aiError(429, 'AI_RATE_LIMITED', 'Please wait a moment before sending another message.'); bursts.set(u.id, now);
     const usage = await aiRepository.reserveDaily(u.id, env.aiDailyMessageLimit); if (!usage) throw aiError(429, 'AI_DAILY_LIMIT_REACHED', 'You have reached today’s AI Study Assistant limit.');
     const safe = safetyResponse(message); const last = await aiRepository.lastMessage(id); const isRetry = last?.role === 'student' && last.content === message;
