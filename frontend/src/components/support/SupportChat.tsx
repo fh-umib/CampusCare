@@ -5,6 +5,7 @@ import { supportService } from '../../services/supportService';
 import type { SupportConversation, SupportMessage } from '../../types/support';
 import type { UserRole } from '../../types/roles';
 import { sq } from '../../i18n/sq';
+import { HelpCard } from '../safety/HelpCard';
 
 /**
  * The one place to reply to a help request (A5). For mentors, "U zgjidh" closes the chat
@@ -19,6 +20,7 @@ export function SupportChat({ helpRequestId, role, onResolved }: { helpRequestId
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
+  const [showHelpCard, setShowHelpCard] = useState(false);
   const typingTimer = useRef<number | undefined>(undefined);
   const messageList = useRef<HTMLDivElement | null>(null);
   const conversationId = conversation?.id;
@@ -111,6 +113,7 @@ export function SupportChat({ helpRequestId, role, onResolved }: { helpRequestId
       realtimeService.emit('support:typing', { conversationId: conversation.id, active: false });
       const saved = await supportService.send(conversation.id, text, crypto.randomUUID());
       setMessages((current) => (current.some((item) => item.id === saved.id) ? current : [...current, saved]));
+      if (role === 'student' && saved.showHelpCard) setShowHelpCard(true);
     } catch (e) {
       setInput(text);
       setError(getApiErrorMessage(e));
@@ -239,6 +242,11 @@ export function SupportChat({ helpRequestId, role, onResolved }: { helpRequestId
           {sq.chat.send}
         </button>
       </div>
+      {showHelpCard ? (
+        <div className="mt-3" role="status">
+          <HelpCard emphasized />
+        </div>
+      ) : null}
     </section>
   );
 }

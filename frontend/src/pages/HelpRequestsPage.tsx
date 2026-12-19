@@ -226,15 +226,21 @@ function DetailPanel({
   return (
     <article className="sh-card sh-detail">
       <span className="sh-eyebrow">Kërkesa e hapur</span>
-      <h2>{request.title}</h2>
+      <h2>{request.contentHidden ? category.label : request.title}</h2>
       <p className="sh-detail-meta">{anonymous ? 'Student anonim' : request.studentName} · {formatDate(request.createdAt)}</p>
       <div className="sh-badge-row">
         <Badge color={category.color} background={category.background}>{category.label}</Badge>
         <Badge color={status.color} background={status.background}>{status.label}</Badge>
         {canManageStatus ? <Badge color={priority.color} background={priority.background}>{priority.label} priority</Badge> : null}
       </div>
-      <div className="sh-description">{request.description}</div>
-      {canManageStatus ? (
+      {request.contentHidden ? (
+        <p className="sh-reply-guidance" style={{ marginTop: '1rem' }}>
+          Teksti i kërkesës nuk i shfaqet administratës. Statusin e ndërron vetëm mentori i caktuar, në bisedë.
+        </p>
+      ) : (
+        <div className="sh-description">{request.description}</div>
+      )}
+      {canManageStatus && !request.contentHidden ? (
         <>
           <p className="sh-reply-guidance" style={{ marginTop: '1rem' }}>
             {onResolve
@@ -423,6 +429,8 @@ export default function HelpRequestsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [threadLinkError, setThreadLinkError] = useState('');
+  // T2: the server marks a new request with crisis words. The card appears right under the form.
+  const [showHelpCard, setShowHelpCard] = useState(false);
 
   const role = user?.role === 'mentor' || user?.role === 'admin' ? user.role : 'student';
   const isStudent = role === 'student';
@@ -463,6 +471,7 @@ export default function HelpRequestsPage() {
     try {
       setIsSubmitting(true);
       const created = await helpRequestService.create(form);
+      setShowHelpCard(Boolean(created.showHelpCard));
       setForm({ title: '', category: 'programming', description: '', isAnonymous: true });
       setMessage('Kërkesa u dërgua. Një mentor do të të përgjigjet në bisedë.');
       await loadRequests();
@@ -616,6 +625,7 @@ export default function HelpRequestsPage() {
                   <label className="sh-anonymous"><input type="checkbox" checked={form.isAnonymous} onChange={(event) => setForm({ ...form, isAnonymous: event.target.checked })} /><span><strong>Mbaje kërkesën anonime</strong><small>Mentori sheh vetëm “Student anonim”.</small></span></label>
                   <button className="sh-primary-button" disabled={isSubmitting} type="submit">{isSubmitting ? <><ButtonSpinner />Po dërgohet…</> : 'Dërgo kërkesën'}</button>
                 </form>
+                {showHelpCard ? <div style={{ marginTop: '1rem' }} role="status"><HelpCard emphasized /></div> : null}
               </article>
               <div>
                 <div className="sh-section-head"><div><h2>Pasqyra ime</h2><p>Kërkesat e tua, me një shikim.</p></div><Icon name="chart" /></div>
@@ -704,7 +714,7 @@ export default function HelpRequestsPage() {
             <section className="sh-main-grid" id="request-queue">
               <div>
                 <Filters search={search} status={statusFilter} category={categoryFilter} priority={priorityFilter} onSearch={setSearch} onStatus={setStatusFilter} onCategory={setCategoryFilter} onPriority={setPriorityFilter} />
-                <div className="sh-card sh-table"><table><thead><tr><th>Request</th><th>Category</th><th>Status</th><th>Priority</th><th>Student</th><th>Date</th><th>Action</th></tr></thead><tbody>{filteredRequests.map((request) => <tr key={request.id}><td><strong>{request.title}</strong></td><td>{categoryMeta[request.category].label}</td><td><Badge color={statusMeta[request.status].color} background={statusMeta[request.status].background}>{statusMeta[request.status].label}</Badge></td><td><Badge color={priorityMeta[getPriority(request)].color} background={priorityMeta[getPriority(request)].background}>{priorityMeta[getPriority(request)].label}</Badge></td><td>{request.isAnonymous ? 'Anonymous Student' : request.studentName}</td><td>{formatDate(request.createdAt)}</td><td><button type="button" onClick={() => setSelectedId(request.id)}>Review</button></td></tr>)}</tbody></table>{!filteredRequests.length ? requests.length
+                <div className="sh-card sh-table"><table><thead><tr><th>Request</th><th>Category</th><th>Status</th><th>Priority</th><th>Student</th><th>Date</th><th>Action</th></tr></thead><tbody>{filteredRequests.map((request) => <tr key={request.id}><td><strong>{request.contentHidden ? categoryMeta[request.category].label : request.title}</strong></td><td>{categoryMeta[request.category].label}</td><td><Badge color={statusMeta[request.status].color} background={statusMeta[request.status].background}>{statusMeta[request.status].label}</Badge></td><td><Badge color={priorityMeta[getPriority(request)].color} background={priorityMeta[getPriority(request)].background}>{priorityMeta[getPriority(request)].label}</Badge></td><td>{request.isAnonymous ? 'Anonymous Student' : request.studentName}</td><td>{formatDate(request.createdAt)}</td><td><button type="button" onClick={() => setSelectedId(request.id)}>Review</button></td></tr>)}</tbody></table>{!filteredRequests.length ? requests.length
                   ? <HelpfulEmpty title="No matching requests" text="Try changing the search, status, category, or priority filter." />
                   : <HelpfulEmpty title="No Silent Help records yet" text="Support trends will appear after students begin using Silent Help." /> : null}</div>
               </div>

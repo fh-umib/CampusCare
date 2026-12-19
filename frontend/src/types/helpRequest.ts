@@ -31,6 +31,10 @@ export type HelpRequest = {
   createdAt: string;
   updatedAt: string;
   replies?: HelpReply[];
+  /** Server (T2): the new request has crisis words. Show HelpCard to the student right away. */
+  showHelpCard?: true;
+  /** Server (T1): the admin sees only the category and status, never the text. */
+  contentHidden?: true;
 };
 
 export type CreateHelpRequestPayload = {

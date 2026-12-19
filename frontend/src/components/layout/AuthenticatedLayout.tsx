@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { CampusCareLogoMark } from '../brand/CampusCareLogoMark';
 import { NotificationBell } from './NotificationBell';
 import { useAuth } from '../../context/AuthContext';
+import { ReadableToggle } from '../theme/ReadableToggle';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { sq } from '../../i18n/sq';
 
@@ -33,8 +34,9 @@ const navigationGroups: Array<{ label: string; items: NavItem[] }> = [
       { label: sq.nav.askCampusCare, to: '/pyet', icon: 'assistant' },
       { label: sq.nav.help, to: '/silent-help', icon: 'help' },
       { label: sq.nav.stress, to: '/stress-tracker', icon: 'stress' },
-      { label: sq.nav.mood, to: '/mood-campus', icon: 'mood' },
-      { label: sq.nav.assistant, to: '/ai-study-assistant', icon: 'assistant', studentOnly: true }
+      { label: sq.nav.mood, to: '/mood-campus', icon: 'mood' }
+      // The study assistant stays out of the menu until the AI account is connected (#20).
+      // The page still exists at /ai-study-assistant and says it is not open.
     ]
   },
   {
@@ -304,6 +306,7 @@ export function AuthenticatedLayout() {
               </div>
             </div>
             <div className="flex items-center gap-2 sm:gap-3">
+              <ReadableToggle />
               <ThemeToggle />
               <NotificationBell />
               <span className={`rounded-full px-3 py-1.5 text-[0.68rem] font-extrabold uppercase tracking-wide ring-1 ${roleBadgeClass(user?.role)}`}>

@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { CampusCareLogoMark } from '../components/brand/CampusCareLogoMark';
 import { useAuth } from '../context/AuthContext';
+import { sq } from '../i18n/sq';
+
+const t = sq.notFound;
 
 function PathIllustration() {
   return (
@@ -58,34 +61,30 @@ export default function NotFoundPage() {
         @media(max-width:720px){.nf-card{padding:1.3rem;border-radius:20px}.nf-content{grid-template-columns:1fr;gap:1.2rem;margin-top:1.3rem}.nf-visual{min-height:190px}.nf-illustration{width:min(100%,280px)}.nf-card::after{font-size:7rem}.nf-actions{display:grid;grid-template-columns:1fr 1fr}.nf-button-primary{grid-column:1/-1}}
         @media(max-width:430px){.nf-page{padding:.75rem}.nf-shell{min-height:calc(100vh - 1.5rem)}.nf-actions{grid-template-columns:1fr}.nf-button-primary{grid-column:auto}.nf-link-row a{flex:1;text-align:center}}
       `}</style>
-      <main className="auth-page nf-page">
+      <main className="auth-page nf-page" lang="sq">
         <div className="nf-shell">
           <section className="nf-card" aria-labelledby="not-found-title">
             <div className="nf-brand">
               <CampusCareLogoMark size={46} variant="light" />
-              <div><strong>CampusCare</strong><span>Student support platform</span></div>
+              <div><strong>CampusCare</strong><span>{sq.common.appTagline}</span></div>
             </div>
             <div className="nf-content">
               <div className="nf-copy">
-                <span className="nf-pill"><i />Page not found</span>
-                <h1 id="not-found-title">This page is not available.</h1>
-                <p>The link may be incorrect, moved, or unavailable for your workspace.</p>
+                <span className="nf-pill"><i />{t.pill}</span>
+                <h1 id="not-found-title">{t.title}</h1>
+                <p>{t.text}</p>
                 <div className="nf-actions">
-                  <Link className="nf-button nf-button-primary" to="/">Back to home</Link>
-                  {!isLoading && isAuthenticated ? <Link className="nf-button" to="/dashboard">Go to dashboard</Link> : <Link className="nf-button" to="/start">Choose workspace</Link>}
-                  <Link className="nf-button" to="/login">Sign in</Link>
+                  <Link className="nf-button nf-button-primary" to="/">{t.home}</Link>
+                  {!isLoading && isAuthenticated ? <Link className="nf-button" to="/dashboard">{t.dashboard}</Link> : <Link className="nf-button" to="/start">{t.start}</Link>}
+                  <Link className="nf-button" to="/login">{t.login}</Link>
                 </div>
               </div>
               <div className="nf-visual"><PathIllustration /></div>
             </div>
             <div className="nf-links">
-              <h2>Useful places</h2>
-              <nav aria-label="Useful CampusCare links" className="nf-link-row">
-                <Link to="/#modules">Modules</Link>
-                <Link to="/#roles">Roles</Link>
-                <Link to="/start">Start</Link>
-                <Link to="/login">Login</Link>
-                {!isLoading && isAuthenticated ? <Link to="/dashboard">Dashboard</Link> : null}
+              <h2>{t.usefulTitle}</h2>
+              <nav aria-label={t.usefulLabel} className="nf-link-row">
+                {t.useful.map((link) => <Link key={link.to} to={link.to}>{link.label}</Link>)}
               </nav>
             </div>
           </section>

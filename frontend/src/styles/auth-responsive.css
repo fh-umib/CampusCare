@@ -326,8 +326,9 @@ main.auth-page {
   }
 }
 @media (max-width: 479px) {
+  /* The nav now holds Njoftimet, Pyet and Muzeu too (#74): it gets its own row under the logo. */
   .lp-page .lp-nav-shell {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.4rem;
     padding: 0.45rem;
   }
@@ -338,14 +339,13 @@ main.auth-page {
     display: none;
   }
   .lp-page .lp-nav {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
+  /* The hero right below has the same button (Fillo / Shko te paneli). */
   .lp-page .lp-nav .lp-btn {
-    flex: 0 0 auto;
-    padding-inline: 0.65rem;
-    white-space: nowrap;
+    display: none;
   }
   .auth-register .auth-form-panel > .flex:first-child {
     flex-direction: row;

@@ -9,7 +9,9 @@ import {
 } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
-import { ACHIEVEMENTS, CAMPUSCARE_PROJECT, FACULTY, PROTOTYPE_NOTICE, REMOVAL_REQUEST } from './museumContent';
+import { ReadableToggle } from '../../components/theme/ReadableToggle';
+import { AchievementTimeline, FacultyHistory } from './MuseumExhibits';
+import { CAMPUSCARE_PROJECT, FACULTY, PROTOTYPE_NOTICE, REMOVAL_REQUEST } from './museumContent';
 import type { Campus3DFailReason } from './campus3d/Campus3D';
 import './museum.css';
 
@@ -41,7 +43,9 @@ function MuseumHeader({ campusOpen }: { campusOpen: boolean }) {
       <nav aria-label="Muzeu" className="mz-header-nav">
         {campusOpen ? <Link to="/muzeu">Kampusi</Link> : null}
         <Link to="/muzeu/fimk">Muzeu i FIMK-së</Link>
+        <Link to="/njoftimet">Njoftimet</Link>
         <Link to="/">CampusCare</Link>
+        <ReadableToggle className="mz-readable" />
       </nav>
     </header>
   );
@@ -208,10 +212,21 @@ function ActionCards() {
 
 function FacultyHall() {
   usePageTitle(`Salla e FIMK-së · ${MUSEUM_TITLE}`);
-  const comingSoon = ['Origjina: historia e fakultetit', 'Njerëzit dhe zërat', 'Klubet', 'Ecja në fakultet', 'Muri i së ardhmes'];
 
   return (
     <section className="mz-section" aria-labelledby="mz-hall-title">
+      <figure className="mz-hero">
+        <img
+          src="/media/fimk-hyrja-1600.webp"
+          srcSet="/media/fimk-hyrja-800.webp 800w, /media/fimk-hyrja-1600.webp 1600w"
+          sizes="(max-width: 1080px) 100vw, 1040px"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          alt="Hyrja e FIMK-së: ndërtesë me fasadë bezhë dhe dritare të mëdha xhami. Mbi hyrje është tabela e fakultetit, para saj shkallë të gjera, dhe në të djathtë një rampë me parmakë."
+        />
+        <figcaption>Hyrja e fakultetit, nga modeli ynë 3D i kampusit. Këtu ndalet videoja dhe nis muzeu.</figcaption>
+      </figure>
       <p className="mz-kicker">Muzeu · {FACULTY.shortName}</p>
       <h1 id="mz-hall-title">{FACULTY.name}</h1>
       <p className="mz-lead">
@@ -219,36 +234,8 @@ function FacultyHall() {
       </p>
       <p className="mz-notice">{PROTOTYPE_NOTICE}</p>
 
-      <section className="mz-block" aria-labelledby="mz-wall-title">
-        <h2 id="mz-wall-title">Muri i arritjeve</h2>
-        <p className="mz-muted">Secila arritje ka burimin e vet. Emrat dhe fotot i shtojmë vetëm me pëlqimin e njerëzve.</p>
-        <p className="mz-muted">
-          Je pjesë e njërës prej tyre dhe do që ta heqim? Kliko “Hiqe këtë”. E heqim brenda {REMOVAL_REQUEST.hours} orësh.
-        </p>
-        <ol className="mz-wall">
-          {ACHIEVEMENTS.map((item) => (
-            <li key={item.id} className="mz-card">
-              <div className="mz-card-top">
-                <span className="mz-year">{item.year}</span>
-                <span className="mz-result">{item.result}</span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.summary}</p>
-              <ul className="mz-tags" aria-label="Fusha">
-                {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
-              </ul>
-              <a className="mz-source" href={item.sourceUrl} target="_blank" rel="noreferrer">
-                Burimi: {item.sourceName}, {formatDate(item.sourceDate)}
-                <span className="mz-visually-hidden"> (hapet në dritare të re)</span>
-              </a>
-              <a className="mz-remove" href={REMOVAL_REQUEST.url(item.title)} target="_blank" rel="noreferrer">
-                Hiqe këtë
-                <span className="mz-visually-hidden">: {item.title}. Hapet {REMOVAL_REQUEST.contactLabel}, në dritare të re</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <FacultyHistory />
+      <AchievementTimeline />
 
       <section className="mz-block" aria-labelledby="mz-lab-title">
         <h2 id="mz-lab-title">Laboratori i inovacionit</h2>
@@ -261,12 +248,6 @@ function FacultyHall() {
 
       <ActionCards />
 
-      <section className="mz-block" aria-labelledby="mz-soon-title">
-        <h2 id="mz-soon-title">Së shpejti në muze</h2>
-        <ul className="mz-soon-list">
-          {comingSoon.map((room) => <li key={room}>{room}</li>)}
-        </ul>
-      </section>
     </section>
   );
 }
@@ -278,6 +259,28 @@ function ProjectPage() {
     <section className="mz-section" aria-labelledby="mz-project-title">
       <p className="mz-kicker">Laboratori i inovacionit</p>
       <h1 id="mz-project-title">{project.title}</h1>
+      <div className="mz-project-shots">
+        <figure>
+          <img
+            src="/media/campuscare-app-1280.webp"
+            width={1280}
+            height={800}
+            loading="lazy"
+            alt="Faqja kryesore e CampusCare në kompjuter: titulli “Njoftimet, përgjigjet dhe ndihma, në një vend”, butoni i gjelbër “Shiko kampusin në 3D” dhe një pasqyrë e moduleve në të djathtë."
+          />
+          <figcaption>Aplikacioni: faqja kryesore e CampusCare.</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/media/kampusi-3d-1280.webp"
+            width={1280}
+            height={720}
+            loading="lazy"
+            alt="Kampusi i UMIB-së në Mitrovicë, parë nga lart në modelin tonë 3D: ndërtesat e fakulteteve mbi një fushë të gjelbër me shtigje, qyteti dhe kodrat prapa."
+          />
+          <figcaption>Kampusi 3D, nga i cili hyhet në muze. Pamje nga modeli ynë.</figcaption>
+        </figure>
+      </div>
       <div className="mz-project-grid">
         <article className="mz-card">
           <h2>Problemi</h2>
@@ -351,10 +354,10 @@ function MuseumFooter() {
       <div className="mz-about">
         <h2>Rreth muzeut</h2>
         <p>
-          Prototip (M0) i ekipit CampusCare për UPSHIFT Mitrovica 2026. Arritjet merren nga lajmet publike në umib.net,
+          Prototip (M0) i ekipit CampusCare për UPSHIFT Mitrovica 2026. Arritjet merren nga lajmet publike në umib.net dhe nga postimet publike të ekipeve,
           me link te burimi dhe me përmbledhjen tonë.
         </p>
-        <p>Emrat dhe fotot e njerëzve shtohen vetëm me pëlqimin e tyre. Muzeu nuk tregon asnjë të dhënë private nga CampusCare.</p>
+        <p>Fotot e arritjeve vijnë nga lajmet publike, me burimin poshtë secilës. Emrat e njerëzve nuk i shkruajmë. Muzeu nuk tregon asnjë të dhënë private nga CampusCare.</p>
         <p>
           {PROTOTYPE_NOTICE} Diçka duhet hequr? Na shkruaj te{' '}
           <a href={REMOVAL_REQUEST.url('kërkesë')} target="_blank" rel="noreferrer">
@@ -365,11 +368,6 @@ function MuseumFooter() {
       </div>
     </footer>
   );
-}
-
-function formatDate(iso: string) {
-  const [year, month, day] = iso.split('-');
-  return `${day}.${month}.${year}`;
 }
 
 export default function MuseumPage() {

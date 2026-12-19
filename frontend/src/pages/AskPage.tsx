@@ -10,7 +10,7 @@ import type { AskFact, AskResult } from '../types/ask';
  * When we do not know, we say so and point to a person.
  */
 
-const EXAMPLES = ['Kur paraqiten provimet e janarit?', 'Kur fillon semestri veror?', 'Ku e marr vërtetimin?'];
+const EXAMPLES = ['Kur paraqiten provimet e janarit?', 'Kur fillon semestri veror?', 'Kur del orari i provimeve të janarit?'];
 
 function formatDate(value: string) {
   const [year, month, day] = value.split('-');

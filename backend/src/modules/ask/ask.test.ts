@@ -164,3 +164,12 @@ test('the question must be short text', () => {
   assert.throws(() => readQuestion({}));
   assert.throws(() => readQuestion({ question: 'a'.repeat(301) }));
 });
+
+test('every example question on /pyet is answered in production, without unchecked facts', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const page = await readFile(new URL('../../../../frontend/src/pages/AskPage.tsx', import.meta.url), 'utf8');
+  const list = page.match(/const EXAMPLES = \[([^\]]*)\]/)?.[1] ?? '';
+  const examples = [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.ok(examples.length > 0, 'EXAMPLES not found in AskPage.tsx');
+  for (const example of examples) assert.equal(answerQuestion(example, { now: NOW }).status, 'found', example);
+});
