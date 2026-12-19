@@ -249,7 +249,7 @@ export default function AnnouncementsPage() {
           id="announcement-search"
           type="search"
           className="input mt-2 min-h-[48px] w-full text-base"
-          placeholder="p.sh. matematike, S201"
+          placeholder="p.sh. bazat e të dhënave, S201"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />

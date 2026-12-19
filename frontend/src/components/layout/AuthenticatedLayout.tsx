@@ -34,8 +34,9 @@ const navigationGroups: Array<{ label: string; items: NavItem[] }> = [
       { label: sq.nav.askCampusCare, to: '/pyet', icon: 'assistant' },
       { label: sq.nav.help, to: '/silent-help', icon: 'help' },
       { label: sq.nav.stress, to: '/stress-tracker', icon: 'stress' },
-      { label: sq.nav.mood, to: '/mood-campus', icon: 'mood' },
-      { label: sq.nav.assistant, to: '/ai-study-assistant', icon: 'assistant', studentOnly: true }
+      { label: sq.nav.mood, to: '/mood-campus', icon: 'mood' }
+      // The study assistant stays out of the menu until the AI account is connected (#20).
+      // The page still exists at /ai-study-assistant and says it is not open.
     ]
   },
   {

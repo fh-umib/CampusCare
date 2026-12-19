@@ -29,7 +29,7 @@ export const announcementsRepository = {
   list: async (filter: { q: string | null; course: string | null }) => {
     const result = await queryDatabase<AnnouncementRow>(
       `SELECT * FROM announcements
-       WHERE ($1::text IS NULL OR ${plain(`title || ' ' || body || ' ' || COALESCE(course, '')`)} LIKE '%' || translate(lower($1), 'ëç', 'ec') || '%')
+       WHERE ($1::text IS NULL OR ${plain(`title || ' ' || body || ' ' || COALESCE(course, '') || ' ' || COALESCE(room, '')`)} LIKE '%' || translate(lower($1), 'ëç', 'ec') || '%')
          AND ($2::text IS NULL OR ${plain(`COALESCE(course, '')`)} = translate(lower($2), 'ëç', 'ec'))
        ORDER BY created_at DESC, id DESC
        LIMIT 200`,
