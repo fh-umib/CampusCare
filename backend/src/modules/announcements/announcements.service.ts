@@ -20,6 +20,11 @@ export const GENERAL_COURSE = 'Të gjitha lëndët';
 
 const iso = (value: Date | string | null | undefined) => (value ? new Date(value).toISOString() : null);
 
+/** The calendar day in Kosovo time, as "2027-01-19". UTC would move a midnight date one day back. */
+export function localDay(value: Date | string) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(value));
+}
+
 /** "19.01.2027" at midnight or 23:59 (a whole day), otherwise "22.01.2027, 12:00", in Kosovo time. */
 export function formatWhen(value: Date | string | null | undefined) {
   if (!value) return undefined;
@@ -40,7 +45,9 @@ function describeWhen(startsAt: Date | string | null | undefined, deadlineAt: Da
 export function statusOf(row: Pick<AnnouncementRow, 'cancelled_at' | 'previous' | 'starts_at' | 'deadline_at'>, now = new Date()) {
   if (row.cancelled_at) return 'cancelled' as const;
   const endsAt = row.deadline_at ?? row.starts_at;
-  if (endsAt && new Date(endsAt).getTime() < now.getTime()) return 'expired' as const;
+  // An announcement stays current for the whole of its last day: "the timetable is published on 18.01"
+  // must not read "expired" at 00:01 that day, and a lecture at 12:00 must not expire at 12:01.
+  if (endsAt && localDay(now) > localDay(endsAt)) return 'expired' as const;
   if (row.previous && Object.keys(row.previous).length) return 'changed' as const;
   return 'active' as const;
 }
@@ -70,7 +77,7 @@ export function presentAnnouncement(row: AnnouncementRow, now = new Date()) {
     startsAt: iso(row.starts_at),
     room: row.room,
     deadlineAt: iso(row.deadline_at),
-    validUntil: endsAt ? iso(endsAt)!.slice(0, 10) : undefined,
+    validUntil: endsAt ? localDay(endsAt) : undefined,
     authorRole: row.posted_role,
     postedAs: POSTED_AS[row.posted_role],
     sourceUrl: row.source_url,

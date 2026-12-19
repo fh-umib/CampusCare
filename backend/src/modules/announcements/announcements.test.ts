@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { announcementsRoutes } from './announcements.routes.js';
 import { announcementsRepository, type AnnouncementRow } from './announcements.repository.js';
-import { announcementsService, formatWhen, presentAnnouncement, statusOf } from './announcements.service.js';
+import { announcementsService, formatWhen, localDay, presentAnnouncement, statusOf } from './announcements.service.js';
 import { authenticate } from '../../middleware/authenticate.js';
 import type { PublicUser } from '../../types/user.js';
 
@@ -126,4 +126,18 @@ test('search and course filters reach the repository, trimmed', async () => {
   } finally {
     restore();
   }
+});
+
+test('an announcement stays current for the whole of its last day, in Kosovo time', () => {
+  const wholeDay = row({ starts_at: new Date('2027-01-18T00:00:00+01:00') });
+  assert.equal(statusOf(wholeDay, new Date('2027-01-18T12:00:00+01:00')), 'active');
+  assert.equal(statusOf(wholeDay, new Date('2027-01-18T23:59:00+01:00')), 'active');
+  assert.equal(statusOf(wholeDay, new Date('2027-01-19T00:01:00+01:00')), 'expired');
+  const lecture = row({ starts_at: new Date('2027-01-22T12:00:00+01:00') });
+  assert.equal(statusOf(lecture, new Date('2027-01-22T12:30:00+01:00')), 'active');
+});
+
+test('validUntil is the local day, not the UTC day', () => {
+  assert.equal(localDay(new Date('2027-01-19T00:00:00+01:00')), '2027-01-19');
+  assert.equal(presentAnnouncement(row({ starts_at: new Date('2027-01-19T00:00:00+01:00') }), NOW).validUntil, '2027-01-19');
 });
