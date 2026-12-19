@@ -12,6 +12,10 @@ export type MuseumAchievement = {
   sourceDate: string;
   title: string;
   result: string;
+  /** One sentence for the exhibit card. The full summary opens on click. */
+  lead: string;
+  /** Which simple drawing stands in until we have a photo or drawing with consent. */
+  art: 'shield' | 'water' | 'ai' | 'health' | 'lock';
   summary: string;
   tags: string[];
   sourceUrl: string;
@@ -46,6 +50,8 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     sourceDate: '2026-12-02',
     title: 'SheSafe Online Regional Hackathon',
     result: 'Vendi i parë',
+    lead: 'Një aplikacion që duket si kalkulator, por fsheh udhëzime dhe mbështetje për gratë dhe vajzat.',
+    art: 'shield',
     summary:
       'Një ekip studentesh të FIMK-së fitoi me SHEild: një prototip që duket si kalkulator, por që në një menu të fshehur u jep grave dhe vajzave udhëzime dhe mënyrë për të kërkuar mbështetje pa rënë në sy. Në finale ishin 18 projekte nga gjashtë vende të Ballkanit Perëndimor.',
     tags: ['Siguria', 'Mirëqenia', 'Rajonale'],
@@ -59,6 +65,8 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     sourceDate: '2026-11-17',
     title: 'Hackathoni i KRU “Mitrovica”',
     result: 'Vendi i dytë',
+    lead: 'Zgjidhje me të dhëna për ta ulur ujin e pafaturuar në Mitrovicë.',
+    art: 'water',
     summary:
       'Studentë të vitit të parë të Shkencave Kompjuterike dhe Inxhinierisë, në një ekip me studentë nga universitete të tjera, propozuan zgjidhje të bazuara në të dhëna për ta ulur ujin e pafaturuar, sfida që e vendosi kompania e ujësjellësit.',
     tags: ['Komuniteti', 'Të dhënat', 'Mitrovicë'],
@@ -71,6 +79,8 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     sourceDate: '2026-10-05',
     title: 'Kosovo AI Hackathon',
     result: 'Vendi i dytë dhe i tretë',
+    lead: 'Dy ekipe, dy vende në podium, në kategorinë “AI for Business”.',
+    art: 'ai',
     summary:
       'Dy ekipe të FIMK-së zunë vendin e dytë dhe të tretë në kategorinë “AI for Business”. Për tri ditë ndërtuan prototipe me inteligjencë artificiale për probleme reale.',
     tags: ['AI', 'Kombëtare'],
@@ -83,6 +93,8 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     sourceDate: '2025-04-11',
     title: 'Prishtina Innovate Healthcare Hackathon',
     result: 'Çmimi “Best Business Idea”',
+    lead: 'Ideja e një roboti humanoid si asistent digjital për shëndetin.',
+    art: 'health',
     summary:
       'Tre studentë të Shkencave Kompjuterike dhe Inxhinierisë u shpërblyen për idenë e një roboti humanoid si asistent digjital për shëndetin.',
     tags: ['Shëndeti', 'Robotika'],
@@ -95,6 +107,8 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     sourceDate: '2021-06-22',
     title: 'Kosovo Cyber Challenge',
     result: 'Vendi i parë',
+    lead: 'Fitorja në garën kombëtare për siguri kibernetike.',
+    art: 'lock',
     summary:
       'Studentë të Informatikës Inxhinierike fituan garën kombëtare për siguri kibernetike. Sipas lajmit, pak ditë më herët kishin fituar edhe një garë “Capture the Flag”.',
     tags: ['Siguria kibernetike', 'Kombëtare'],

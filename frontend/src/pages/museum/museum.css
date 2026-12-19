@@ -345,3 +345,40 @@
 /* #65: the readable-mode button, sized for the museum header. */
 .mz-header-nav { align-items: center; }
 .mz-header-nav .mz-readable { width: 36px; height: 36px; border-color: var(--mz-line); color: var(--mz-ink); background: var(--mz-surface); box-shadow: none; }
+
+/* #74: the wall as a walk through the years. Each exhibit: drawing, year, title, one sentence. */
+.mz-timeline { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 2rem; }
+.mz-timeline-year { position: relative; padding-left: 1.4rem; border-left: 3px solid var(--mz-line); }
+.mz-timeline-year::before { content: ""; position: absolute; left: -0.55rem; top: 0.45rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--mz-green); box-shadow: 0 0 0 4px var(--mz-paper); }
+.mz-timeline-label { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1; color: var(--mz-green); }
+.mz-exhibits { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.mz-exhibit { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--mz-line); border-radius: 14px; background: var(--mz-surface); }
+.mz-exhibit-art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.mz-art-bg { fill: var(--mz-green-soft); }
+.mz-art-soft { fill: var(--mz-surface); opacity: 0.55; }
+.mz-art-ink { fill: none; stroke: var(--mz-green); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.mz-art-fill { fill: var(--mz-green); stroke: none; }
+.mz-art-line { stroke-width: 4; }
+.mz-exhibit-body { display: flex; flex: 1; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1rem 1rem; }
+.mz-exhibit-year { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--mz-ink); }
+.mz-exhibit h4 { margin: 0.2rem 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; font-weight: 700; line-height: 1.25; color: var(--mz-ink); }
+.mz-exhibit .mz-result { align-self: flex-start; }
+.mz-exhibit-lead { margin: 0.2rem 0 0; }
+.mz-exhibit-more summary { width: fit-content; padding: 0.35rem 0; color: var(--mz-green); font-weight: 700; cursor: pointer; }
+.mz-exhibit-more p { margin: 0.3rem 0 0.6rem; color: var(--mz-muted); }
+.mz-exhibit-meta { margin: auto 0 0; padding-top: 0.6rem; color: var(--mz-muted); font-size: 0.8rem; }
+.mz-exhibit-meta a { color: var(--mz-muted); }
+.mz-wall-note { margin-top: 1.5rem; font-size: 0.85rem; }
+.mz-project-shots { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin: 1rem 0 1.5rem; }
+.mz-project-shots figure { margin: 0; overflow: hidden; border: 1px solid var(--mz-line); border-radius: 14px; background: var(--mz-surface); }
+.mz-project-shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.mz-project-shots figcaption { padding: 0.5rem 0.9rem; color: var(--mz-muted); font-size: 0.85rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .mz-exhibit { animation: mz-exhibit-in 0.5s ease-out both; }
+  @keyframes mz-exhibit-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+/* A year with one exhibit: drawing beside the text, so it does not stretch across the page. */
+@media (min-width: 720px) {
+  .mz-exhibits > .mz-exhibit:only-child { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); max-width: 860px; }
+  .mz-exhibits > .mz-exhibit:only-child .mz-exhibit-art { height: 100%; min-height: 220px; object-fit: cover; }
+}
