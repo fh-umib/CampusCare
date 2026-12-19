@@ -212,6 +212,18 @@ function FacultyHall() {
 
   return (
     <section className="mz-section" aria-labelledby="mz-hall-title">
+      <figure className="mz-hero">
+        <img
+          src="/media/fimk-hyrja-1600.webp"
+          srcSet="/media/fimk-hyrja-800.webp 800w, /media/fimk-hyrja-1600.webp 1600w"
+          sizes="(max-width: 1080px) 100vw, 1040px"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          alt="Hyrja e FIMK-së: ndërtesë me fasadë bezhë dhe dritare të mëdha xhami. Mbi hyrje është tabela e fakultetit, para saj shkallë të gjera, dhe në të djathtë një rampë me parmakë."
+        />
+        <figcaption>Hyrja e fakultetit, nga modeli ynë 3D i kampusit. Këtu ndalet videoja dhe nis muzeu.</figcaption>
+      </figure>
       <p className="mz-kicker">Muzeu · {FACULTY.shortName}</p>
       <h1 id="mz-hall-title">{FACULTY.name}</h1>
       <p className="mz-lead">
