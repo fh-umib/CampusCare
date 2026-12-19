@@ -183,7 +183,7 @@ function initials(name?: string) {
   );
 }
 
-export function AuthenticatedLayout() {
+export function AuthenticatedLayout({ children }: { children?: ReactNode }) {
   const { logout, user } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -344,7 +344,7 @@ export function AuthenticatedLayout() {
           </nav>
         </header>
         <main className="mx-auto max-w-7xl px-4 py-6 pb-28 md:px-8 lg:pb-8" id="main-content">
-          <Outlet />
+          {children ?? <Outlet />}
         </main>
       </div>
 

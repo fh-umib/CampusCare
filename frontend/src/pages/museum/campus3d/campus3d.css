@@ -36,7 +36,7 @@
   transform: translateY(-50%);
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 .mz3d-surround {
   display: block;
@@ -244,3 +244,8 @@
 @media (prefers-reduced-motion: reduce) {
   .mz3d-campus[data-step="film"] .mz3d-visible { transition: none; }
 }
+
+/* The map credit is required by OpenStreetMap. It shows for the first 6 seconds, then leaves the screen clean. */
+.mz3d-credit { animation: mz3d-credit-out .6s 6s forwards; }
+.mz3d-campus:not([data-step="campus"]):not([data-step="loading"]) .mz3d-credit { display: none; }
+@keyframes mz3d-credit-out { to { opacity: 0; visibility: hidden; } }

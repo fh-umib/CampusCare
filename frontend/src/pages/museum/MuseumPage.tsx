@@ -9,7 +9,6 @@ import {
 } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
-import { ReadableToggle } from '../../components/theme/ReadableToggle';
 import { AchievementTimeline, FacultyHistory } from './MuseumExhibits';
 import { CAMPUSCARE_PROJECT, FACULTY, PROTOTYPE_NOTICE, REMOVAL_REQUEST } from './museumContent';
 import type { Campus3DFailReason } from './campus3d/Campus3D';
@@ -34,7 +33,6 @@ function MuseumHeader({ campusOpen }: { campusOpen: boolean }) {
   return (
     <header className="mz-header">
       <Link to="/muzeu" className="mz-brand">
-        <span className="mz-brand-mark" aria-hidden="true">M</span>
         <span>
           <strong>{MUSEUM_TITLE}</strong>
           <small>pjesë e CampusCare</small>
@@ -45,7 +43,6 @@ function MuseumHeader({ campusOpen }: { campusOpen: boolean }) {
         <Link to="/muzeu/fimk">Muzeu i FIMK-së</Link>
         <Link to="/njoftimet">Njoftimet</Link>
         <Link to="/">CampusCare</Link>
-        <ReadableToggle className="mz-readable" />
       </nav>
     </header>
   );

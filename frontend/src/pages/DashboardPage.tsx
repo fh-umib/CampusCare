@@ -413,7 +413,7 @@ function StudentDashboard({ stats }: { stats: DashboardStats }) {
             <Link className="db-action-card db-lift db-reveal" key={action.to} style={{ animationDelay: `${index * 55}ms` }} to={action.to}>
               <Icon name={action.icon} />
               <div><strong>{action.label}</strong><span>{action.detail}</span></div>
-              <Icon name="arrow" size={28} color={colors.navy} background="transparent" />
+              <Icon name="arrow" size={28} color="var(--cc-accent)" background="transparent" />
             </Link>
           ))}
         </div>
@@ -607,9 +607,9 @@ export default function DashboardPage() {
         .db-section-heading p { margin:.25rem 0 0; color:var(--cc-text-muted); font-size:.76rem; line-height:1.5; }
         .db-action-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
         .db-action-card { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.8rem; min-width:0; padding:1rem; color:#0b1d35; text-decoration:none; }
-        .db-action-card strong,.db-action-card span { display:block; }
+        .db-action-card strong,.db-action-card div span { display:block; }
         .db-action-card strong { font-size:.82rem; }
-        .db-action-card span { margin-top:.2rem; color:var(--cc-text-muted); font-size:.69rem; line-height:1.4; }
+        .db-action-card div span { margin-top:.2rem; color:var(--cc-text-muted); font-size:.69rem; line-height:1.4; }
         .db-content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
         .db-admin-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:1rem; }
         .db-chart-card { min-width:0; padding:1.25rem; }

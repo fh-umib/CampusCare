@@ -4,7 +4,7 @@ import { ACHIEVEMENTS, FACULTY_HISTORY, REMOVAL_REQUEST, type MuseumAchievement 
 /**
  * The wall of achievements as a walk through the years (#67): 2021 → 2025 → 2026.
  * Each exhibit: a photo from the source article, the title and one sentence. The full text opens
- * on click. Source and "Hiqe këtë" stay on every exhibit, smaller.
+ * on click. The source stays on every exhibit; one removal link stands below the wall.
  *
  * Photos load straight from the source site (#74). If one cannot load, our simple drawing shows instead,
  * so the wall never has an empty frame.
@@ -115,11 +115,6 @@ function Exhibit({ item }: { item: MuseumAchievement }) {
             Burimi: {item.sourceName}, {formatDate(item.sourceDate)}
             <span className="mz-visually-hidden"> (hapet në dritare të re)</span>
           </a>
-          <span aria-hidden="true"> · </span>
-          <a href={REMOVAL_REQUEST.url(item.title)} target="_blank" rel="noreferrer">
-            Hiqe këtë
-            <span className="mz-visually-hidden">: {item.title}. Hapet {REMOVAL_REQUEST.contactLabel}, në dritare të re</span>
-          </a>
         </p>
       </div>
     </li>
@@ -144,7 +139,8 @@ export function AchievementTimeline() {
       </ol>
       <p className="mz-muted mz-wall-note">
         Çdo foto vjen nga i njëjti lajm ose postim që është burimi i arritjes, dhe poshtë saj është linku. Emrat e njerëzve nuk i shkruajmë.
-        Je pjesë e njërës prej arritjeve dhe do që ta heqim? Kliko “Hiqe këtë”. E heqim brenda {REMOVAL_REQUEST.hours} orësh.
+        Je pjesë e njërës prej arritjeve dhe do që ta heqim? {' '}
+        <a href={REMOVAL_REQUEST.url('')} target="_blank" rel="noreferrer">Na shkruaj</a> dhe e heqim brenda {REMOVAL_REQUEST.hours} orësh.
       </p>
     </section>
   );
