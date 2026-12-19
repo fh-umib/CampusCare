@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CampusCareLogoMark } from '../components/brand/CampusCareLogoMark';
 import { useAuth } from '../context/AuthContext';
+import { ReadableToggle } from '../components/theme/ReadableToggle';
 import { ThemeToggle } from '../components/theme/ThemeToggle';
 
 type IconName =
@@ -371,7 +372,7 @@ export default function LandingPage() {
         @media(max-width:680px) {
           .lp-nav-shell { align-items:flex-start; }
           .lp-nav { justify-content:flex-end; }
-          .lp-nav-link { display:none; }
+          .lp-nav-link:not(.lp-nav-public) { display:none; }
           .lp-hero { padding:2.5rem 0 3rem; }
           .lp-hero-grid { gap:2rem; }
           .lp-preview-wrap { padding:.2rem; }
@@ -399,7 +400,10 @@ export default function LandingPage() {
             </span>
           </Link>
           <nav className="lp-nav" aria-label="Landing page navigation">
+            <ReadableToggle />
             <ThemeToggle />
+            <Link className="lp-nav-link lp-nav-public" to="/njoftimet" lang="sq">Njoftimet</Link>
+            <Link className="lp-nav-link lp-nav-public" to="/muzeu" lang="sq">Muzeu</Link>
             <a className="lp-nav-link" href="#modules">Modules</a>
             <a className="lp-nav-link" href="#roles">Roles</a>
             {isAuthenticated ? (
