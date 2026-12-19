@@ -128,6 +128,95 @@ export const sq = {
     }
   },
 
+  /** The public front page (/). The three open pages come first, the modules after login. */
+  landing: {
+    tagline: 'Mbështetje për studentët e UMIB-së',
+    nav: { label: 'Menyja e faqes kryesore', modules: 'Modulet', start: 'Fillo', dashboard: 'Shko te paneli' },
+    eyebrow: 'Për studentët e UMIB-së',
+    title: 'Njoftimet, përgjigjet dhe ndihma,',
+    titleAccent: 'në një vend.',
+    lead: 'Shiko njoftimet e lëndëve, pyet për afatet e provimeve dhe kërko ndihmë, edhe anonimisht. Hyr në muzeun e FIMK-së përmes kampusit 3D.',
+    cta3d: 'Shiko kampusin në 3D',
+    start: 'Fillo',
+    login: 'Hyr',
+    trust: ['Tri faqe hapen pa llogari', 'Ndihmë anonime', 'Burime zyrtare'],
+    preview: {
+      title: 'CampusCare',
+      subtitle: 'Hapësira e studentit',
+      items: [
+        ['help', 'Ndihmë anonime', 'Pyet, edhe pa e treguar emrin'],
+        ['announcement', 'Njoftimet', 'Ndryshimet e orarit dhe afatet'],
+        ['question', 'Pyet CampusCare', 'Afatet nga kalendari zyrtar'],
+        ['stress', 'Stresi i provimeve', 'Si i ndjen provimet, sipas lëndës'],
+        ['lostFound', 'Të humbura', 'Lajmëro ose gjej sende'],
+        ['museum', 'Muzeu i FIMK-së', 'Arritjet e studentëve']
+      ]
+    },
+    open: {
+      kicker: 'Pa llogari',
+      title: 'Fillo nga këtu. Këto tri hapen pa llogari.',
+      text: 'Nuk të duhet regjistrim për t\'i parë njoftimet, për të pyetur ose për të hyrë në muze.',
+      badge: 'Pa llogari',
+      cards: [
+        { to: '/njoftimet', icon: 'announcement', title: 'Njoftimet', text: 'Ndryshimet e orarit, afatet dhe njoftimet e lëndëve, me burim dhe datë.', action: 'Hape Njoftimet' },
+        { to: '/pyet', icon: 'question', title: 'Pyet CampusCare', text: 'Pyet për afatet e provimeve dhe regjistrimit. Përgjigja vjen nga kalendari zyrtar, me burim.', action: 'Bëj një pyetje' },
+        { to: '/muzeu', icon: 'museum', title: 'Muzeu i FIMK-së', text: 'Fluturo mbi kampusin në 3D dhe hyr në muzeun me arritjet e studentëve.', action: 'Hyr në muze' }
+      ]
+    },
+    modules: {
+      kicker: 'Pasi të hysh',
+      title: 'Me llogari, CampusCare të ndihmon edhe më shumë.',
+      text: 'Këto module hapen pasi të krijosh llogari si student ose mentor.',
+      items: [
+        { icon: 'help', title: 'Ndihmë anonime', badge: 'Mbështetje', text: 'Pyet për mësimet, projektet ose si ndihesh. Mentori të përgjigjet në bisedë, pa e ditur kush je.', color: '#0d9e8a' },
+        { icon: 'skills', title: 'Aftësitë', badge: 'Bashkëpunim', text: 'Trego çka di të bësh dhe gjej studentë ose mentorë sipas aftësisë.', color: '#2563eb' },
+        { icon: 'stress', title: 'Stresi i provimeve', badge: 'Për ty', text: 'Shëno si i ndjen provimet, sipas lëndës, dhe shih kur afrohen javët e rënda.', color: '#d97706' },
+        { icon: 'mood', title: 'Si ndihesh', badge: 'Çdo javë', text: 'Një kontroll i shkurtër i gjendjes, vetëm për ty.', color: '#7c3aed' },
+        { icon: 'lostFound', title: 'Të humbura e të gjetura', badge: 'Kampusi', text: 'Lajmëro ose gjej sende, me vendin, datën dhe statusin.', color: '#059669' },
+        { icon: 'dashboard', title: 'Paneli dhe profili', badge: 'Pasqyra jote', text: 'Një pasqyrë e kërkesave, njoftimeve dhe veprimeve të shpejta.', color: '#0b1d35' }
+      ]
+    },
+    roles: {
+      kicker: 'Rolet',
+      title: 'Zgjidh si do ta përdorësh.',
+      text: 'Studentët dhe mentorët e krijojnë llogarinë vetë. Llogaritë e administratës krijohen vetëm nga ekipi.',
+      adminNote: 'Llogaritë e administratës krijohen vetëm nga ekipi.'
+    },
+    final: {
+      title: 'Gati për të filluar?',
+      text: 'Zgjidh rolin dhe hap hapësirën tënde. Ose fillo pa llogari, te njoftimet dhe muzeu.',
+      trust: ['Ndihmë anonime', 'Burime zyrtare', 'Pa reklama']
+    },
+    footer: {
+      copy: 'Platformë mbështetjeje për studentët: njoftime, përgjigje, ndihmë dhe muzeu i fakultetit.',
+      adminNote: 'Llogaritë e administratës krijohen vetëm nga ekipi.',
+      open: 'Pa llogari',
+      access: 'Qasja',
+      student: 'Llogari studenti',
+      mentor: 'Llogari mentori',
+      admin: 'Hyrja e administratës',
+      bottomLeft: 'Ndërtuar nga studentët për studentët, UPSHIFT Mitrovica 2026.',
+      bottomRight: 'Universiteti "Isa Boletini", Fakulteti i Inxhinierisë Mekanike dhe Kompjuterike'
+    }
+  },
+
+  notFound: {
+    pill: 'Faqja nuk u gjet',
+    title: 'Kjo faqe nuk ekziston.',
+    text: 'Linku mund të jetë i gabuar, ose faqja është zhvendosur.',
+    home: 'Kthehu në fillim',
+    dashboard: 'Shko te paneli',
+    start: 'Zgjidh rolin',
+    login: 'Hyr',
+    usefulTitle: 'Faqe që hapen pa llogari',
+    usefulLabel: 'Faqe të dobishme',
+    useful: [
+      { to: '/njoftimet', label: 'Njoftimet' },
+      { to: '/pyet', label: 'Pyet CampusCare' },
+      { to: '/muzeu', label: 'Muzeu i FIMK-së' }
+    ]
+  },
+
   /** Messages shown when a request to the server fails. */
   errors: {
     offline: 'Nuk u lidhëm me CampusCare. Kontrollo internetin dhe provo përsëri.',

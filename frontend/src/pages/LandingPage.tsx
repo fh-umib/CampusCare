@@ -4,6 +4,9 @@ import { CampusCareLogoMark } from '../components/brand/CampusCareLogoMark';
 import { useAuth } from '../context/AuthContext';
 import { ReadableToggle } from '../components/theme/ReadableToggle';
 import { ThemeToggle } from '../components/theme/ThemeToggle';
+import { sq } from '../i18n/sq';
+
+const t = sq.landing;
 
 type IconName =
   | 'help'
@@ -22,7 +25,10 @@ type IconName =
   | 'visibility'
   | 'context'
   | 'arrow'
-  | 'profile';
+  | 'profile'
+  | 'announcement'
+  | 'museum'
+  | 'cube';
 
 const iconPaths: Record<IconName, ReactNode> = {
   help: (
@@ -131,6 +137,24 @@ const iconPaths: Record<IconName, ReactNode> = {
       <circle cx="12" cy="8" r="3.5" />
       <path d="M5 21c.5-4.5 2.8-7 7-7s6.5 2.5 7 7" />
     </>
+  ),
+  announcement: (
+    <>
+      <path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1Z" />
+      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+    </>
+  ),
+  museum: (
+    <>
+      <path d="M3 9.5 12 4l9 5.5M4.5 20h15M3.5 22h17" />
+      <path d="M6 10.5V18M10 10.5V18M14 10.5V18M18 10.5V18" />
+    </>
+  ),
+  cube: (
+    <>
+      <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+      <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+    </>
   )
 };
 
@@ -152,69 +176,18 @@ function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   );
 }
 
-const problems = [
-  { icon: 'question' as IconName, title: 'Questions feel too public', text: 'Students may stay silent when asking in front of others feels uncomfortable.' },
-  { icon: 'stress' as IconName, title: 'Exam stress grows silently', text: 'Pressure can build across subjects before anyone sees where support is needed.' },
-  { icon: 'visibility' as IconName, title: 'Student skills stay invisible', text: 'Useful abilities are hard to discover, so collaboration starts later than it should.' },
-  { icon: 'lostFound' as IconName, title: 'Campus reports are scattered', text: 'Lost and found information becomes fragmented across informal messages and groups.' },
-  { icon: 'context' as IconName, title: 'Mentors lack support context', text: 'Without shared signals, guidance is reactive instead of timely and informed.' },
-  { icon: 'dashboard' as IconName, title: 'Trends remain difficult to see', text: 'Admins need a clearer overview of module activity and recurring student needs.' }
-];
-
-const modules = [
-  { icon: 'help' as IconName, title: 'Silent Help', badge: 'Safe support', text: 'Ask anonymously and receive thoughtful replies for academic, project, or wellbeing concerns.', color: '#0d9e8a' },
-  { icon: 'skills' as IconName, title: 'SkillMap', badge: 'Skill growth', text: 'Share capabilities and discover students or mentors by skill, level, and availability.', color: '#2563eb' },
-  { icon: 'stress' as IconName, title: 'ExamStress', badge: 'Pressure awareness', text: 'Record stress by subject and notice demanding periods before pressure becomes harder to manage.', color: '#d97706' },
-  { icon: 'mood' as IconName, title: 'MoodCampus', badge: 'Weekly reflection', text: 'Reflect on weekly mood through respectful check-ins and useful personal or campus summaries.', color: '#7c3aed' },
-  { icon: 'lostFound' as IconName, title: 'Lost & Found', badge: 'Campus reports', text: 'Organize lost and found items with locations, dates, clear status, and shared visibility.', color: '#059669' },
-  { icon: 'dashboard' as IconName, title: 'Profile & Dashboard', badge: 'Personal overview', text: 'Open a role-aware workspace with useful summaries, activity, quick actions, and profile context.', color: '#0b1d35' }
-];
-
+const entry = sq.entry.cards;
 const roles = [
-  {
-    icon: 'student' as IconName,
-    title: 'Student',
-    badge: 'Personal support space',
-    text: 'Ask for help, track wellbeing, share skills, and manage campus reports.',
-    items: ['Anonymous support', 'Stress and mood check-ins', 'Skill visibility'],
-    action: 'Continue as Student',
-    to: '/register?role=student',
-    className: ''
-  },
-  {
-    icon: 'mentor' as IconName,
-    title: 'Mentor',
-    badge: 'Guidance workspace',
-    text: 'Review open requests, reply supportively, and notice repeated academic needs.',
-    items: ['Support request queue', 'Wellbeing summaries', 'SkillMap overview'],
-    action: 'Continue as Mentor',
-    to: '/register?role=mentor',
-    className: 'lp-role-mentor'
-  },
-  {
-    icon: 'admin' as IconName,
-    title: 'Admin',
-    badge: 'Protected overview',
-    text: 'Monitor modules, review reports, and understand campus support trends.',
-    items: ['Platform activity', 'Status management', 'Manual access only'],
-    action: 'Admin sign in',
-    to: '/login?role=admin',
-    className: 'lp-role-admin'
-  }
-];
-
-const steps = [
-  { icon: 'workspace' as IconName, number: '01', title: 'Choose your workspace', text: 'Select Student, Mentor, or protected Admin access.' },
-  { icon: 'profile' as IconName, number: '02', title: 'Create account or sign in', text: 'Use the entry path designed for your role.' },
-  { icon: 'skills' as IconName, number: '03', title: 'Complete your profile', text: 'Add context that makes your workspace more useful.' },
-  { icon: 'dashboard' as IconName, number: '04', title: 'Use your modules', text: 'Open the support tools available to your role.' }
+  { icon: 'student' as IconName, card: entry.student, to: '/register?role=student', className: '', admin: false },
+  { icon: 'mentor' as IconName, card: entry.mentor, to: '/register?role=mentor', className: 'lp-role-mentor', admin: false },
+  { icon: 'admin' as IconName, card: entry.admin, to: '/login?role=admin', className: 'lp-role-admin', admin: true }
 ];
 
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <main className="lp-page">
+    <main className="lp-page" lang="sq">
       <style>{`
         @keyframes lpFadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
         @keyframes lpFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
@@ -259,6 +232,9 @@ export default function LandingPage() {
         .lp-hero h1 { max-width:700px; margin:1rem 0 .85rem; color:#071527; font-family:"Sora",sans-serif; font-size:clamp(2.25rem,4.7vw,4.1rem); font-weight:700; line-height:1.06; letter-spacing:0; }
         .lp-hero h1 span { color:var(--cc-link); }
         .lp-hero-copy > p { max-width:620px; margin:0; color:#526174; font-size:.98rem; line-height:1.75; }
+        .lp-btn.lp-btn-big { min-height:54px; padding:.8rem 1.3rem; font-size:.92rem; border-radius:14px; }
+        .lp-open-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; }
+        .lp-open-card { min-height:250px; }
         .lp-hero-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.45rem; }
         .lp-trust-points { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.35rem; }
         .lp-trust-point { display:inline-flex; align-items:center; gap:.48rem; border:1px solid #dfeaf3; border-radius:999px; padding:.38rem .7rem; background:rgba(255,255,255,.66); color:var(--cc-text-muted); font-size:.66rem; font-weight:650; }
@@ -379,7 +355,9 @@ export default function LandingPage() {
           .lp-float-card { display:none; }
           .lp-preview-grid { grid-template-columns:1fr; }
           .lp-preview { max-height:none; }
-          .lp-problem-grid,.lp-module-grid,.lp-role-grid,.lp-process-grid,.lp-proof,.lp-footer-grid { grid-template-columns:1fr; }
+          .lp-problem-grid,.lp-module-grid,.lp-role-grid,.lp-open-grid,.lp-process-grid,.lp-proof,.lp-footer-grid { grid-template-columns:1fr; }
+          .lp-open-card { min-height:0; }
+          .lp-hero-actions .lp-btn-big { width:100%; }
           .lp-proof-item { border-right:0; border-bottom:1px solid #e5edf4; }
           .lp-proof-item:last-child { border-bottom:0; }
           .lp-final-card { grid-template-columns:1fr; align-items:flex-start; padding:1.4rem; }
@@ -396,20 +374,20 @@ export default function LandingPage() {
             <CampusCareLogoMark size={36} variant="light" />
             <span>
               <strong>CampusCare</strong>
-              <span>Student support platform</span>
+              <span>{t.tagline}</span>
             </span>
           </Link>
-          <nav className="lp-nav" aria-label="Landing page navigation">
+          <nav className="lp-nav" aria-label={t.nav.label}>
             <ReadableToggle />
             <ThemeToggle />
-            <Link className="lp-nav-link lp-nav-public" to="/njoftimet" lang="sq">Njoftimet</Link>
-            <Link className="lp-nav-link lp-nav-public" to="/muzeu" lang="sq">Muzeu</Link>
-            <a className="lp-nav-link" href="#modules">Modules</a>
-            <a className="lp-nav-link" href="#roles">Roles</a>
+            <Link className="lp-nav-link lp-nav-public" to="/njoftimet">{sq.nav.announcements}</Link>
+            <Link className="lp-nav-link lp-nav-public" to="/pyet">Pyet</Link>
+            <Link className="lp-nav-link lp-nav-public" to="/muzeu">Muzeu</Link>
+            <a className="lp-nav-link" href="#modules">{t.nav.modules}</a>
             {isAuthenticated ? (
-              <Link className="lp-btn lp-btn-primary" to="/dashboard">Go to dashboard</Link>
+              <Link className="lp-btn lp-btn-primary" to="/dashboard">{t.nav.dashboard}</Link>
             ) : (
-              <Link className="lp-btn lp-btn-primary" to="/start">Get Started</Link>
+              <Link className="lp-btn lp-btn-primary" to="/start">{t.nav.start}</Link>
             )}
           </nav>
         </div>
@@ -418,49 +396,40 @@ export default function LandingPage() {
       <section className="lp-hero">
         <div className="lp-container lp-hero-grid">
           <div className="lp-hero-copy">
-            <span className="lp-eyebrow"><i />University wellbeing, skills & support</span>
-            <h1>Supporting students <span>academically,</span> emotionally, and practically.</h1>
-            <p>
-              CampusCare helps students ask for anonymous help, share skills, track exam stress, reflect on mood, and organize lost & found reports, all in one safe digital faculty platform.
-            </p>
+            <span className="lp-eyebrow"><i />{t.eyebrow}</span>
+            <h1>{t.title} <span>{t.titleAccent}</span></h1>
+            <p>{t.lead}</p>
             <div className="lp-hero-actions">
-              <Link className="lp-btn lp-btn-primary" to="/start">Get Started <Icon name="arrow" size={17} /></Link>
-              <Link className="lp-btn lp-btn-secondary" to="/login">Login</Link>
-              <a className="lp-btn lp-btn-ghost" href="#modules">Explore Modules</a>
+              <Link className="lp-btn lp-btn-primary lp-btn-big" to="/muzeu"><Icon name="cube" size={20} />{t.cta3d}<Icon name="arrow" size={18} /></Link>
+              <Link className="lp-btn lp-btn-secondary" to={isAuthenticated ? '/dashboard' : '/start'}>{isAuthenticated ? t.nav.dashboard : t.start}</Link>
+              {isAuthenticated ? null : <Link className="lp-btn lp-btn-ghost" to="/login">{t.login}</Link>}
             </div>
             <div className="lp-trust-points">
-              <span className="lp-trust-point"><Icon name="privacy" size={15} />Anonymous by choice</span>
-              <span className="lp-trust-point"><Icon name="workspace" size={15} />Role-aware workspaces</span>
-              <span className="lp-trust-point"><Icon name="connected" size={15} />One connected platform</span>
+              <span className="lp-trust-point"><Icon name="connected" size={15} />{t.trust[0]}</span>
+              <span className="lp-trust-point"><Icon name="privacy" size={15} />{t.trust[1]}</span>
+              <span className="lp-trust-point"><Icon name="workspace" size={15} />{t.trust[2]}</span>
             </div>
           </div>
 
-          <div className="lp-preview-wrap">
+          <div className="lp-preview-wrap" aria-hidden="true">
             <div className="lp-float-card lp-float-one">
-              <strong>Silent Help</strong>
-              <span>Anonymous request received</span>
+              <strong>{sq.nav.announcements}</strong>
+              <span>Ndryshim në orar, me burim</span>
             </div>
             <div className="lp-float-card lp-float-two">
-              <strong>MoodCampus</strong>
-              <span>Weekly reflection updated</span>
+              <strong>Muzeu i FIMK-së</strong>
+              <span>Kampusi në 3D</span>
             </div>
             <div className="lp-preview">
               <div className="lp-preview-head">
                 <div className="lp-preview-brand">
                   <span className="lp-preview-logo"><CampusCareLogoMark size={54} variant="dark" /></span>
-                  <span><strong>CampusCare</strong><span>Student support workspace</span></span>
+                  <span><strong>{t.preview.title}</strong><span>{t.preview.subtitle}</span></span>
                 </div>
               </div>
-              {/* The preview says what each module does. No invented numbers (A2). */}
+              {/* The preview says what each part does. No invented numbers (A2). */}
               <div className="lp-preview-grid">
-                {[
-                  ['help', 'Silent Help', 'Ask for help, anonymously if you want'],
-                  ['skills', 'SkillMap', 'Share what you can help with'],
-                  ['stress', 'ExamStress', 'Note how exams feel, per subject'],
-                  ['mood', 'MoodCampus', 'A short daily check-in'],
-                  ['lostFound', 'Lost & Found', 'Report or find lost items'],
-                  ['dashboard', 'Dashboard', 'Your own overview']
-                ].map(([icon, title, detail]) => (
+                {t.preview.items.map(([icon, title, detail]) => (
                   <div className="lp-preview-module" key={title}>
                     <span className="lp-preview-module-icon"><Icon name={icon as IconName} size={17} /></span>
                     <span><strong>{title}</strong><span>{detail}</span></span>
@@ -472,36 +441,41 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="lp-section">
+      <section className="lp-section" aria-labelledby="lp-open-title">
         <div className="lp-container">
           <div className="lp-section-head">
-            <span className="lp-section-kicker">Why CampusCare matters</span>
-            <h2>Student needs deserve one trusted place.</h2>
-            <p>Students do not always know where to ask, who can help, or how to express academic pressure. CampusCare brings support, skills, wellbeing, and campus needs into one clearer system.</p>
+            <span className="lp-section-kicker">{t.open.kicker}</span>
+            <h2 id="lp-open-title">{t.open.title}</h2>
+            <p>{t.open.text}</p>
           </div>
-          <div className="lp-problem-grid">
-            {problems.map((problem) => (
-              <article className="lp-card lp-problem-card" key={problem.title}>
-                <span className="lp-icon-box"><Icon name={problem.icon} /></span>
-                <div><h3>{problem.title}</h3><p>{problem.text}</p></div>
-              </article>
+          <div className="lp-open-grid">
+            {t.open.cards.map((card) => (
+              <Link className="lp-card lp-role-card lp-open-card" key={card.to} to={card.to}>
+                <div className="lp-role-top">
+                  <span className="lp-icon-box"><Icon name={card.icon as IconName} /></span>
+                  <span className="lp-module-badge">{t.open.badge}</span>
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+                <span className="lp-role-action">{card.action}<Icon name="arrow" size={17} /></span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="lp-section lp-module-section" id="modules">
+      <section className="lp-section lp-module-section" id="modules" aria-labelledby="lp-modules-title">
         <div className="lp-container">
           <div className="lp-section-head">
-            <span className="lp-section-kicker">Connected modules</span>
-            <h2>Everything students need to ask, connect, reflect, and participate.</h2>
-            <p>Each module solves a specific faculty need while contributing to one clear, role-aware workspace.</p>
+            <span className="lp-section-kicker">{t.modules.kicker}</span>
+            <h2 id="lp-modules-title">{t.modules.title}</h2>
+            <p>{t.modules.text}</p>
           </div>
           <div className="lp-module-grid">
-            {modules.map((module) => (
+            {t.modules.items.map((module) => (
               <article className="lp-card lp-module-card" key={module.title} style={{ '--accent': module.color } as CSSProperties}>
                 <div className="lp-module-top">
-                  <span className="lp-icon-box" style={{ color: module.color }}><Icon name={module.icon} /></span>
+                  <span className="lp-icon-box" style={{ color: module.color }}><Icon name={module.icon as IconName} /></span>
                   <span className="lp-module-badge">{module.badge}</span>
                 </div>
                 <h3>{module.title}</h3>
@@ -512,57 +486,29 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="lp-role-section" id="roles">
+      <section className="lp-role-section" id="roles" aria-labelledby="lp-roles-title">
         <div className="lp-container">
           <div className="lp-section-head">
-            <span className="lp-section-kicker">Role-aware experience</span>
-            <h2>One platform, three focused workspaces.</h2>
-            <p>CampusCare adapts its information, actions, and support view to the responsibilities of each role.</p>
+            <span className="lp-section-kicker">{t.roles.kicker}</span>
+            <h2 id="lp-roles-title">{t.roles.title}</h2>
+            <p>{t.roles.text}</p>
           </div>
           <div className="lp-role-grid">
             {roles.map((role) => (
-              <Link className={`lp-card lp-role-card ${role.className}`} key={role.title} to={role.to}>
+              <Link className={`lp-card lp-role-card ${role.className}`} key={role.to} to={role.to}>
                 <div className="lp-role-top">
                   <span className="lp-icon-box"><Icon name={role.icon} /></span>
-                  <span className="lp-module-badge">{role.badge}</span>
+                  <span className="lp-module-badge">{role.card.badge}</span>
                 </div>
-                <h3>{role.title}</h3>
-                <p>{role.text}</p>
+                <h3>{role.card.title}</h3>
+                <p>{role.card.description}</p>
                 <div className="lp-role-items">
-                  {role.items.map((item) => <span className="lp-role-item" key={item}><i />{item}</span>)}
+                  {role.card.features.map((item) => <span className="lp-role-item" key={item}><i />{item}</span>)}
                 </div>
-                {role.title === 'Admin' ? <p className="lp-admin-note">Admin accounts are created manually.</p> : null}
-                <span className="lp-role-action">{role.action}<Icon name="arrow" size={17} /></span>
+                {role.admin ? <p className="lp-admin-note">{t.roles.adminNote}</p> : null}
+                <span className="lp-role-action">{role.card.action}<Icon name="arrow" size={17} /></span>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="lp-section">
-        <div className="lp-container">
-          <div className="lp-process">
-            <div className="lp-section-head">
-              <span className="lp-section-kicker">How it works</span>
-              <h2>Start with your role. CampusCare adapts from there.</h2>
-              <p>A short entry path keeps every user focused on the tools and information relevant to their workspace.</p>
-            </div>
-            <div className="lp-process-grid">
-              {steps.map((step) => (
-                <article className="lp-process-step" key={step.number}>
-                  <span className="lp-process-icon"><Icon name={step.icon} size={19} /></span>
-                  <span className="lp-process-number">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-          <div className="lp-proof">
-            <div className="lp-proof-item"><strong>5</strong><span>focused support modules</span></div>
-            <div className="lp-proof-item"><strong>3</strong><span>role-aware workspaces</span></div>
-            <div className="lp-proof-item"><strong>1</strong><span>connected faculty platform</span></div>
-            <div className="lp-proof-item"><strong>Private</strong><span>anonymous support option</span></div>
           </div>
         </div>
       </section>
@@ -571,17 +517,17 @@ export default function LandingPage() {
         <div className="lp-container lp-final-card">
           <span className="lp-final-brand"><CampusCareLogoMark size={54} variant="dark" /></span>
           <div>
-            <h2>Ready to enter CampusCare?</h2>
-            <p>Choose your role and open a workspace built for support, guidance, wellbeing, skills, and campus reports.</p>
+            <h2>{t.final.title}</h2>
+            <p>{t.final.text}</p>
             <div className="lp-final-trust">
-              <span><Icon name="privacy" size={13} />Anonymous support</span>
-              <span><Icon name="workspace" size={13} />Role-aware workspaces</span>
-              <span><Icon name="connected" size={13} />Connected campus modules</span>
+              <span><Icon name="privacy" size={13} />{t.final.trust[0]}</span>
+              <span><Icon name="workspace" size={13} />{t.final.trust[1]}</span>
+              <span><Icon name="connected" size={13} />{t.final.trust[2]}</span>
             </div>
           </div>
           <div className="lp-final-actions">
-            <Link className="lp-btn lp-btn-primary" to="/start">Get Started <Icon name="arrow" size={17} /></Link>
-            <Link className="lp-btn lp-btn-on-dark" to="/login">Login</Link>
+            <Link className="lp-btn lp-btn-primary" to="/start">{t.start} <Icon name="arrow" size={17} /></Link>
+            <Link className="lp-btn lp-btn-on-dark" to="/login">{t.login}</Link>
           </div>
         </div>
       </section>
@@ -592,36 +538,34 @@ export default function LandingPage() {
             <div>
               <Link className="lp-brand" to="/">
                 <CampusCareLogoMark size={42} variant="dark" />
-                <span><strong>CampusCare</strong><span>Student support platform</span></span>
+                <span><strong>CampusCare</strong><span>{t.tagline}</span></span>
               </Link>
-              <p className="lp-footer-copy">Student support platform for academic help, skills, wellbeing, and campus reports.</p>
-              <span className="lp-footer-note"><i />Admin accounts are created manually.</span>
+              <p className="lp-footer-copy">{t.footer.copy}</p>
+              <span className="lp-footer-note"><i />{t.footer.adminNote}</span>
             </div>
             <div>
-              <h3>Platform</h3>
-              <a className="lp-footer-link" href="#modules">Modules</a>
-              <a className="lp-footer-link" href="#roles">Roles</a>
-              <Link className="lp-footer-link" to="/start">Get Started</Link>
+              <h3>{t.footer.open}</h3>
+              <Link className="lp-footer-link" to="/njoftimet">{sq.nav.announcements}</Link>
+              <Link className="lp-footer-link" to="/pyet">{sq.nav.askCampusCare}</Link>
+              <Link className="lp-footer-link" to="/muzeu">Muzeu i FIMK-së</Link>
             </div>
             <div>
-              <h3>Access</h3>
-              <Link className="lp-footer-link" to="/login">Login</Link>
-              <Link className="lp-footer-link" to="/register?role=student">Student workspace</Link>
-              <Link className="lp-footer-link" to="/register?role=mentor">Mentor workspace</Link>
-              <Link className="lp-footer-link" to="/login?role=admin">Admin access</Link>
+              <h3>{t.footer.access}</h3>
+              <Link className="lp-footer-link" to="/login">{t.login}</Link>
+              <Link className="lp-footer-link" to="/register?role=student">{t.footer.student}</Link>
+              <Link className="lp-footer-link" to="/register?role=mentor">{t.footer.mentor}</Link>
+              <Link className="lp-footer-link" to="/login?role=admin">{t.footer.admin}</Link>
             </div>
             <div>
-              <h3>Modules</h3>
-              <a className="lp-footer-link" href="#modules">Silent Help</a>
-              <a className="lp-footer-link" href="#modules">SkillMap</a>
-              <a className="lp-footer-link" href="#modules">ExamStress</a>
-              <a className="lp-footer-link" href="#modules">MoodCampus</a>
-              <a className="lp-footer-link" href="#modules">Lost & Found</a>
+              <h3>{t.nav.modules}</h3>
+              {t.modules.items.slice(0, 5).map((module) => (
+                <a className="lp-footer-link" href="#modules" key={module.title}>{module.title}</a>
+              ))}
             </div>
           </div>
           <div className="lp-footer-bottom">
-            <span>Built for university support workflows.</span>
-            <span>University "Isa Boletini" - Faculty of Computer Science and Engineering</span>
+            <span>{t.footer.bottomLeft}</span>
+            <span>{t.footer.bottomRight}</span>
           </div>
         </div>
       </footer>
