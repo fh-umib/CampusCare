@@ -37,7 +37,7 @@ CROSS JOIN (
     ('help_request', 'Open requests need review', 'Review the Silent Help queue for open student requests.', '/silent-help'),
     ('lost_found', 'Lost & Found reports updated', 'Campus item reports are available for status review.', '/lost-found')
 ) AS sample(type, title, message, link)
-WHERE u.email = 'fluturahysenni@gmail.com'
+WHERE u.role = 'admin'
   AND NOT EXISTS (
     SELECT 1
     FROM notifications existing

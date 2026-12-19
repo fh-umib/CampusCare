@@ -58,11 +58,9 @@ Local demo accounts:
 | --- | --- |
 | Student | `student@campuscare.local` |
 | Mentor | `mentor@campuscare.local` |
-| Admin | `fluturahysenni@gmail.com` |
+| Admin | `admin@campuscare.local` |
 
-The default local demo password is `12345678`. It is hashed with bcrypt before database insertion and must not be used in production.
-
-Override the local demo password when needed:
+There is no demo password in the code. Choose one and pass it as `DEMO_SEED_PASSWORD` (at least 8 characters). It is hashed with bcrypt before it reaches the database. To log in as the demo admin locally, also set `ADMIN_EMAIL=admin@campuscare.local` in `backend/.env`.
 
 ```bash
 DEMO_SEED_PASSWORD=your_local_demo_password npm run seed
@@ -85,14 +83,21 @@ After deployment, run these commands in the Render shell or as a one-time job fr
 
 ```bash
 npm run migrate
-npm run seed
 ```
+
+The admin account, once:
+
+```bash
+ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run seed:admin
+```
+
+Set the same `ADMIN_EMAIL` in Render's environment variables. **Without it nobody can open the admin workspace.** `ADMIN_PASSWORD` needs at least 12 characters and is never stored anywhere but as a bcrypt hash. Running `seed:admin` again sets a new password for the same account.
 
 If the Render service is configured from the repository root instead of the `backend` folder, use:
 
 ```bash
 npm run migrate --workspace backend
-npm run seed --workspace backend
+npm run seed:admin --workspace backend
 ```
 
 Then verify:
@@ -108,7 +113,7 @@ If health is connected but login returns `503`, the deployed database usually ha
 To reset the deployed Neon database back to only the approved Admin, demo Student, and demo Mentor accounts, run this from the Render shell after the latest backend deployment:
 
 ```bash
-npm run cleanup:demo-users
+ADMIN_EMAIL=... DEMO_SEED_PASSWORD=... npm run cleanup:demo-users
 ```
 
 If Render is configured from the repository root instead of the `backend` folder, use:
@@ -119,8 +124,8 @@ npm run cleanup:demo-users --workspace backend
 
 This command keeps only:
 
-- `fluturahysenni@gmail.com` as `admin`
+- the `ADMIN_EMAIL` account as `admin` (it must already exist as an admin, otherwise nothing is deleted)
 - `student@campuscare.local` as `student`
 - `mentor@campuscare.local` as `mentor`
 
-It hashes the required demo passwords with bcrypt and removes related rows for deleted temporary users. It does not drop tables or print database credentials.
+It never changes the admin's password. It sets the two demo passwords from `DEMO_SEED_PASSWORD` and removes related rows for deleted temporary users. It does not drop tables or print database credentials.

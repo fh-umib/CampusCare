@@ -1,8 +1,10 @@
 import type { PoolClient } from 'pg';
 import { pool } from '../config/database.js';
 import { passwordUtils } from '../utils/password.js';
+import { DEMO_ADMIN_EMAIL, requireSecret } from './seedAccounts.js';
 
-const demoPassword = process.env.DEMO_SEED_PASSWORD ?? '12345678';
+// Local demo data. The demo password comes from DEMO_SEED_PASSWORD; there is no default in the code.
+// The demo admin is a made-up address. To log in as it locally, set ADMIN_EMAIL=admin@campuscare.local.
 
 const demoUsers = [
   {
@@ -16,8 +18,8 @@ const demoUsers = [
     role: 'mentor'
   },
   {
-    fullName: 'Flutura Hyseni',
-    email: 'fluturahysenni@gmail.com',
+    fullName: 'CampusCare Admin',
+    email: DEMO_ADMIN_EMAIL,
     role: 'admin'
   }
 ] as const;
@@ -50,6 +52,7 @@ async function seedDemoData() {
   if (!process.env.DATABASE_URL) {
     throw new Error('DATABASE_URL is required to seed demo data.');
   }
+  const demoPassword = requireSecret('DEMO_SEED_PASSWORD', 8);
 
   const client = await pool.connect();
 
@@ -238,7 +241,7 @@ async function seedDemoData() {
 
     await client.query('COMMIT');
     console.log('CampusCare demo data seeded successfully.');
-    console.log('Demo users: student@campuscare.local, mentor@campuscare.local, fluturahysenni@gmail.com');
+    console.log(`Demo users: ${demoUsers.map((user) => user.email).join(', ')}`);
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;

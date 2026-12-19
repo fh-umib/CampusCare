@@ -1,6 +1,6 @@
 -- CampusCare demo seed data.
--- Student and mentor demo password: CampusCare123
--- Approved admin login: fluturahysenni@gmail.com / 12345678
+-- Local demo data only. Not run by migrate.ts. Use npm run seed instead.
+-- Demo admin: admin@campuscare.local. Local only. The real admin comes from ADMIN_EMAIL and npm run seed:admin.
 -- Password hash generated with bcrypt. Do not use these credentials in production.
 -- For real usage, users should preferably be created through POST /api/auth/register.
 
@@ -8,7 +8,7 @@ INSERT INTO users (id, full_name, email, password_hash, role)
 VALUES
   (
     '11111111-1111-1111-1111-111111111111',
-    'Flutura Hyseni',
+    'Demo Student',
     'flutura.student@campuscare.test',
     '$2b$10$1kbPa8ZqxXAvmNzMk/Lqy.IK/6JRorckUqFn8SdsqxqbX6PXLqSG6',
     'student'
@@ -22,8 +22,8 @@ VALUES
   ),
   (
     '33333333-3333-3333-3333-333333333333',
-    'Flutura Hyseni',
-    'fluturahysenni@gmail.com',
+    'CampusCare Admin',
+    'admin@campuscare.local',
     '$2b$12$druNJ6xhQ2qon.0qQIcZVu5crQWtElVU3t/wuNxXxcDidJZkU5Ldy',
     'admin'
   )
@@ -120,7 +120,7 @@ VALUES
     TRUE
   ),
   (
-    (SELECT id FROM users WHERE email = 'fluturahysenni@gmail.com'),
+    (SELECT id FROM users WHERE email = 'admin@campuscare.local'),
     NULL,
     NULL,
     NULL,
@@ -365,7 +365,7 @@ VALUES
   ),
   (
     '99999999-0000-0000-0000-000000000005',
-    (SELECT id FROM users WHERE email = 'fluturahysenni@gmail.com'),
+    (SELECT id FROM users WHERE email = 'admin@campuscare.local'),
     'Water Bottle',
     'Reusable water bottle found near classroom 104.',
     'Classroom 104',
