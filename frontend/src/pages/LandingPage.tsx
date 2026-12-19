@@ -270,6 +270,8 @@ export default function LandingPage() {
         .ln-module h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
         .ln-module p { margin: .25rem 0 0; color: var(--ln-muted); }
         .ln-role ul { display: grid; gap: .35rem; margin: .3rem 0 0; padding: 0 0 0 1.1rem; color: var(--ln-muted); }
+        .ln-role li { list-style: disc; }
+        .ln-role li::marker { color: var(--ln-green); }
         .ln-role-note { color: var(--ln-muted); font-size: .9rem; }
 
         .ln-final { padding: 0 0 4rem; }
