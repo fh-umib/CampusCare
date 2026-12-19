@@ -140,6 +140,10 @@ export const sq = {
     start: 'Fillo',
     login: 'Hyr',
     trust: ['Tri faqe hapen pa llogari', 'Ndihmë anonime', 'Burime zyrtare'],
+    campus: {
+      alt: 'Kampusi i Universitetit “Isa Boletini” në Mitrovicë, i ndërtuar në 3D nga ekipi ynë',
+      caption: 'Kampusi i UMIB-së, i ndërtuar në 3D. Kliko dhe hyr në muzeun e FIMK-së.'
+    },
     preview: {
       title: 'CampusCare',
       subtitle: 'Hapësira e studentit',
@@ -154,7 +158,7 @@ export const sq = {
     },
     open: {
       kicker: 'Pa llogari',
-      title: 'Fillo nga këtu. Këto tri hapen pa llogari.',
+      title: 'Fillo nga këtu, pa llogari.',
       text: 'Nuk të duhet regjistrim për t\'i parë njoftimet, për të pyetur ose për të hyrë në muze.',
       badge: 'Pa llogari',
       cards: [
