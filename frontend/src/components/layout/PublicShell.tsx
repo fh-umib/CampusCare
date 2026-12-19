@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { CampusCareLogoMark } from '../brand/CampusCareLogoMark';
 import { useAuth } from '../../context/AuthContext';
+import { ReadableToggle } from '../theme/ReadableToggle';
+import { ThemeToggle } from '../theme/ThemeToggle';
 
 /**
  * Frame for the public Albanian pages (Njoftimet, Pyet). Open without an account,
@@ -16,6 +18,12 @@ export function PublicShell({ children }: { children: ReactNode }) {
 
   return (
     <div lang="sq" className="min-h-screen bg-[var(--cc-bg)] text-[var(--cc-text)]">
+      <a
+        href="#cc-public-main"
+        className="absolute left-[-999px] top-2 z-50 rounded-lg bg-[var(--cc-surface)] px-3 py-2 font-bold focus:left-2"
+      >
+        Kalo te përmbajtja
+      </a>
       <header className="border-b border-[var(--cc-border)] bg-[var(--cc-surface)]">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-2">
           <Link to="/" className="flex min-h-[44px] items-center gap-2 font-extrabold">
@@ -29,6 +37,9 @@ export function PublicShell({ children }: { children: ReactNode }) {
             <NavLink to="/pyet" className={link}>
               Pyet
             </NavLink>
+            <NavLink to="/muzeu" className={link}>
+              Muzeu
+            </NavLink>
             {isAuthenticated ? (
               <NavLink to="/dashboard" className={link}>
                 Paneli
@@ -39,9 +50,13 @@ export function PublicShell({ children }: { children: ReactNode }) {
               </NavLink>
             )}
           </nav>
+          <div className="flex gap-2">
+            <ReadableToggle />
+            <ThemeToggle />
+          </div>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-6">{children}</main>
+      <main id="cc-public-main" tabIndex={-1} className="mx-auto max-w-3xl px-4 pb-16 pt-6">{children}</main>
     </div>
   );
 }

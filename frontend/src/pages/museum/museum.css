@@ -36,7 +36,7 @@
 }
 
 .mz-page a { color: inherit; }
-.mz-page a:focus-visible,
+.mz-page :is(a, button):focus-visible { outline: 3px solid var(--mz-green); outline-offset: 3px; }
 
 .mz-skip {
   position: absolute;
@@ -331,3 +331,7 @@
   .mz-page:has(.mz-campus-home) .mz-header-nav { gap: 1rem; font-size: .78rem; }
   .mz-campus-home .mz-skip-3d { font-size: .74rem; }
 }
+
+/* #65: the readable-mode button, sized for the museum header. */
+.mz-header-nav { align-items: center; }
+.mz-header-nav .mz-readable { width: 36px; height: 36px; border-color: var(--mz-line); color: var(--mz-ink); background: var(--mz-surface); box-shadow: none; }
