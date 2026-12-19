@@ -354,6 +354,11 @@
 .mz-exhibits { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .mz-exhibit { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--mz-line); border-radius: 14px; background: var(--mz-surface); }
 .mz-exhibit-art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.mz-exhibit-photo { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--mz-green-soft); }
+.mz-exhibit-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mz-exhibit-photo figcaption { position: absolute; right: 0.5rem; bottom: 0.5rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgb(0 0 0 / 0.62); font-size: 0.75rem; }
+.mz-exhibit-photo figcaption a { color: #fff; text-decoration: none; }
+.mz-exhibit-photo figcaption a:hover, .mz-exhibit-photo figcaption a:focus-visible { text-decoration: underline; }
 .mz-art-bg { fill: var(--mz-green-soft); }
 .mz-art-soft { fill: var(--mz-surface); opacity: 0.55; }
 .mz-art-ink { fill: none; stroke: var(--mz-green); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
@@ -380,5 +385,6 @@
 /* A year with one exhibit: drawing beside the text, so it does not stretch across the page. */
 @media (min-width: 720px) {
   .mz-exhibits > .mz-exhibit:only-child { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); max-width: 860px; }
-  .mz-exhibits > .mz-exhibit:only-child .mz-exhibit-art { height: 100%; min-height: 220px; object-fit: cover; }
+  .mz-exhibits > .mz-exhibit:only-child .mz-exhibit-art,
+  .mz-exhibits > .mz-exhibit:only-child .mz-exhibit-photo { height: 100%; min-height: 220px; aspect-ratio: auto; object-fit: cover; }
 }

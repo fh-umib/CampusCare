@@ -356,7 +356,7 @@ function MuseumFooter() {
           Prototip (M0) i ekipit CampusCare për UPSHIFT Mitrovica 2026. Arritjet merren nga lajmet publike në umib.net,
           me link te burimi dhe me përmbledhjen tonë.
         </p>
-        <p>Emrat dhe fotot e njerëzve shtohen vetëm me pëlqimin e tyre. Muzeu nuk tregon asnjë të dhënë private nga CampusCare.</p>
+        <p>Fotot e arritjeve vijnë nga lajmet publike, me burimin poshtë secilës. Emrat e njerëzve nuk i shkruajmë. Muzeu nuk tregon asnjë të dhënë private nga CampusCare.</p>
         <p>
           {PROTOTYPE_NOTICE} Diçka duhet hequr? Na shkruaj te{' '}
           <a href={REMOVAL_REQUEST.url('kërkesë')} target="_blank" rel="noreferrer">

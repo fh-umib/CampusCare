@@ -2,7 +2,9 @@
 // Rules (Genti/MEGA-PLANI.md, section 7):
 // - Every achievement has a public source. We show the source's headline facts in our own short words and link to it.
 // - No personal names until the people give consent. The source page may name them; we do not copy names here.
-// - No photos from umib.net or the faculty archive until we have written permission.
+// - Photos: one per achievement, from the same public news article that is its source (Genti, #74).
+//   Shown straight from umib.net (not copied into this repo), with "Foto: umib.net" and a link under it.
+//   Alt texts describe the scene without names. "Hiqe këtë" stays on every exhibit.
 // - Nothing from CampusCare's private data (stress, mood, Silent Help, chats) ever appears in the museum.
 
 export type MuseumAchievement = {
@@ -14,8 +16,10 @@ export type MuseumAchievement = {
   result: string;
   /** One sentence for the exhibit card. The full summary opens on click. */
   lead: string;
-  /** Which simple drawing stands in until we have a photo or drawing with consent. */
+  /** Simple drawing, shown only if the photo cannot load. */
   art: 'shield' | 'water' | 'ai' | 'health' | 'lock';
+  /** Photo from the source article itself, loaded from umib.net. */
+  photo: { url: string; alt: string; position?: string };
   summary: string;
   tags: string[];
   sourceUrl: string;
@@ -52,6 +56,7 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     result: 'Vendi i parë',
     lead: 'Një aplikacion që duket si kalkulator, por fsheh udhëzime dhe mbështetje për gratë dhe vajzat.',
     art: 'shield',
+    photo: { url: 'https://umib.net/wp-content/uploads/2026/12/1796057388523.jpeg', alt: 'Posteri zyrtar i SheSafe Online Hackathon, me pjesëmarrësit në një takim online', position: 'center 12%' },
     summary:
       'Një ekip studentesh të FIMK-së fitoi me SHEild: një prototip që duket si kalkulator, por që në një menu të fshehur u jep grave dhe vajzave udhëzime dhe mënyrë për të kërkuar mbështetje pa rënë në sy. Në finale ishin 18 projekte nga gjashtë vende të Ballkanit Perëndimor.',
     tags: ['Siguria', 'Mirëqenia', 'Rajonale'],
@@ -67,6 +72,7 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     result: 'Vendi i dytë',
     lead: 'Zgjidhje me të dhëna për ta ulur ujin e pafaturuar në Mitrovicë.',
     art: 'water',
+    photo: { url: 'https://umib.net/wp-content/uploads/2026/11/kru-hackathon-1.jpeg', alt: 'Ekipi i FIMK-së prezanton projektin e vet në ekran gjatë hackathonit të KRU “Mitrovica”' },
     summary:
       'Studentë të vitit të parë të Shkencave Kompjuterike dhe Inxhinierisë, në një ekip me studentë nga universitete të tjera, propozuan zgjidhje të bazuara në të dhëna për ta ulur ujin e pafaturuar, sfida që e vendosi kompania e ujësjellësit.',
     tags: ['Komuniteti', 'Të dhënat', 'Mitrovicë'],
@@ -81,6 +87,7 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     result: 'Vendi i dytë dhe i tretë',
     lead: 'Dy ekipe, dy vende në podium, në kategorinë “AI for Business”.',
     art: 'ai',
+    photo: { url: 'https://umib.net/wp-content/uploads/2026/10/G3-6141-scaled.jpg', alt: 'Ndarja e certifikatave në skenë në Kosovo AI Hackathon' },
     summary:
       'Dy ekipe të FIMK-së zunë vendin e dytë dhe të tretë në kategorinë “AI for Business”. Për tri ditë ndërtuan prototipe me inteligjencë artificiale për probleme reale.',
     tags: ['AI', 'Kombëtare'],
@@ -95,6 +102,7 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     result: 'Çmimi “Best Business Idea”',
     lead: 'Ideja e një roboti humanoid si asistent digjital për shëndetin.',
     art: 'health',
+    photo: { url: 'https://umib.net/wp-content/uploads/2025/04/FIMK.jpeg', alt: 'Tre studentët e FIMK-së të ulur pranë robotit humanoid në Prishtina Innovate Healthcare Hackathon' },
     summary:
       'Tre studentë të Shkencave Kompjuterike dhe Inxhinierisë u shpërblyen për idenë e një roboti humanoid si asistent digjital për shëndetin.',
     tags: ['Shëndeti', 'Robotika'],
@@ -109,6 +117,7 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     result: 'Vendi i parë',
     lead: 'Fitorja në garën kombëtare për siguri kibernetike.',
     art: 'lock',
+    photo: { url: 'https://umib.net/wp-content/uploads/2021/06/Foto-fimk.jpg', alt: 'Studentët fitues me çmimet e tyre në ceremoninë e Kosovo Cyber Challenge', position: 'center 40%' },
     summary:
       'Studentë të Informatikës Inxhinierike fituan garën kombëtare për siguri kibernetike. Sipas lajmit, pak ditë më herët kishin fituar edhe një garë “Capture the Flag”.',
     tags: ['Siguria kibernetike', 'Kombëtare'],

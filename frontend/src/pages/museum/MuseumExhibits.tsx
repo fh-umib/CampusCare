@@ -1,12 +1,13 @@
+import { useState } from 'react';
 import { ACHIEVEMENTS, REMOVAL_REQUEST, type MuseumAchievement } from './museumContent';
 
 /**
  * The wall of achievements as a walk through the years (#67): 2021 → 2025 → 2026.
- * Each exhibit: a large drawing, the year, the title and one sentence. The full text opens
+ * Each exhibit: a photo from the source article, the title and one sentence. The full text opens
  * on click. Source and "Hiqe këtë" stay on every exhibit, smaller.
  *
- * The drawings are ours (simple shapes, no photos), so no permission is needed. When Anila's
- * and Greza's drawings or our own photos with consent arrive, they replace these.
+ * Photos load straight from umib.net (#74). If one cannot load, our simple drawing shows instead,
+ * so the wall never has an empty frame.
  */
 
 const ART_LABEL: Record<MuseumAchievement['art'], string> = {
@@ -68,10 +69,34 @@ function formatDate(iso: string) {
   return `${day}.${month}.${year}`;
 }
 
+function ExhibitPhoto({ item }: { item: MuseumAchievement }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <ExhibitArt art={item.art} />;
+  return (
+    <figure className="mz-exhibit-photo">
+      <img
+        src={item.photo.url}
+        alt={item.photo.alt}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        style={item.photo.position ? { objectPosition: item.photo.position } : undefined}
+        onError={() => setFailed(true)}
+      />
+      <figcaption>
+        <a href={item.sourceUrl} target="_blank" rel="noreferrer">
+          Foto: {item.sourceName}
+          <span className="mz-visually-hidden"> (hapet në dritare të re)</span>
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Exhibit({ item }: { item: MuseumAchievement }) {
   return (
     <li className="mz-exhibit">
-      <ExhibitArt art={item.art} />
+      <ExhibitPhoto item={item} />
       <div className="mz-exhibit-body">
         <h4>{item.title}</h4>
         <p className="mz-result">{item.result}</p>
@@ -118,7 +143,7 @@ export function AchievementTimeline() {
         ))}
       </ol>
       <p className="mz-muted mz-wall-note">
-        Vizatimet janë tonat dhe zënë vendin e fotove derisa t'i kemi fotot me pëlqimin e njerëzve. Emrat i shtojmë vetëm me pëlqim.
+        Çdo foto vjen nga i njëjti lajm që është burimi i arritjes, dhe poshtë saj është linku. Emrat e njerëzve nuk i shkruajmë.
         Je pjesë e njërës prej arritjeve dhe do që ta heqim? Kliko “Hiqe këtë”. E heqim brenda {REMOVAL_REQUEST.hours} orësh.
       </p>
     </section>
