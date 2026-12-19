@@ -70,14 +70,13 @@
   box-shadow: inset 0 0 0 3px var(--mz-surface);
   border-radius: inherit;
 }
-.mz3d-status, .mz3d-marker, .mz3d-skip, .mz3d-back, .mz3d-watch {
+.mz3d-status, .mz3d-marker, .mz3d-skip, .mz3d-back {
   position: absolute;
   z-index: 1;
   box-shadow: 0 3px 14px #0d192b33;
 }
 .mz3d-skip, .mz3d-status { bottom: 1rem; right: 1rem; }
 .mz3d-back { left: 1rem; top: 1rem; }
-.mz3d-watch { right: 1rem; top: 1rem; }
 .mz3d-stage .mz3d-status { font-size: .84rem; cursor: default; }
 .mz3d-stage .mz3d-marker {
   border-radius: 2rem;
@@ -165,8 +164,7 @@
     font-size: .85rem;
   }
   .mz3d-back { top: .5rem; left: .5rem; right: auto; bottom: auto; }
-  .mz3d-watch { top: .5rem; right: .5rem; }
-  .mz3d-stage .mz3d-back, .mz3d-stage .mz3d-watch { padding: .42rem .65rem; font-size: .82rem; }
+  .mz3d-stage .mz3d-back { padding: .42rem .65rem; font-size: .82rem; }
   .mz3d-stage .mz3d-marker { font-size: .78rem; padding: .36rem .66rem; }
   .mz3d-campus[data-step="film"] .mz3d-stage,
   .mz3d-campus[data-step="choice"] .mz3d-stage { flex: none; height: min(56.25cqw, calc(100% - 116px)); }
@@ -174,8 +172,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .mz3d-playing { transition: none; }
-}
-@media (max-width: 350px) {
-  .mz3d-back span, .mz3d-watch span { display: none; }
-  .mz3d-stage .mz3d-back, .mz3d-stage .mz3d-watch { padding-inline: .5rem; font-size: .78rem; }
 }

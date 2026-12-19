@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import type { CampusController } from './campusScene';
 import './campus3d.css';
 
@@ -75,10 +74,10 @@ export default function Campus3D({ onOpenFimk, onOpenEkonomik, onFail }: Campus3
     if (mode.current !== 'campus') return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     scene.current?.depart(!reduced);
-    // With reduced motion the film never starts by itself. "Shiko videon" plays it on request.
-    if (reduced) enter('choice');
-    else play();
-  }, [enter, play]);
+    // Pressing FIMK always plays the film, also with reduced motion: the visitor asked for it,
+    // and "Kalo videon" skips it. Only the glide of the camera is left out.
+    play();
+  }, [play]);
 
   useEffect(() => {
     const surface = canvas.current, label = marker.current, clip = video.current;
@@ -93,19 +92,13 @@ export default function Campus3D({ onOpenFimk, onOpenEkonomik, onFail }: Campus3
       onFail(reason);
     };
     const timer = window.setTimeout(() => fail('timeout'), 20000);
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    function preference() {
-      if (motion.matches) choose();
-      else setFilmUrl(filmSource());
-    }
-    motion.addEventListener('change', preference);
     import('./campusScene').then(({ createCampus }) => {
       if (!active || failed.current) return;
       scene.current = createCampus(surface, label, {
         progress: setProgress,
         ready() {
           clearTimeout(timer);
-          if (!motion.matches) setFilmUrl(filmSource());
+          setFilmUrl(filmSource());
           enter('campus');
         },
         rotating: setRotating, open: start, fail,
@@ -116,13 +109,12 @@ export default function Campus3D({ onOpenFimk, onOpenEkonomik, onFail }: Campus3
       clearTimeout(timer);
       clearTimeout(timeout.current);
       mode.current = 'loading';
-      motion.removeEventListener('change', preference);
       scene.current?.dispose();
       scene.current = null;
       clip.pause();
       if (clip.hasAttribute('src')) { clip.removeAttribute('src'); clip.load(); }
     };
-  }, [onFail, choose, enter, start]);
+  }, [onFail, enter, start]);
 
   useEffect(() => {
     if (stage === 'campus' && returning.current) {
@@ -134,11 +126,6 @@ export default function Campus3D({ onOpenFimk, onOpenEkonomik, onFail }: Campus3
     if (stage === 'film') skip.current?.focus({ preventScroll: true });
   }, [stage]);
 
-  function watch() {
-    // The film is not loaded yet with reduced motion. Set its address before play(), within the same tap.
-    if (!filmUrl) flushSync(() => setFilmUrl(filmSource()));
-    play();
-  }
   function back() {
     returning.current = true;
     enter('campus');
@@ -171,9 +158,6 @@ export default function Campus3D({ onOpenFimk, onOpenEkonomik, onFail }: Campus3
 
         {choice && <button type="button" className="mz3d-back" onClick={back}>
           <span aria-hidden="true">←</span> Kthehu te kampusi
-        </button>}
-        {choice && <button type="button" className="mz3d-watch" onClick={watch}>
-          <span aria-hidden="true">▷</span> Shiko videon
         </button>}
       </div>
       {film && <div className="mz3d-film-tools">
