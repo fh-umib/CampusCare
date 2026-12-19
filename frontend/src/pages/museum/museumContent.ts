@@ -3,7 +3,7 @@
 // - Every achievement has a public source. We show the source's headline facts in our own short words and link to it.
 // - No personal names until the people give consent. The source page may name them; we do not copy names here.
 // - Photos: one per achievement, from the same public article or post that is its source (Genti, #74).
-//   Shown straight from the source site (not copied into this repo), with "Foto: <source>" and a link under it.
+//   Shown straight from the source site, with "Foto: <source>" and a link under it. BlockJump is a local copy, because LinkedIn blocks the photo on other sites.
 //   Alt texts describe the scene without names. "Hiqe këtë" stays on every exhibit.
 // - Nothing from CampusCare's private data (stress, mood, Silent Help, chats) ever appears in the museum.
 
@@ -56,7 +56,7 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     result: 'Vendi i parë, sfida e Compellio-s',
     lead: 'Diplomark: diplomat kontrollohen në blockchain me një skanim të kodit QR.',
     art: 'lock',
-    photo: { url: 'https://media.licdn.com/dms/image/v2/D4D22AQGp89Ed2LucVg/feedshare-image-high-res/B4DaKPUkPWJYAY-/0/1797700863727?e=2147483647&v=beta&t=zPA4nBLHVbA3pxtyPFq2YiFUZaLzILyQNNax1EXTR_k', alt: 'Ekipi fitues në skenën e BlockJump Open Innovation Challenges', position: 'center 45%' },
+    photo: { url: '/media/blockjump-2026.webp', alt: 'Ekipi fitues në skenën e BlockJump Open Innovation Challenges', position: 'center 45%' },
     summary:
       'Në Kosovë diplomat e falsifikuara janë problem real, dhe punëdhënësi s\'ka mënyrë të shpejtë t\'i kontrollojë. Ekipi ndërtoi Diplomark: shkolla e lëshon certifikatën dhe ajo regjistrohet në blockchain. Kushdo e skanon kodin QR, dhe shfletuesi e krahason PDF-në me regjistrin. Nëse ndryshon qoftë një bajt, sistemi e tregon menjëherë. Certifikatat e anuluara shfaqen si të anuluara, dhe punëdhënësi mund të kontrollojë shumë diploma njëherësh nga një skedar Excel.',
     tags: ['Blockchain', 'Diplomat', 'Kombëtare'],

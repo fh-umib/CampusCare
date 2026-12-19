@@ -254,8 +254,7 @@ export default function Campus3D({ onOpenFimk, onOpenEkonomik, onFail }: Campus3
         Kalo videon <span aria-hidden="true">→</span>
       </button>}
       <small className="mz3d-credit">
-        <span>Model i thjeshtuar. Të dhënat e hartës: </span>
-        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
       </small>
       {choice && <div className="mz3d-choices" role="group" aria-label="Zgjidh fakultetin">
         <button type="button" ref={first} className="mz3d-primary" onClick={onOpenFimk}>
