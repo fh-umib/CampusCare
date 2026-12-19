@@ -117,7 +117,7 @@ export const ACHIEVEMENTS: MuseumAchievement[] = [
     result: 'Vendi i dytë dhe i tretë',
     lead: 'Dy ekipe, dy vende në podium, në kategorinë “AI for Business”.',
     art: 'ai',
-    photo: { url: 'https://umib.net/wp-content/uploads/2026/10/G3-6141-scaled.jpg', alt: 'Ndarja e certifikatave në skenë në Kosovo AI Hackathon' },
+    photo: { url: 'https://umib.net/wp-content/uploads/2026/10/G3-6083-scaled.jpg', alt: 'Ekipet fituese dhe organizatorët në një foto të përbashkët në Kosovo AI Hackathon', position: 'center 55%' },
     summary:
       'Dy ekipe të FIMK-së zunë vendin e dytë dhe të tretë në kategorinë “AI for Business”. Për tri ditë ndërtuan prototipe me inteligjencë artificiale për probleme reale.',
     tags: ['AI', 'Kombëtare'],
