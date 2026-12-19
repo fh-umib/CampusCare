@@ -6,11 +6,10 @@ type Events = {
   progress: (percent: number) => void;
   ready: () => void;
   open: () => void;
-  rotating: (on: boolean) => void;
   fail: (reason: 'no-webgl' | 'load-error') => void;
 };
 export type CampusController = {
-  rotate: (on: boolean) => void;
+  stop: () => void;
   hover: (on: boolean) => void;
   depart: (animate: boolean) => void;
   restore: () => void;
@@ -179,18 +178,16 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
   let frame = 0, previous = 0, launch = 0;
   let running = !motion.matches, onscreen = false, ready = false;
   let leaving = false, hot = false, dirty = true;
-  let width = 0, height = 0;
+  let width = 0, height = 0, portrait = 0;
 
   function requestDraw() {
     if (!frame && faculty && onscreen && !signal.aborted && !document.hidden && (!leaving || launch)) {
       frame = requestAnimationFrame(draw);
     }
   }
-  function rotate(on: boolean) {
-    running = on;
+  function stop() {
+    running = false;
     previous = 0;
-    events.rotating(on);
-    requestDraw();
   }
   function hover(on: boolean) {
     if (on === hot || leaving) return;
@@ -204,10 +201,16 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, width < 640 ? 1.5 : 2));
+    const cap = Math.sqrt(2_400_000 / (width * height));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, Math.min(width, height) < 640 ? 1.5 : 2, cap));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.fov = radToDeg(2 * Math.atan(Math.tan(degToRad(19.5)) * (16/9) / camera.aspect));
+    portrait = 1 - T.MathUtils.smoothstep(camera.aspect, .55, 1.25);
+    center.copy(local(-4 + 49*portrait, -16, 4 + 4*portrait));
+    // Preserve the west-facing framing on wide displays. In portrait keep
+    // the faculty at the centre of rotation with enough room for both wings.
+    const span = T.MathUtils.lerp(Math.tan(degToRad(19.5)) * (16/9), .366, portrait);
+    camera.fov = radToDeg(2 * Math.atan(span / camera.aspect));
     camera.updateProjectionMatrix();
     dirty = true;
     requestDraw();
@@ -225,23 +228,22 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
     const t = launch ? clamp((now - launch) / 1000, 0, 1) : 0;
     const ease = t*t*(3-2*t);
     const a = angle + ease * Math.atan2(Math.sin(1.46-angle), Math.cos(1.46-angle));
-    const b = T.MathUtils.lerp(tilt, .64, ease);
+    const b = T.MathUtils.lerp(tilt + portrait * .15, .64, ease);
     const r = T.MathUtils.lerp(radius, 76, ease);
     target.copy(center).lerp(gate, ease);
-    camera.position.copy(local(-4+r*Math.sin(a)*Math.cos(b), -16-r*Math.cos(a)*Math.cos(b), 4+r*Math.sin(b)));
-    camera.position.sub(center).add(target);
+    camera.position.copy(local(r*Math.sin(a)*Math.cos(b), -r*Math.cos(a)*Math.cos(b), r*Math.sin(b)));
+    camera.position.sub(local(0, 0, 0)).add(target);
     camera.lookAt(target);
     try { renderer.render(scene, camera); }
     catch { events.fail('load-error'); return; }
     dirty = false;
     if (t >= 1) launch = 0;
     projection.copy(labelPoint).project(camera);
-    marker.style.left = clamp((projection.x + 1)*width/2, 48, width-48) + 'px';
-    marker.style.top = clamp((1-projection.y)*height/2 - 9, 51, height-12) + 'px';
+    marker.style.left = clamp((projection.x + 1)*width/2, 65, width-65) + 'px';
+    marker.style.top = clamp((1-projection.y)*height/2 - 16, height < 500 ? 107 : 160, height-72) + 'px';
     if (!ready) {
       ready = true;
       events.ready();
-      events.rotating(running);
     }
     if ((running && !hot) || launch) requestDraw();
   }
@@ -261,7 +263,7 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
   }
   function move(dx: number, dy: number, zoom = 1) {
     if (leaving || !ready) return;
-    if (running) rotate(false);
+    if (running) stop();
     hover(false);
     angle -= dx * .007;
     radius = clamp(radius * zoom, 154, 375);
@@ -269,6 +271,12 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
     dirty = true;
     requestDraw();
   }
+  window.addEventListener('keydown', e => {
+    if (!ready || leaving || e.code !== 'Space' || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.target instanceof Element && e.target.closest('button,a,input,textarea,select,[contenteditable]')) return;
+    e.preventDefault();
+    stop();
+  }, { signal });
   canvas.addEventListener('keydown', e => {
     if (e.altKey || e.metaKey || e.ctrlKey) return;
     switch (e.key) {
@@ -290,7 +298,7 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
   };
   canvas.addEventListener('pointerdown', e => {
     if (leaving || !ready || e.button || contacts.size >= 2) return;
-    rotate(false);
+    stop();
     dragged = contacts.size > 0;
     contacts.set(e.pointerId, new T.Vector2(e.clientX, e.clientY));
     canvas.setPointerCapture(e.pointerId);
@@ -336,7 +344,7 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
   });
   observer.observe(canvas);
   document.addEventListener('visibilitychange', wake, { signal });
-  motion.addEventListener('change', () => { if (motion.matches) rotate(false); }, { signal });
+  motion.addEventListener('change', () => { if (motion.matches) stop(); }, { signal });
   resize();
 
   async function load() {
@@ -357,9 +365,9 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
   load().catch(() => { if (!signal.aborted) events.fail('load-error'); });
 
   return {
-    rotate, hover,
+    stop, hover,
     depart(animate) {
-      rotate(false);
+      stop();
       hover(false);
       leaving = true;
       launch = animate ? performance.now() : 0;

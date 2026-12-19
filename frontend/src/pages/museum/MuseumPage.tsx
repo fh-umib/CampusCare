@@ -139,8 +139,8 @@ function CampusHome({ failReason, onFail }: CampusHomeProps) {
   }
 
   return (
-    <section className="mz-section" aria-labelledby="mz-campus-title">
-      <h1 id="mz-campus-title" className="mz-campus-title">Kampusi i UMIB-së</h1>
+    <section className="mz-section mz-campus-home" aria-labelledby="mz-campus-title">
+      <h1 id="mz-campus-title" className="mz-visually-hidden">Kampusi i UMIB-së</h1>
       <figure className="mz-map" data-campus-view="3d">
         <div className="mz-3d-slot">
           <Campus3DBoundary onCrash={onCrash}>

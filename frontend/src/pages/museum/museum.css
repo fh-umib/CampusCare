@@ -197,3 +197,137 @@
   .mz-actions { display: grid; }
   .mz-header-nav { width: 100%; }
 }
+
+/* Only the public campus landing fills the viewport. The hall keeps its document layout. */
+.mz-page:has(.mz-campus-home) {
+  --mz-edge: clamp(16px, 2.4vw, 42px);
+  --mz-bottom: max(12px, env(safe-area-inset-bottom));
+  --mz-left: max(var(--mz-edge), env(safe-area-inset-left));
+  --mz-right: max(var(--mz-edge), env(safe-area-inset-right));
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: #162d29;
+}
+.mz-page:has(.mz-campus-home) .mz-footer { display: none; }
+.mz-page:has(.mz-campus-home) .mz-main,
+.mz-campus-home, .mz-campus-home .mz-map, .mz-campus-home .mz-3d-slot {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+.mz-campus-home .mz-3d-wait {
+  background: #162d29;
+  color: white;
+  border-radius: 0;
+}
+.mz-page:has(.mz-campus-home) .mz-header {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  width: 100%;
+  padding: max(18px, env(safe-area-inset-top)) var(--mz-right) 52px var(--mz-left);
+  gap: 12px;
+  color: white;
+  text-shadow: 0 1px 4px #031510b3;
+  background: linear-gradient(#0a1b20e6, #0a1b20a8 48%, transparent);
+  border: 0;
+  pointer-events: none;
+}
+.mz-page:has(.mz-campus-home) .mz-header a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  left: auto;
+  top: auto;
+  color: white;
+  background: none;
+  pointer-events: auto;
+}
+.mz-page:has(.mz-campus-home) .mz-brand-mark {
+  width: 36px;
+  height: 36px;
+  color: #103e32;
+  font-size: 1.24rem;
+  text-shadow: none;
+  background: #faf7ed;
+  border-radius: 50%;
+}
+.mz-page:has(.mz-campus-home) .mz-brand strong {
+  font: 700 clamp(17px, 1.32vw, 22px)/1.16 Georgia, serif;
+}
+.mz-page:has(.mz-campus-home) .mz-brand small { display: none; }
+.mz-page:has(.mz-campus-home) .mz-header-nav {
+  width: auto;
+  gap: clamp(16px, 2.2vw, 36px);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.mz-page:has(.mz-campus-home) .mz-header-nav a:first-child::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  inset-inline: 0;
+  height: 2px;
+  background: currentColor;
+}
+.mz-page:has(.mz-campus-home) a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #103e32;
+}
+.mz-campus-home .mz-skip-3d {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  left: var(--mz-left);
+  bottom: var(--mz-bottom);
+  max-width: 47%;
+  font-weight: 600;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+.mz-campus-home .mz-skip-3d a,
+.mz-campus-home .mz-skip-3d a:focus-visible {
+  position: static;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  background: none;
+  padding: 0;
+  text-shadow: 0 1px 3px #000;
+}
+@media (max-width: 640px) {
+  .mz-page:has(.mz-campus-home) .mz-header {
+    flex-direction: column;
+    gap: 0;
+    padding-top: max(10px, env(safe-area-inset-top));
+    background: linear-gradient(#081d20e6, #081d20ac 60%, transparent);
+  }
+  .mz-page:has(.mz-campus-home) .mz-brand-mark { width: 30px; height: 30px; font-size: 1rem; }
+  .mz-page:has(.mz-campus-home) .mz-header-nav { font-size: .8rem; gap: 1.25rem; }
+  .mz-campus-home .mz-skip-3d { max-width: 45%; font-size: .72rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .mz-page:has(.mz-campus-home) { --mz-bottom: max(3px, env(safe-area-inset-bottom)); }
+  .mz-page:has(.mz-campus-home) .mz-header {
+    flex-direction: row;
+    padding-top: max(3px, env(safe-area-inset-top));
+    padding-bottom: 22px;
+  }
+  .mz-page:has(.mz-campus-home) .mz-brand-mark { width: 28px; height: 28px; font-size: 1rem; }
+  .mz-page:has(.mz-campus-home) .mz-brand strong { font-size: 1rem; }
+  .mz-page:has(.mz-campus-home) .mz-header-nav { gap: 1rem; font-size: .78rem; }
+  .mz-campus-home .mz-skip-3d { font-size: .74rem; }
+}
