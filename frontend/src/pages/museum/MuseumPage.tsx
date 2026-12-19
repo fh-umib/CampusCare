@@ -353,7 +353,7 @@ function MuseumFooter() {
       <div className="mz-about">
         <h2>Rreth muzeut</h2>
         <p>
-          Prototip (M0) i ekipit CampusCare për UPSHIFT Mitrovica 2026. Arritjet merren nga lajmet publike në umib.net,
+          Prototip (M0) i ekipit CampusCare për UPSHIFT Mitrovica 2026. Arritjet merren nga lajmet publike në umib.net dhe nga postimet publike të ekipeve,
           me link te burimi dhe me përmbledhjen tonë.
         </p>
         <p>Fotot e arritjeve vijnë nga lajmet publike, me burimin poshtë secilës. Emrat e njerëzve nuk i shkruajmë. Muzeu nuk tregon asnjë të dhënë private nga CampusCare.</p>

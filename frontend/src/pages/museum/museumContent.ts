@@ -2,8 +2,8 @@
 // Rules (Genti/MEGA-PLANI.md, section 7):
 // - Every achievement has a public source. We show the source's headline facts in our own short words and link to it.
 // - No personal names until the people give consent. The source page may name them; we do not copy names here.
-// - Photos: one per achievement, from the same public news article that is its source (Genti, #74).
-//   Shown straight from umib.net (not copied into this repo), with "Foto: umib.net" and a link under it.
+// - Photos: one per achievement, from the same public article or post that is its source (Genti, #74).
+//   Shown straight from the source site (not copied into this repo), with "Foto: <source>" and a link under it.
 //   Alt texts describe the scene without names. "Hiqe këtë" stays on every exhibit.
 // - Nothing from CampusCare's private data (stress, mood, Silent Help, chats) ever appears in the museum.
 
@@ -48,6 +48,36 @@ export const REMOVAL_REQUEST = {
 };
 
 export const ACHIEVEMENTS: MuseumAchievement[] = [
+  {
+    id: 'blockjump-2026',
+    year: 2026,
+    sourceDate: '2026-12-19',
+    title: 'BlockJump Open Innovation Challenges',
+    result: 'Vendi i parë, sfida e Compellio-s',
+    lead: 'Diplomark: diplomat kontrollohen në blockchain me një skanim të kodit QR.',
+    art: 'lock',
+    photo: { url: 'https://media.licdn.com/dms/image/v2/D4D22AQGp89Ed2LucVg/feedshare-image-high-res/B4DaKPUkPWJYAY-/0/1797700863727?e=2147483647&v=beta&t=zPA4nBLHVbA3pxtyPFq2YiFUZaLzILyQNNax1EXTR_k', alt: 'Ekipi fitues në skenën e BlockJump Open Innovation Challenges', position: 'center 45%' },
+    summary:
+      'Në Kosovë diplomat e falsifikuara janë problem real, dhe punëdhënësi s\'ka mënyrë të shpejtë t\'i kontrollojë. Ekipi ndërtoi Diplomark: shkolla e lëshon certifikatën dhe ajo regjistrohet në blockchain. Kushdo e skanon kodin QR, dhe shfletuesi e krahason PDF-në me regjistrin. Nëse ndryshon qoftë një bajt, sistemi e tregon menjëherë. Certifikatat e anuluara shfaqen si të anuluara, dhe punëdhënësi mund të kontrollojë shumë diploma njëherësh nga një skedar Excel.',
+    tags: ['Blockchain', 'Diplomat', 'Kombëtare'],
+    sourceUrl: 'https://www.linkedin.com/posts/fluturahyseni_blockjump-blockchain-compellio-ugcPost-7540103935437697024-oCh9/',
+    sourceName: 'LinkedIn'
+  },
+  {
+    id: 'edth-prishtina-2026',
+    year: 2026,
+    sourceDate: '2026-11-23',
+    title: 'EDTH Prishtina 2026',
+    result: 'Vendi i parë',
+    lead: 'SAGE: agjentë të inteligjencës artificiale që e ndihmojnë operatorin të gjejë sulmet kibernetike.',
+    art: 'ai',
+    photo: { url: 'https://umib.net/wp-content/uploads/2026/11/IMG_1911.jpg', alt: 'Ekipi fitues me çekun e çmimit të parë në EDTH Prishtina 2026', position: 'center 35%' },
+    summary:
+      'Ekipi “SAGE Rangers” fitoi kategorinë e mbrojtjes kibernetike të infrastrukturës kritike me ndihmën e inteligjencës artificiale, me çmim prej 2 000 eurosh. SAGE i lidh sinjalizimet që i përkasin të njëjtit incident dhe i jep operatorit një raport të përmbledhur. Punon krejtësisht në pajisjet lokale, pa internet, dhe çdo veprim e miraton operatori. Në prova zbuloi 97% të sulmeve të simuluara. Ishte gara e parë e këtij lloji në Kosovë, me rreth 200 pjesëmarrës nga pesë shtete.',
+    tags: ['Siguri kibernetike', 'AI', 'Ndërkombëtare'],
+    sourceUrl: 'https://umib.net/studentet-e-uibm-fitojne-vendin-e-pare-ne-edth-prishtina-2026/',
+    sourceName: 'umib.net'
+  },
   {
     id: 'shesafe-2026',
     year: 2026,

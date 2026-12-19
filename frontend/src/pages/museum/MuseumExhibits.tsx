@@ -6,7 +6,7 @@ import { ACHIEVEMENTS, REMOVAL_REQUEST, type MuseumAchievement } from './museumC
  * Each exhibit: a photo from the source article, the title and one sentence. The full text opens
  * on click. Source and "Hiqe këtë" stay on every exhibit, smaller.
  *
- * Photos load straight from umib.net (#74). If one cannot load, our simple drawing shows instead,
+ * Photos load straight from the source site (#74). If one cannot load, our simple drawing shows instead,
  * so the wall never has an empty frame.
  */
 
@@ -143,7 +143,7 @@ export function AchievementTimeline() {
         ))}
       </ol>
       <p className="mz-muted mz-wall-note">
-        Çdo foto vjen nga i njëjti lajm që është burimi i arritjes, dhe poshtë saj është linku. Emrat e njerëzve nuk i shkruajmë.
+        Çdo foto vjen nga i njëjti lajm ose postim që është burimi i arritjes, dhe poshtë saj është linku. Emrat e njerëzve nuk i shkruajmë.
         Je pjesë e njërës prej arritjeve dhe do që ta heqim? Kliko “Hiqe këtë”. E heqim brenda {REMOVAL_REQUEST.hours} orësh.
       </p>
     </section>
