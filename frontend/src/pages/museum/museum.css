@@ -148,6 +148,16 @@
 .mz-source { margin-top: auto; padding-top: 0.4rem; color: var(--mz-green) !important; font-size: 0.9rem; font-weight: 700; }
 .mz-remove { align-self: flex-start; color: var(--mz-muted) !important; font-size: 0.82rem; text-decoration: underline; }
 .mz-notice { max-width: 640px; margin: 0.5rem 0 0; padding: 0.6rem 0.8rem; border-left: 3px solid var(--mz-line); color: var(--mz-muted); font-size: 0.9rem; }
+
+/* #67: the large photo at the top of the FIMK hall. */
+.mz-hero { margin: -0.5rem 0 1.5rem; overflow: hidden; border: 1px solid var(--mz-line); border-radius: 14px; background: var(--mz-surface); }
+.mz-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.mz-hero figcaption { padding: 0.55rem 0.9rem; color: var(--mz-muted); font-size: 0.85rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .mz-hero img { animation: mz-hero-in 0.6s ease-out both; }
+  @keyframes mz-hero-in { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
+}
+
 .mz-list { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.2rem; list-style: disc; }
 
 .mz-project-link {
@@ -330,13 +340,4 @@
   .mz-page:has(.mz-campus-home) .mz-brand strong { font-size: 1rem; }
   .mz-page:has(.mz-campus-home) .mz-header-nav { gap: 1rem; font-size: .78rem; }
   .mz-campus-home .mz-skip-3d { font-size: .74rem; }
-}
-
-/* #67: the large photo at the top of the FIMK hall. */
-.mz-hero { margin: -0.5rem 0 1.5rem; overflow: hidden; border: 1px solid var(--mz-line); border-radius: 14px; background: var(--mz-surface); }
-.mz-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.mz-hero figcaption { padding: 0.55rem 0.9rem; color: var(--mz-muted); font-size: 0.85rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .mz-hero img { animation: mz-hero-in 0.6s ease-out both; }
-  @keyframes mz-hero-in { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
 }
