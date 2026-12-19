@@ -1,0 +1,388 @@
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+
+type Events = {
+  progress: (percent: number) => void;
+  ready: () => void;
+  open: () => void;
+  rotating: (on: boolean) => void;
+  fail: (reason: 'no-webgl' | 'load-error') => void;
+};
+export type CampusController = {
+  rotate: (on: boolean) => void;
+  hover: (on: boolean) => void;
+  depart: (animate: boolean) => void;
+  restore: () => void;
+  dispose: () => void;
+};
+
+const { clamp, degToRad, radToDeg } = T.MathUtils;
+function local(x: number, y: number, z: number) {
+  return new T.Vector3(34.48 + .625*x + .78062475*y, z, -27.69 + .78062475*x - .625*y);
+}
+
+async function fetchModel(signal: AbortSignal, progress: Events['progress']) {
+  const response = await fetch('/models/campus-v1.glb', { signal });
+  if (!response.ok) throw new Error('Campus HTTP ' + response.status);
+
+  const length = Number(response.headers.get('content-length'));
+  let data: ArrayBuffer;
+  if (response.body && length > 0 && length <= 10 * 1024 * 1024) {
+    const reader = response.body.getReader();
+    // HTTP compression may make Content-Length smaller than the decoded model.
+    const chunks: Uint8Array[] = [];
+    let received = 0;
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      received += value.byteLength;
+      if (received > 10 * 1024 * 1024) throw new Error('Oversize campus');
+      chunks.push(value);
+      progress(Math.min(99, Math.floor(100 * received / length)));
+    }
+    data = new ArrayBuffer(received);
+    const bytes = new Uint8Array(data);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.length;
+    }
+  } else {
+    data = await response.arrayBuffer();
+  }
+  if (data.byteLength > 10 * 1024 * 1024 || data.byteLength < 12 || new DataView(data).getUint32(0) !== 0x676c5446) {
+    throw new Error('Invalid GLB header');
+  }
+  return (await new GLTFLoader().parseAsync(data, '')).scene;
+}
+
+function freeModel(model: T.Object3D) {
+  const materials = new Set<T.Material>();
+  const textures = new Set<T.Texture>();
+  model.traverse(child => {
+    if (!(child instanceof T.Mesh)) return;
+    child.geometry.dispose();
+    for (const material of [child.material].flat()) materials.add(material);
+  });
+  for (const material of materials) {
+    for (const value of Object.values(material)) if (value instanceof T.Texture) textures.add(value);
+    material.dispose();
+  }
+  textures.forEach(texture => {
+    texture.dispose();
+    if (typeof ImageBitmap !== 'undefined' && texture.image instanceof ImageBitmap) texture.image.close();
+  });
+}
+
+
+async function fetchSky(signal: AbortSignal) {
+  const result = await fetch('/models/campus-v1-env.hdr', { signal });
+  if (!result.ok) throw new Error('Missing campus sky');
+  const map = new HDRLoader().parse(await result.arrayBuffer());
+  if (!map.data || !map.width || !map.height) throw new Error('Invalid campus sky');
+  const sky = new T.DataTexture(map.data, map.width, map.height, T.RGBAFormat, map.type);
+  sky.colorSpace = T.LinearSRGBColorSpace;
+  sky.minFilter = sky.magFilter = T.LinearFilter;
+  sky.flipY = true;
+  sky.needsUpdate = true;
+  return sky;
+}
+
+// The two Cycles bakes use the second UV set. One draw per material batch,
+// with the same sky in the glazing as in the film.
+function lightCampus(scene: T.Scene, model: T.Object3D, hdr: T.DataTexture, faculty: T.Object3D) {
+  hdr.mapping=T.EquirectangularReflectionMapping
+  scene.environment=hdr
+  scene.environmentRotation.y=-96.195*Math.PI/180
+  scene.environmentIntensity=.13
+  scene.fog=new T.Fog(0x9eafc6,345,1690)
+  // Camera-space sky tint over measured cloud detail. Keep the reflection map unmodified.
+  const dome=new T.Mesh(new T.SphereGeometry(1750,32,16),new T.ShaderMaterial({
+    side:T.BackSide,depthWrite:false,
+    uniforms:{clouds:{value:hdr}},
+    vertexShader:`varying vec3 ray;
+      void main(){ray=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);}`,
+    fragmentShader:`uniform sampler2D clouds;
+      varying vec3 ray;
+      void main(){
+        vec3 d=normalize(ray);
+        vec2 uv=vec2(atan(d.z,d.x)*0.15915494+0.233,asin(d.y)*0.31830989+0.5);
+        vec3 c=texture2D(clouds,vec2(fract(uv.x),uv.y)).rgb;
+        float f=smoothstep(-0.045,0.151,d.y);
+        vec3 sky=mix(vec3(.59,.729,.84),vec3(.038,.178,.407),f);
+        gl_FragColor=vec4(sky*(.76+.185*min(c,vec3(2.))),1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }))
+  dome.frustumCulled=false;dome.renderOrder=99
+  scene.add(dome)
+  const light=new T.DirectionalLight(0xffe0ba,.85)
+  light.position.set(-.646,.172,.743)
+  scene.add(light,new T.HemisphereLight(0xf8faff,0x796652,.065),model)
+  const highlighted = new Set<T.MeshStandardMaterial>();
+  const originals = new Set<T.Material>();
+  const seen = new Set<T.MeshStandardMaterial>();
+  model.traverse(o => {
+    if (!(o instanceof T.Mesh) || !(o.material instanceof T.MeshStandardMaterial)) return;
+    const m = o.material;
+    if (seen.has(m)) return;
+    seen.add(m);
+    if(m.aoMap){
+     m.lightMap=m.aoMap;m.aoMap=null;m.lightMap.colorSpace=T.SRGBColorSpace
+     m.lightMapIntensity=m.name==='Gravel'?4.68:3.5
+    }
+    if(m.map)m.map.anisotropy=4
+    if(/Glass|Band|Pyramid|Chrome/.test(m.name)){m.envMap=hdr;m.envMapRotation.y=scene.environmentRotation.y;m.envMapIntensity=.46}
+    if(m.name==='Canopy'){m.alphaTest=.078;m.emissiveMap=m.map;m.emissive.setRGB(.327,.357,.346)}
+  });
+  faculty.traverse(o => {
+    if (!(o instanceof T.Mesh) || !(o.material instanceof T.MeshStandardMaterial)) return;
+    originals.add(o.material);
+    o.material = o.material.clone();
+    highlighted.add(o.material);
+  });
+  model.traverse(o => { if (o instanceof T.Mesh) originals.delete(o.material); });
+  originals.forEach(m => m.dispose());
+  return highlighted;
+}
+
+export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElement, events: Events): CampusController | null {
+  let renderer: T.WebGLRenderer;
+  try {
+    const context = canvas.getContext('webgl2', { antialias: true, alpha: false });
+    if (!context) throw new Error('WebGL unavailable');
+    renderer = new T.WebGLRenderer({ canvas, context, antialias: true });
+  } catch {
+    events.fail('no-webgl');
+    return null;
+  }
+  const lifetime = new AbortController();
+  const { signal } = lifetime;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(39, 16/9, 1.4, 1950);
+  const pointer = new T.Vector2();
+  const ray = new T.Raycaster();
+  const center = local(-4, -16, 4);
+  const labelPoint = local(56, 1, 22);
+  const projection = new T.Vector3();
+  const gate = local(140, -33, 4);
+  const target = new T.Vector3();
+  let faculty: T.Object3D | undefined;
+  let sky: T.DataTexture | undefined;
+  let highlighted = new Set<T.MeshStandardMaterial>();
+  let angle = 0, tilt = degToRad(11.8), radius = 289;
+  let frame = 0, previous = 0, launch = 0;
+  let running = !motion.matches, onscreen = false, ready = false;
+  let leaving = false, hot = false, dirty = true;
+  let width = 0, height = 0;
+
+  function requestDraw() {
+    if (!frame && faculty && onscreen && !signal.aborted && !document.hidden && (!leaving || launch)) {
+      frame = requestAnimationFrame(draw);
+    }
+  }
+  function rotate(on: boolean) {
+    running = on;
+    previous = 0;
+    events.rotating(on);
+    requestDraw();
+  }
+  function hover(on: boolean) {
+    if (on === hot || leaving) return;
+    hot = on;
+    canvas.style.cursor = on ? 'pointer' : '';
+    highlighted.forEach(m => m.emissive.setRGB(on ? .075 : 0, on ? .104 : 0, on ? .065 : 0));
+    dirty = true;
+    requestDraw();
+  }
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, width < 640 ? 1.5 : 2));
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.fov = radToDeg(2 * Math.atan(Math.tan(degToRad(19.5)) * (16/9) / camera.aspect));
+    camera.updateProjectionMatrix();
+    dirty = true;
+    requestDraw();
+  }
+  function draw(now: number) {
+    frame = 0;
+    if (!onscreen || document.hidden || signal.aborted || !width || !height) return;
+    const dt = previous ? Math.min(.125, (now - previous) / 1000) : 0;
+    previous = now;
+    if (running && !hot && !leaving) {
+      angle += dt * Math.PI / 43;
+      dirty = true;
+    }
+    if (!dirty && !launch) return;
+    const t = launch ? clamp((now - launch) / 1000, 0, 1) : 0;
+    const ease = t*t*(3-2*t);
+    const a = angle + ease * Math.atan2(Math.sin(1.46-angle), Math.cos(1.46-angle));
+    const b = T.MathUtils.lerp(tilt, .64, ease);
+    const r = T.MathUtils.lerp(radius, 76, ease);
+    target.copy(center).lerp(gate, ease);
+    camera.position.copy(local(-4+r*Math.sin(a)*Math.cos(b), -16-r*Math.cos(a)*Math.cos(b), 4+r*Math.sin(b)));
+    camera.position.sub(center).add(target);
+    camera.lookAt(target);
+    try { renderer.render(scene, camera); }
+    catch { events.fail('load-error'); return; }
+    dirty = false;
+    if (t >= 1) launch = 0;
+    projection.copy(labelPoint).project(camera);
+    marker.style.left = clamp((projection.x + 1)*width/2, 48, width-48) + 'px';
+    marker.style.top = clamp((1-projection.y)*height/2 - 9, 51, height-12) + 'px';
+    if (!ready) {
+      ready = true;
+      events.ready();
+      events.rotating(running);
+    }
+    if ((running && !hot) || launch) requestDraw();
+  }
+  function hit(x: number, y: number) {
+    if (!faculty || !ready || leaving) return false;
+    const rect = canvas.getBoundingClientRect();
+    pointer.set(2*(x-rect.left)/rect.width - 1, 1 - 2*(y-rect.top)/rect.height);
+    ray.setFromCamera(pointer, camera);
+    const match = ray.intersectObject(faculty, true)[0];
+    if (!match) return false;
+    // Honour occlusion by campus buildings without testing the distant town on every mouse move.
+    for (const name of ['BIG_BUILDING', 'RECTORATE', 'DORMITORY', 'CANTEEN']) {
+      const other = scene.getObjectByName(name);
+      if (other && ray.intersectObject(other, true)[0]?.distance < match.distance) return false;
+    }
+    return true;
+  }
+  function move(dx: number, dy: number, zoom = 1) {
+    if (leaving || !ready) return;
+    if (running) rotate(false);
+    hover(false);
+    angle -= dx * .007;
+    radius = clamp(radius * zoom, 154, 375);
+    tilt = clamp(tilt + dy * .005, Math.max(.195, Math.asin(40/radius)), 1.09);
+    dirty = true;
+    requestDraw();
+  }
+  canvas.addEventListener('keydown', e => {
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
+    switch (e.key) {
+      case 'ArrowRight': move(-25,0); break;
+      case 'ArrowLeft': move(25,0); break;
+      case 'ArrowUp': move(0,17); break;
+      case 'ArrowDown': move(0,-17); break;
+      case '+': case '=': move(0,0,.86); break;
+      case '-': case '_': move(0,0,1/.86); break;
+      default: return;
+    }
+    e.preventDefault();
+  }, { signal });
+  const contacts = new Map<number, T.Vector2>();
+  let dragged = false;
+  const span = () => {
+    const [a,b] = contacts.values();
+    return Math.max(1, a.distanceTo(b));
+  };
+  canvas.addEventListener('pointerdown', e => {
+    if (leaving || !ready || e.button || contacts.size >= 2) return;
+    rotate(false);
+    dragged = contacts.size > 0;
+    contacts.set(e.pointerId, new T.Vector2(e.clientX, e.clientY));
+    canvas.setPointerCapture(e.pointerId);
+  }, { signal });
+  canvas.addEventListener('pointermove', e => {
+    const last = contacts.get(e.pointerId);
+    if (!last) {
+      if (!contacts.size && e.pointerType === 'mouse') hover(hit(e.clientX, e.clientY));
+      return;
+    }
+    const dx = e.clientX - last.x, dy = e.clientY - last.y;
+    if (!dragged && Math.hypot(dx, dy) < 6) return;
+    dragged = true;
+    const pinch = contacts.size === 2;
+    const before = pinch ? span() : 0;
+    last.set(e.clientX, e.clientY);
+    if (pinch) move(dx/2, dy/2, before/span());
+    else move(dx, e.pointerType === 'touch' ? 0 : dy);
+  }, { signal });
+  canvas.addEventListener('pointerup', e => {
+    const last = contacts.get(e.pointerId);
+    contacts.delete(e.pointerId);
+    if (last && !dragged && Math.hypot(e.clientX-last.x,e.clientY-last.y) < 6 && hit(e.clientX, e.clientY)) events.open();
+  }, { signal });
+  for (const event of ['pointercancel','lostpointercapture'] as const) {
+    canvas.addEventListener(event, e => { contacts.delete(e.pointerId); }, { signal });
+  }
+  canvas.addEventListener('pointerleave', () => hover(false), { signal });
+  canvas.addEventListener('wheel', e => {
+    if (leaving || !ready || e.ctrlKey) return;
+    e.preventDefault();
+    move(0,0,Math.exp(clamp(e.deltaY * (e.deltaMode ? .035 : .0012), -.45, .45)));
+  }, { passive: false, signal });
+  canvas.addEventListener('webglcontextlost', () => {
+    if (!signal.aborted && !leaving) events.fail('no-webgl');
+  }, { signal });
+  function wake() { previous = 0; dirty = true; requestDraw(); }
+  const size = new ResizeObserver(resize);
+  size.observe(canvas);
+  const observer = new IntersectionObserver(([entry]) => {
+    onscreen = entry.isIntersecting;
+    if (onscreen) wake();
+  });
+  observer.observe(canvas);
+  document.addEventListener('visibilitychange', wake, { signal });
+  motion.addEventListener('change', () => { if (motion.matches) rotate(false); }, { signal });
+  resize();
+
+  async function load() {
+    const [model, env] = await Promise.allSettled([fetchModel(signal, events.progress), fetchSky(signal)]);
+    if (model.status === 'rejected' || env.status === 'rejected' || signal.aborted) {
+      if (model.status === 'fulfilled') freeModel(model.value);
+      if (env.status === 'fulfilled') env.value.dispose();
+      if (!signal.aborted) events.fail('load-error');
+      return;
+    }
+    sky = env.value;
+    scene.add(model.value);
+    faculty = model.value.getObjectByName('FIMK');
+    if (!faculty) throw new Error('Missing FIMK');
+    highlighted = lightCampus(scene, model.value, sky, faculty);
+    requestDraw();
+  }
+  load().catch(() => { if (!signal.aborted) events.fail('load-error'); });
+
+  return {
+    rotate, hover,
+    depart(animate) {
+      rotate(false);
+      hover(false);
+      leaving = true;
+      launch = animate ? performance.now() : 0;
+      if (animate) requestDraw();
+    },
+    restore() {
+      leaving = false;
+      launch = 0;
+      resize();
+      wake();
+    },
+    dispose() {
+      if (signal.aborted) return;
+      lifetime.abort();
+      cancelAnimationFrame(frame);
+      size.disconnect();
+      observer.disconnect();
+      for (const id of contacts.keys()) if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+      freeModel(scene);
+      sky?.dispose();
+      scene.clear();
+      renderer.dispose();
+      renderer.forceContextLoss();
+    },
+  };
+}
