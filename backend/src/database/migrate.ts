@@ -11,7 +11,9 @@ const migrationFiles = [
   '009_security_and_audit.sql',
   '010_hackathons_events.sql',
   '011_team_discord_invites.sql',
-  '012_mentor_approval.sql'
+  '012_mentor_approval.sql',
+  '013_announcements.sql',
+  '014_announcements_demo.sql'
 ];
 
 async function runMigrations() {
