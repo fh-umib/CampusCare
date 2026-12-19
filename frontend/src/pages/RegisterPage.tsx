@@ -20,7 +20,7 @@ const roleOptions: Array<{ role: Exclude<UserRole, 'admin'>; title: string; desc
     role: 'mentor',
     title: 'Mentor',
     badge: 'Guidance account',
-    description: 'Guide students, reply to support requests, and watch helpful academic signals.'
+    description: 'Guide students and reply to support requests. Mentor accounts need Admin approval before first login.'
   }
 ];
 
@@ -195,13 +195,16 @@ export default function RegisterPage() {
       const result = await authService.register({ ...form, role: fixedRole });
       await profileService.completeOnboardingWithToken(profileForm, result.token);
       clearStoredToken();
-      setSuccessMessage('Account created successfully. Please log in to continue.');
+      const message = result.pendingApproval
+        ? 'Mentor account created. An Admin will review it, and you can log in once it is approved.'
+        : 'Account created successfully. Please log in to continue.';
+      setSuccessMessage(message);
       setTimeout(() => {
         navigate(`/login?role=${fixedRole}`, {
           replace: true,
-          state: { message: 'Account created successfully. Please log in to continue.' }
+          state: { message }
         });
-      }, 1200);
+      }, result.pendingApproval ? 2500 : 1200);
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {

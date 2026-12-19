@@ -31,3 +31,17 @@ adminUsersRoutes.get(
     );
   }),
 );
+adminUsersRoutes.patch(
+  "/:id/mentor-status",
+  asyncHandler(async (req, res) => {
+    successResponse(
+      res,
+      "Mentor status updated",
+      await adminUsersService.setMentorStatus(
+        req.params.id,
+        req.body,
+        req.currentUser,
+      ),
+    );
+  }),
+);

@@ -29,6 +29,7 @@ export type RegisterPayload = {
 export type AuthResult = {
   token: string;
   user: AuthUser;
+  pendingApproval?: boolean;
 };
 
 export type LoginResult = AuthResult | {

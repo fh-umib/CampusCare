@@ -10,7 +10,8 @@ const migrationFiles = [
   '008_realtime_support_chat.sql',
   '009_security_and_audit.sql',
   '010_hackathons_events.sql',
-  '011_team_discord_invites.sql'
+  '011_team_discord_invites.sql',
+  '012_mentor_approval.sql'
 ];
 
 async function runMigrations() {

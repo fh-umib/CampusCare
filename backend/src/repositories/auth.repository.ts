@@ -1,5 +1,5 @@
 import { queryDatabase } from '../config/database.js';
-import type { User, UserRow } from '../types/user.js';
+import type { MentorStatus, User, UserRow } from '../types/user.js';
 import type { UserRole } from '../types/roles.js';
 
 function mapUserRow(row: UserRow): User {
@@ -9,6 +9,7 @@ function mapUserRow(row: UserRow): User {
     email: row.email,
     passwordHash: row.password_hash,
     role: row.role,
+    mentorStatus: row.mentor_status ?? 'approved',
     createdAt: row.created_at,
     updatedAt: row.updated_at
   };
@@ -24,12 +25,13 @@ export const authRepository = {
     email: string;
     passwordHash: string;
     role: UserRole;
+    mentorStatus?: MentorStatus;
   }) => {
     const result = await queryDatabase<UserRow>(
-      `INSERT INTO users (full_name, email, password_hash, role)
-       VALUES ($1, $2, $3, $4)
-       RETURNING id, full_name, email, password_hash, role, created_at, updated_at`,
-      [input.fullName, input.email, input.passwordHash, input.role]
+      `INSERT INTO users (full_name, email, password_hash, role, mentor_status)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id, full_name, email, password_hash, role, mentor_status, created_at, updated_at`,
+      [input.fullName, input.email, input.passwordHash, input.role, input.mentorStatus ?? 'approved']
     );
 
     return mapUserRow(result.rows[0]);
@@ -37,7 +39,7 @@ export const authRepository = {
 
   findByEmail: async (email: string) => {
     const result = await queryDatabase<UserRow>(
-      `SELECT id, full_name, email, password_hash, role, created_at, updated_at
+      `SELECT id, full_name, email, password_hash, role, mentor_status, created_at, updated_at
        FROM users
        WHERE email = $1`,
       [email]
@@ -48,7 +50,7 @@ export const authRepository = {
 
   findById: async (id: string) => {
     const result = await queryDatabase<UserRow>(
-      `SELECT id, full_name, email, password_hash, role, created_at, updated_at
+      `SELECT id, full_name, email, password_hash, role, mentor_status, created_at, updated_at
        FROM users
        WHERE id = $1`,
       [id]
