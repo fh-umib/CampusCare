@@ -171,3 +171,19 @@ export const CAMPUSCARE_PROJECT = {
   team: 'Ekip prej pesë studentësh të FIMK-së, në programin UPSHIFT Mitrovica 2026.',
   repoUrl: 'https://github.com/fh-umib/CampusCare'
 };
+
+/** A short history of the faculty, one sentence per year (Genti, #74). Every year and number comes from the two sources. */
+export const FACULTY_HISTORY = {
+  items: [
+    { year: '1961', text: 'Më 10 maj themelohet Shkolla e Lartë Teknike në Mitrovicë, me mbështetjen financiare të “Trepçës”. Në vitin e parë regjistrohen 42 studentë të rregullt dhe 32 me korrespondencë.' },
+    { year: '1963', text: 'Në qershor diplomohen studentët e parë.' },
+    { year: '1993/94', text: 'Hapen drejtime të reja, ndër to Telekomunikacioni dhe Informatika.' },
+    { year: '2005', text: 'Shkolla bëhet Fakulteti i Shkencave Teknike të Aplikuara, pjesë e Universitetit të Prishtinës.' },
+    { year: '2013', text: 'Me universitetin e ri “Isa Boletini”, fakulteti merr emrin e sotëm: Fakulteti i Inxhinierisë Mekanike dhe Kompjuterike.' },
+    { year: '2026', text: 'Riakreditohet për pesë vite programi “Shkenca Kompjuterike dhe Inxhinieri”. Akreditohet për herë të parë masteri “Cloud and Edge Computing”.' }
+  ],
+  sources: [
+    { label: 'Historiku i FIMK-së, umib.net', url: 'https://umib.net/historikuu/' },
+    { label: 'Akreditimi, umib.net, 22.04.2026', url: 'https://umib.net/akreditohen-dy-programe-ne-fakultetin-e-inxhinierise-mekanike-dhe-kompjuterike/' }
+  ]
+};

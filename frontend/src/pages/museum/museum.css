@@ -347,6 +347,13 @@
 .mz-header-nav .mz-readable { width: 36px; height: 36px; border-color: var(--mz-line); color: var(--mz-ink); background: var(--mz-surface); box-shadow: none; }
 
 /* #74: the wall as a walk through the years. Each exhibit: drawing, year, title, one sentence. */
+.mz-history { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0; border-left: 3px solid var(--mz-line); }
+.mz-history li { position: relative; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.75rem 0 0.75rem 1.4rem; }
+.mz-history li::before { content: ""; position: absolute; left: -0.5rem; top: 1.1rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--mz-green); box-shadow: 0 0 0 4px var(--mz-paper); }
+.mz-history-year { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: var(--mz-green); }
+.mz-history p { margin: 0; line-height: 1.6; }
+.mz-history-sources { margin-top: 0.75rem; font-size: 0.85rem; }
+@media (max-width: 520px) { .mz-history li { grid-template-columns: 1fr; gap: 0.2rem; } }
 .mz-timeline { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 2rem; }
 .mz-timeline-year { position: relative; padding-left: 1.4rem; border-left: 3px solid var(--mz-line); }
 .mz-timeline-year::before { content: ""; position: absolute; left: -0.55rem; top: 0.45rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--mz-green); box-shadow: 0 0 0 4px var(--mz-paper); }

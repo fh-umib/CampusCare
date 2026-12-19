@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ACHIEVEMENTS, REMOVAL_REQUEST, type MuseumAchievement } from './museumContent';
+import { ACHIEVEMENTS, FACULTY_HISTORY, REMOVAL_REQUEST, type MuseumAchievement } from './museumContent';
 
 /**
  * The wall of achievements as a walk through the years (#67): 2021 → 2025 → 2026.
@@ -145,6 +145,36 @@ export function AchievementTimeline() {
       <p className="mz-muted mz-wall-note">
         Çdo foto vjen nga i njëjti lajm ose postim që është burimi i arritjes, dhe poshtë saj është linku. Emrat e njerëzve nuk i shkruajmë.
         Je pjesë e njërës prej arritjeve dhe do që ta heqim? Kliko “Hiqe këtë”. E heqim brenda {REMOVAL_REQUEST.hours} orësh.
+      </p>
+    </section>
+  );
+}
+
+/** The faculty's history, before the wall of achievements (#74). */
+export function FacultyHistory() {
+  return (
+    <section className="mz-block" aria-labelledby="mz-history-title">
+      <h2 id="mz-history-title">Historia e FIMK-së</h2>
+      <p className="mz-muted">Nga një shkollë e lartë teknike në vitin 1961 deri te fakulteti i sotëm.</p>
+      <ol className="mz-history">
+        {FACULTY_HISTORY.items.map((item) => (
+          <li key={item.year}>
+            <span className="mz-history-year">{item.year}</span>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="mz-muted mz-history-sources">
+        Burimet:{' '}
+        {FACULTY_HISTORY.sources.map((source, index) => (
+          <span key={source.url}>
+            {index > 0 ? ' · ' : null}
+            <a href={source.url} target="_blank" rel="noreferrer">
+              {source.label}
+              <span className="mz-visually-hidden"> (hapet në dritare të re)</span>
+            </a>
+          </span>
+        ))}
       </p>
     </section>
   );

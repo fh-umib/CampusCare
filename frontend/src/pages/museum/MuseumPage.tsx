@@ -10,7 +10,7 @@ import {
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { ReadableToggle } from '../../components/theme/ReadableToggle';
-import { AchievementTimeline } from './MuseumExhibits';
+import { AchievementTimeline, FacultyHistory } from './MuseumExhibits';
 import { CAMPUSCARE_PROJECT, FACULTY, PROTOTYPE_NOTICE, REMOVAL_REQUEST } from './museumContent';
 import type { Campus3DFailReason } from './campus3d/Campus3D';
 import './museum.css';
@@ -234,6 +234,7 @@ function FacultyHall() {
       </p>
       <p className="mz-notice">{PROTOTYPE_NOTICE}</p>
 
+      <FacultyHistory />
       <AchievementTimeline />
 
       <section className="mz-block" aria-labelledby="mz-lab-title">
