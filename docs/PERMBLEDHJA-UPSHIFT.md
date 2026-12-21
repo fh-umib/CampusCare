@@ -1,6 +1,6 @@
 # CampusCare: përmbledhja e UPSHIFT-it
 
-21 dhjetor 2026. Punëtoria u mbajt në Mitrovicë, 18–20 dhjetor 2026. Ky dokument e mbyll atë fazë: çka ndërtuam, çka punon dhe çka mbetet hapur. Plani për vitin 2027 është te [`PLANI-2027.md`](PLANI-2027.md).
+21 dhjetor 2026. Punëtoria u mbajt në Mitrovicë, 18–20 dhjetor 2026. Ky dokument e mbyll atë fazë: çka ndërtuam, çka punon dhe çka mbetet hapur. Çka gjetëm për fakultetet tjera është te [`HULUMTIMI-UMIB.md`](HULUMTIMI-UMIB.md).
 
 `main` është në `466c3e3`. Më 21 dhjetor, faqja kryesore, `/muzeu/fimk`, `/njoftimet`, `/pyet` dhe backend-i u hapën pa gabim.
 
@@ -38,11 +38,10 @@
 
 ### Këtë javë
 
-- [ ] **Flutura:** ndërro fjalëkalimin e databazës në Neon dhe përditëso `DATABASE_URL` në Render
 - [ ] **Flutura:** shëno këtu rezultatin e pitch-it dhe çka tha juria
 - [ ] **Flutura:** konfirmo a u provua live rruga e studentit të ri: regjistrimi, hyrja, kërkesa te Ndihma (#74)
 - [ ] **Ekipi:** vendos për fotot nga umib.net. Sot janë në muze me burim, por pa leje me shkrim
-- [ ] **Flutura:** mbyll #21, #62, #64, #69, #74 dhe #77 pasi pikat e mbetura të kalojnë te plani
+- [ ] **Flutura:** mbyll #21, #62, #64, #69, #74 dhe #77 pasi pikat e mbetura të kalojnë te një plan i ri
 
 ### Para studentëve të vërtetë
 
