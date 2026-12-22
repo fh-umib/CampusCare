@@ -1,26 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import { pool } from '../config/database.js';
-
-const migrationFiles = [
-  '001_init_users.sql',
-  '002_init_modules.sql',
-  '004_user_profiles_and_engagement.sql',
-  '006_notifications.sql',
-  '007_ai_study_assistant.sql',
-  '008_realtime_support_chat.sql',
-  '009_security_and_audit.sql',
-  '010_hackathons_events.sql',
-  '011_team_discord_invites.sql',
-  '012_mentor_approval.sql',
-  '013_announcements.sql',
-  '014_announcements_demo.sql'
-];
+import { listMigrationFiles } from './migrationFiles.js';
 
 async function runMigrations() {
   if (!process.env.DATABASE_URL) {
     throw new Error('DATABASE_URL is required to run database migrations.');
   }
 
+  const migrationFiles = await listMigrationFiles(new URL('./', import.meta.url));
   const client = await pool.connect();
 
   try {

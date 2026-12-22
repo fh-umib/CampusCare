@@ -258,6 +258,8 @@ User identity, onboarding information, skills, and role-based readiness details.
 
 ## How to Run the Project
 
+Working on the team? Read [CONTRIBUTING.md](CONTRIBUTING.md) first (in Albanian).
+
 ### 1. Install dependencies
 
 From the project root:
