@@ -189,7 +189,7 @@ Tani duam ta bëjmë për të gjashtë fakultetet. Duam që të mbetet edhe pas 
 Të jemi të qartë: këtë mund ta përfundojmë edhe vetë. Por duam që sa më shumë studentë të jenë pjesë, sepse platforma është e të gjithëve.
 
 DETYRA JOTE: BISEDAT E LËNDËVE
-Çka bën: E ndërton bisedën e lëndës. E provojmë së pari me një ose dy lëndë, me një moderator.
+Çka bën: E ndërton bisedën e lëndës. Çdo lëndë e ka grupin e vet, me moderatorë. Fillojmë me FIMK-në.
 Hapi i parë: Shkruaj çka punon mirë dhe çka jo te grupet tona në Viber.
 Është kryer kur: Një lëndë e vërtetë e përdor dy javë, dhe gjërat e rëndësishme nuk humben.
 Grupi yt: Përditë, bashkë me Elda, Hana, Learta dhe Elios.
@@ -585,7 +585,7 @@ Tani duam ta bëjmë për të gjashtë fakultetet. Duam që të mbetet edhe pas 
 Të jemi të qartë: këtë mund ta përfundojmë edhe vetë. Por duam që sa më shumë studentë të jenë pjesë, sepse platforma është e të gjithëve.
 
 DETYRA JOTE: SONDAZHET DHE KLUBET
-Çka bën: E bën vendin ku studentët votojnë në sondazhe të shpejta dhe i gjejnë klubet e tyre. Këtu hyjnë edhe informatat për zgjedhjet studentore.
+Çka bën: E bën vendin ku studentët votojnë në sondazhe të shpejta dhe i gjejnë klubet e tyre. Këtu hyjnë edhe zgjedhjet studentore, së pari me një votim prove.
 Hapi i parë: Bëj listën e klubeve që ekzistojnë, dhe shkruaj 3 sondazhe që do t'u duheshin studentëve.
 Është kryer kur: Një sondazh i vërtetë është kryer, dhe çdo klub e ka faqen e vet.
 Grupi yt: Studentët, bashkë me Erza Z., Erza O. dhe Aulona.

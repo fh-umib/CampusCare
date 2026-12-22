@@ -1,24 +1,25 @@
 # CampusCare për krejt UMIB-në: propozim për ekipin
 
-22 dhjetor 2026. **Propozim, jo vendim.** Baza është [plani i Gentit deri në shkurt 2027](CampusCare-Plani-Shkurt-2027.pdf). Këtu janë vetëm ndryshimet që i propozojmë dhe pyetjet që duhen mbyllur.
+22 dhjetor 2026. **Propozim, jo vendim.** Baza është [plani i Gentit deri në shkurt 2027](CampusCare-Plani-Shkurt-2027.pdf). Këtu janë vetëm shtesat që i propozojmë dhe pyetjet që duhen mbyllur.
 
-Për takimin me profesorin është gati një [dokument me 2 faqe](takimi/CampusCare-ideja-per-profesorin.pdf). Atij i kërkojmë mendim, jo vendim.
+Për takimin me profesorin është gati një [dokument me 8 faqe](takimi/CampusCare-dokumenti-per-profesorin.pdf). Atij i kërkojmë mendim, jo vendim.
 
 ## Çka mbetet si në planin e Gentit
 
 - Sot, Njoftimet, Dokumentet, Pyet me burim, kampusi 3D dhe gjashtë sallat e muzeut
-- Hapja te FIMK-ja nga 16 shkurti, pastaj fakultetet tjera me radhë
+- **Fakultetet:** FIMK-ja nga 16 shkurti, të tjerat në mars dhe prill
+- **Bisedat:** grupe për çdo lëndë, me moderatorë
+- **Zgjedhjet:** me votë të fshehtë. Rregullat dhe datat i cakton universiteti, dhe deri atëherë bëhet vetëm votim prove. [Rregullorja e vitit 2017](https://umib.net/wp-content/uploads/2019/04/4.-Regulation-on-Student-Elections-of-the-University-of-Mitrovica.pdf) që gjetëm përshkruan votim me letër, prandaj e pyesim universitetin
+- **Serverin** dhe mirëmbajtjen e tij i jep universiteti
 - SMU-ja mbetet për notat, provimet dhe pagesat
 
-## Çka propozojmë të ndryshojë
+## Çka propozojmë të shtohet
 
-| Pjesa | Plani tani | Propozimi | Pse |
-|---|---|---|---|
-| Rruga | FIMK në shkurt, të tjerët në mars dhe prill | FIMK në shkurt, të tjerët mars deri qershor, **hapja e madhe në shtator dhe tetor** | Në tetor vijnë studentët e rinj, dhe provimet e janarit zgjasin 2–27 shkurt |
-| Zgjedhjet | Votim i vërtetë me votë të fshehtë | **Vetëm votim prove**, me një mjet ekzistues si [Belenios](https://www.belenios.org/) | [Rregullorja e vitit 2017](https://umib.net/wp-content/uploads/2019/04/4.-Regulation-on-Student-Elections-of-the-University-of-Mitrovica.pdf) që gjetëm përshkruan votim me letër. Nuk e dimë a është ndryshuar |
-| Bisedat | Grupe për çdo lëndë | **Një ose dy lëndë si provë** | Nuk gjetëm prova që një aplikacion i universitetit e zëvendëson Viberin |
-| AI-ja | Model përmes API-së | **Së pari zgjidhet ofruesi** | [OpenAI](https://platform.openai.com/docs/supported-countries), që e përdor kodi sot, nuk e ka Kosovën në listë. [Gemini API](https://ai.google.dev/gemini-api/docs/available-regions) e ka |
-| Hyrja | Vetëm me umib.net | umib.net, **me një rrugë rezervë** | Nuk e kemi të konfirmuar që çdo student e ka dhe e përdor llogarinë |
+| Pjesa | Propozimi | Pse |
+|---|---|---|
+| Rruga | **Hapja e madhe në vjeshtë**, pas marsit dhe prillit | Atëherë vijnë studentët e rinj |
+| AI-ja | **Së pari zgjidhet ofruesi** | [OpenAI](https://platform.openai.com/docs/supported-countries), që e përdor kodi sot, nuk e ka Kosovën në listë. [Gemini API](https://ai.google.dev/gemini-api/docs/available-regions) e ka |
+| Hyrja | umib.net, **me një rrugë rezervë** | Nuk e kemi të konfirmuar që çdo student e përdor llogarinë |
 
 ## Çka i japim përparësi
 
@@ -27,10 +28,10 @@ Këto i ka edhe plani i Gentit, por ende pa datë dhe pa përgjegjës:
 1. **Afatet:** bursat, Erasmusi dhe provimet në një vend, me linkun zyrtar.
 2. **Udhëzuesi për vitin e parë:** çka duhet bërë, kur dhe te kush.
 3. **Gjetja e sallës** në kampusin 3D.
-
-Këto dy i shtojmë:
-
 4. **Orari në kalendarin e telefonit.**
+
+Këtë e shtojmë:
+
 5. **"Raporto një problem"** me gjendje: u pranua, po zgjidhet, u krye.
 
 Muzeu 3D mbetet pjesa që na dallon dhe që e hap derën.
@@ -54,17 +55,16 @@ Secili hyn me PR të vogla dhe prek vetëm pjesën e vet. Flutura i bashkon PR-t
 
 ## Serveri dhe paratë
 
-- Serverin e kemi gjetur, dhe e rregullojmë pas financimit.
+- Serverin e jep universiteti, dhe e rregullojmë pas financimit.
 - Kërkesa te Këshilli Drejtues është 1,000 €. Mbështetja është e shpallur, por shuma dhe data nuk janë konfirmuar me shkrim.
 
 ## Genti, për ty
 
 Përgjigju te PR-ja, mjafton numri dhe një fjali.
 
-1. A pajtohesh me **votim prove** në vend të zgjedhjeve të vërteta në shkurt?
-2. A i lëmë **bisedat** vetëm për një ose dy lëndë në fillim?
-3. Çka **nuk** arrihet deri më 16 shkurt, sipas teje?
-4. A mund ta bësh **gjetjen e sallës** në kampusin 3D, dhe çka të duhet për të?
-5. A dalin gjashtë sallat deri në fund të shkurtit, apo tri tani dhe tri më vonë?
-6. Çka mungon këtu?
-7. A janë detyrat te [njeriu i duhur](EMAILAT-EKIPI.md), para se t'i dërgojmë emailat?
+1. Çka **nuk** arrihet deri më 16 shkurt, sipas teje?
+2. A mund ta bësh **gjetjen e sallës** në kampusin 3D, dhe çka të duhet për të?
+3. A dalin gjashtë sallat deri në fund të shkurtit, apo tri tani dhe tri më vonë?
+4. A pajtohesh me **hapjen e madhe në vjeshtë**, për studentët e rinj?
+5. Çka mungon këtu?
+6. A janë detyrat te [njeriu i duhur](EMAILAT-EKIPI.md), para se t'i dërgojmë emailat?
