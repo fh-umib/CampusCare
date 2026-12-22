@@ -2,7 +2,7 @@
 
 22 dhjetor 2026. **Draft, asnjë nuk është dërguar.** Genti, shikoji detyrat para se t'i dërgojmë: a janë te njeriu i duhur, dhe a mungon diçka?
 
-- 19 persona, në pesë grupe. Secili ka një detyrë, një hap të parë dhe një shenjë kur është kryer.
+- 21 persona, në pesë grupe. Secili ka një detyrë, një hap të parë dhe një shenjë kur është kryer.
 - Përgjigjen e presim brenda dy ditëve nga dërgimi.
 - Repo është publik. Prandaj këtu nuk ka mbiemra, adresa apo numra, dhe nuk shkruajmë kush pranoi ose refuzoi.
 
@@ -16,6 +16,7 @@
 | Hana | Njoftimet | Shiko njoftimet e fundit te umib.net dhe shëno cilat i duhen vërtet një studenti. |
 | Learta | Lëndët dhe dokumentet | Skico faqen e një lënde që e ke tani, me dokumentet që i përdor vërtet. |
 | Albatriti | Bisedat e lëndëve | Shkruaj çka punon mirë dhe çka jo te grupet tona në Viber. |
+| Elios | Orari në kalendarin e telefonit | Shtoje orarin tënd të një jave në kalendarin e telefonit, dhe shëno çka të duhej: ora, salla, lënda, kujtesa. |
 
 **Përgjigjet**
 
@@ -49,6 +50,7 @@
 |---|---|---|
 | Tringa | Mbrojtja e të dhënave | Bëj listën çka ruajmë sot për një student, pse na duhet, dhe sa gjatë. |
 | Zana | Hyrja me llogarinë umib.net | Pyet 5 studentë nga fakultete të ndryshme a e kanë dhe a e përdorin llogarinë umib.net. |
+| Rinori | Serveri dhe kopjet rezervë | Shkruaj në një faqe çka duhet të kontrollojmë çdo javë që faqja të mos bjerë dhe të mos humbin të dhënat. |
 | Enesi | Provat dhe raportimi i problemeve | Hape CampusCare në telefonin tënd dhe shkruaj 10 gjëra që nuk punojnë ose nuk kuptohen. |
 | Alberti | Pamja, gjuha dhe qasshmëria | Zgjidh dy faqe dhe shëno çdo fjalë anglisht dhe çdo vend ku shkronjat ose ngjyrat lexohen vështirë. |
 
@@ -82,7 +84,7 @@ DETYRA JOTE: FAQJA "SOT"
 Çka bën: E ndërton faqen që studenti e hap në mëngjes: ligjëratat e sotme, salla, ndryshimet dhe afatet.
 Hapi i parë: Skico në letër çka do të doje ta shihje vetë në mëngjes, dhe na trego si vjen orari te grupi yt.
 Është kryer kur: Studenti e di për 20 sekonda a mbahet ligjërata dhe ku.
-Grupi yt: Përditë, bashkë me Hana, Learta dhe Albatriti.
+Grupi yt: Përditë, bashkë me Hana, Learta, Albatriti dhe Elios.
 
 ÇKA TË LUS
 Brenda dy ditëve, më trego:
@@ -118,7 +120,7 @@ DETYRA JOTE: NJOFTIMET
 Çka bën: I sjell njoftimet zyrtare nga umib.net vetvetiu në CampusCare, të ndara sipas fakultetit. Studenti zgjedh cilat i vijnë në telefon.
 Hapi i parë: Shiko njoftimet e fundit te umib.net dhe shëno cilat i duhen vërtet një studenti.
 Është kryer kur: Një njoftim i ri i fakultetit del në CampusCare vetë, me linkun e burimit.
-Grupi yt: Përditë, bashkë me Elda, Learta dhe Albatriti.
+Grupi yt: Përditë, bashkë me Elda, Learta, Albatriti dhe Elios.
 
 ÇKA TË LUS
 Brenda dy ditëve, më trego:
@@ -154,7 +156,7 @@ DETYRA JOTE: LËNDËT DHE DOKUMENTET
 Çka bën: E ndërton faqen e lëndës, ku ligjëratat, detyrat dhe dokumentet gjenden me kërkim dhe nuk humben mes mesazheve.
 Hapi i parë: Skico faqen e një lënde që e ke tani, me dokumentet që i përdor vërtet.
 Është kryer kur: Një student e gjen dokumentin e një lënde për më pak se një minutë.
-Grupi yt: Përditë, bashkë me Elda, Hana dhe Albatriti.
+Grupi yt: Përditë, bashkë me Elda, Hana, Albatriti dhe Elios.
 
 ÇKA TË LUS
 Brenda dy ditëve, më trego:
@@ -190,7 +192,43 @@ DETYRA JOTE: BISEDAT E LËNDËVE
 Çka bën: E ndërton bisedën e lëndës. E provojmë së pari me një ose dy lëndë, me një moderator.
 Hapi i parë: Shkruaj çka punon mirë dhe çka jo te grupet tona në Viber.
 Është kryer kur: Një lëndë e vërtetë e përdor dy javë, dhe gjërat e rëndësishme nuk humben.
-Grupi yt: Përditë, bashkë me Elda, Hana dhe Learta.
+Grupi yt: Përditë, bashkë me Elda, Hana, Learta dhe Elios.
+
+ÇKA TË LUS
+Brenda dy ditëve, më trego:
+1. A je gati të na ndihmosh me këtë detyrë?
+2. Sa orë në javë mund të japësh në janar dhe shkurt?
+3. Nëse kjo detyrë nuk të përshtatet, cilën do ta doje?
+
+Nuk duhet të dish gjithçka. Fillojmë me hapin e parë, dhe punojmë bashkë.
+
+Faleminderit,
+Flutura
+```
+
+### Elios: orari në kalendarin e telefonit
+
+```text
+Përshëndetje Elios,
+
+Dua të ta tregoj një ide dhe të të ftoj të jesh pjesë e saj.
+
+IDEJA
+CampusCare është një platformë për studentët e UMIB-së: njoftimet, përgjigjet me burim, ndihma pa emër dhe kampusi 3D me muzeun, në një vend. Versionin e parë e ndërtuam në UPSHIFT, dhe mund ta provosh këtu:
+https://campuscare-platform.vercel.app
+
+Universiteti e ka shpallur se do ta përkrahë projektin:
+https://umib.net/permbyllet-me-sukses-punetoria-upshift-ne-uibm-dy-projekte-studentore-sigurojne-mbeshtetje-per-realizim/
+
+Tani duam ta bëjmë për të gjashtë fakultetet. Duam që të mbetet edhe pas nesh, si një dokument i gjallë i punës dhe i historisë së studentëve, që e ruajnë vetë studentët, gjeneratë pas gjenerate.
+
+Të jemi të qartë: këtë mund ta përfundojmë edhe vetë. Por duam që sa më shumë studentë të jenë pjesë, sepse platforma është e të gjithëve.
+
+DETYRA JOTE: ORARI NË KALENDARIN E TELEFONIT
+Çka bën: E bën që studenti t'i shtojë ligjëratat, provimet dhe afatet në kalendarin e telefonit me një klikim.
+Hapi i parë: Shtoje orarin tënd të një jave në kalendarin e telefonit, dhe shëno çka të duhej: ora, salla, lënda, kujtesa.
+Është kryer kur: Orari hapet saktë në iPhone dhe në Android, me orën dhe sallën e duhur.
+Grupi yt: Përditë, bashkë me Elda, Hana, Learta dhe Albatriti.
 
 ÇKA TË LUS
 Brenda dy ditëve, më trego:
@@ -622,7 +660,7 @@ DETYRA JOTE: MBROJTJA E TË DHËNAVE
 Çka bën: E udhëheq pjesën që e bën CampusCare të besueshëm: pëlqimi, njoftimi i privatësisë, fshirja e llogarisë dhe rregulli kush çka mund të shohë.
 Hapi i parë: Bëj listën çka ruajmë sot për një student, pse na duhet, dhe sa gjatë.
 Është kryer kur: Studenti e di çka ruhet, dhe mund ta fshijë llogarinë vetë.
-Grupi yt: Siguria dhe cilësia, bashkë me Zana, Enesi dhe Alberti.
+Grupi yt: Siguria dhe cilësia, bashkë me Zana, Rinori, Enesi dhe Alberti.
 
 ÇKA TË LUS
 Brenda dy ditëve, më trego:
@@ -658,7 +696,43 @@ DETYRA JOTE: HYRJA ME LLOGARINË UMIB.NET
 Çka bën: Bashkë me mua, e bën hyrjen me llogarinë e universitetit, dhe ndihmon kur të kalojmë te serveri i ri.
 Hapi i parë: Pyet 5 studentë nga fakultete të ndryshme a e kanë dhe a e përdorin llogarinë umib.net.
 Është kryer kur: Studenti hyn me një klikim, dhe vetëm studentët e UMIB-së kanë qasje.
-Grupi yt: Siguria dhe cilësia, bashkë me Tringa, Enesi dhe Alberti.
+Grupi yt: Siguria dhe cilësia, bashkë me Tringa, Rinori, Enesi dhe Alberti.
+
+ÇKA TË LUS
+Brenda dy ditëve, më trego:
+1. A je gati të na ndihmosh me këtë detyrë?
+2. Sa orë në javë mund të japësh në janar dhe shkurt?
+3. Nëse kjo detyrë nuk të përshtatet, cilën do ta doje?
+
+Nuk duhet të dish gjithçka. Fillojmë me hapin e parë, dhe punojmë bashkë.
+
+Faleminderit,
+Flutura
+```
+
+### Rinori: serveri dhe kopjet rezervë
+
+```text
+Përshëndetje Rinor,
+
+Dua të ta tregoj një ide dhe të të ftoj të jesh pjesë e saj.
+
+IDEJA
+CampusCare është një platformë për studentët e UMIB-së: njoftimet, përgjigjet me burim, ndihma pa emër dhe kampusi 3D me muzeun, në një vend. Versionin e parë e ndërtuam në UPSHIFT, dhe mund ta provosh këtu:
+https://campuscare-platform.vercel.app
+
+Universiteti e ka shpallur se do ta përkrahë projektin:
+https://umib.net/permbyllet-me-sukses-punetoria-upshift-ne-uibm-dy-projekte-studentore-sigurojne-mbeshtetje-per-realizim/
+
+Tani duam ta bëjmë për të gjashtë fakultetet. Duam që të mbetet edhe pas nesh, si një dokument i gjallë i punës dhe i historisë së studentëve, që e ruajnë vetë studentët, gjeneratë pas gjenerate.
+
+Të jemi të qartë: këtë mund ta përfundojmë edhe vetë. Por duam që sa më shumë studentë të jenë pjesë, sepse platforma është e të gjithëve.
+
+DETYRA JOTE: SERVERI DHE KOPJET REZERVË
+Çka bën: Kujdeset që CampusCare të punojë pa u ndalur: serveri, kopja rezervë e të dhënave dhe njoftimi kur diçka bie.
+Hapi i parë: Shkruaj në një faqe çka duhet të kontrollojmë çdo javë që faqja të mos bjerë dhe të mos humbin të dhënat.
+Është kryer kur: Kopja rezervë është rikthyer një herë me sukses, dhe ekipi e merr vesh i pari kur faqja bie.
+Grupi yt: Siguria dhe cilësia, bashkë me Tringa, Zana, Enesi dhe Alberti.
 
 ÇKA TË LUS
 Brenda dy ditëve, më trego:
@@ -694,7 +768,7 @@ DETYRA JOTE: PROVAT DHE RAPORTIMI I PROBLEMEVE
 Çka bën: I provon pjesët e reja para se t'i shohin studentët, dhe e ndërton “Raporto një problem” me gjendjen: u pranua, po zgjidhet, u krye.
 Hapi i parë: Hape CampusCare në telefonin tënd dhe shkruaj 10 gjëra që nuk punojnë ose nuk kuptohen.
 Është kryer kur: Çdo pjesë e re provohet në të paktën tre telefona para hapjes.
-Grupi yt: Siguria dhe cilësia, bashkë me Tringa, Zana dhe Alberti.
+Grupi yt: Siguria dhe cilësia, bashkë me Tringa, Zana, Rinori dhe Alberti.
 
 ÇKA TË LUS
 Brenda dy ditëve, më trego:
@@ -730,7 +804,7 @@ DETYRA JOTE: PAMJA, GJUHA DHE QASSHMËRIA
 Çka bën: I bën krejt faqet me një pamje të vetme, në shqip të qartë, të mira në telefon dhe të përdorshme edhe për persona me aftësi të kufizuara.
 Hapi i parë: Zgjidh dy faqe dhe shëno çdo fjalë anglisht dhe çdo vend ku shkronjat ose ngjyrat lexohen vështirë.
 Është kryer kur: Asnjë faqe nuk ka më anglisht, dhe gjithçka përdoret lehtë në telefon.
-Grupi yt: Siguria dhe cilësia, bashkë me Tringa, Zana dhe Enesi.
+Grupi yt: Siguria dhe cilësia, bashkë me Tringa, Zana, Rinori dhe Enesi.
 
 ÇKA TË LUS
 Brenda dy ditëve, më trego:

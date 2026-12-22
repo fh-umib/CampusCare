@@ -48,7 +48,7 @@ Nuk është këshillë juridike. E konfirmon një person i kualifikuar.
 
 ## Kush çka bën
 
-Ftojmë 19 persona, në pesë grupe: Përditë, Përgjigjet, Kampusi dhe muzeu, Studentët, Siguria dhe cilësia. Detyrat dhe emailat janë te [EMAILAT-EKIPI.md](EMAILAT-EKIPI.md). Ndarja është propozim derisa secili të thotë po.
+Ftojmë 21 persona, në pesë grupe: Përditë, Përgjigjet, Kampusi dhe muzeu, Studentët, Siguria dhe cilësia. Detyrat dhe emailat janë te [EMAILAT-EKIPI.md](EMAILAT-EKIPI.md). Ndarja është propozim derisa secili të thotë po.
 
 Secili hyn me PR të vogla dhe prek vetëm pjesën e vet. Flutura i bashkon PR-të, Genti udhëheq kampusin 3D dhe muzeun. Lëndët, bisedat, sondazhet dhe faqja Sot presin hyrjen dhe tabelën e lëndëve. Të tjerat mund të nisin menjëherë.
 
