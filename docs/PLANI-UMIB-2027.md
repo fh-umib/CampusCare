@@ -49,7 +49,7 @@ Nuk është këshillë juridike. E konfirmon një person i kualifikuar.
 
 ## Kush çka bën
 
-Ftojmë 21 persona, në pesë grupe: Përditë, Përgjigjet, Kampusi dhe muzeu, Studentët, Siguria dhe cilësia. Detyrat dhe emailat janë te [EMAILAT-EKIPI.md](EMAILAT-EKIPI.md). Ndarja është propozim derisa secili të thotë po.
+Ftojmë 22 veta, në pesë grupe: Përditë, Përgjigjet, Kampusi dhe muzeu, Studentët, Siguria dhe cilësia. Detyrat dhe emailat janë te [EMAILAT-EKIPI.md](EMAILAT-EKIPI.md). Ndarja është propozim derisa secili të thotë po.
 
 Secili hyn me PR të vogla dhe prek vetëm pjesën e vet. Flutura i bashkon PR-të, Genti udhëheq kampusin 3D dhe muzeun. Lëndët, bisedat, sondazhet dhe faqja Sot presin hyrjen dhe tabelën e lëndëve. Të tjerat mund të nisin menjëherë.
 
@@ -64,7 +64,7 @@ Përgjigju te PR-ja, mjafton numri dhe një fjali.
 
 1. Çka **nuk** arrihet deri më 16 shkurt, sipas teje?
 2. A mund ta bësh **gjetjen e sallës** në kampusin 3D, dhe çka të duhet për të?
-3. A dalin gjashtë sallat deri në fund të shkurtit, apo tri tani dhe tri më vonë?
-4. A pajtohesh me **hapjen e madhe në vjeshtë**, për studentët e rinj?
+3. ~~Gjashtë sallat.~~ Mbyllur te dokumenti final: FIMK, Ekonomik dhe Juridik deri më 31 janar, tri tjerat deri më 15 shkurt.
+4. ~~Hapja e madhe në vjeshtë.~~ Mbyllur: është te dokumenti final.
 5. Çka mungon këtu?
 6. A janë detyrat te [njeriu i duhur](EMAILAT-EKIPI.md), para se t'i dërgojmë emailat?
