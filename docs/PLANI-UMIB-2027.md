@@ -20,14 +20,20 @@ Për takimin me profesorin është gati një [dokument me 2 faqe](takimi/CampusC
 | AI-ja | Model përmes API-së | **Së pari zgjidhet ofruesi** | [OpenAI](https://platform.openai.com/docs/supported-countries), që e përdor kodi sot, nuk e ka Kosovën në listë. [Gemini API](https://ai.google.dev/gemini-api/docs/available-regions) e ka |
 | Hyrja | Vetëm me umib.net | umib.net, **me një rrugë rezervë** | Nuk e kemi të konfirmuar që çdo student e ka dhe e përdor llogarinë |
 
-## Çka shtojmë
+## Çka i japim përparësi
+
+Këto i ka edhe plani i Gentit, por ende pa datë dhe pa përgjegjës:
 
 1. **Afatet:** bursat, Erasmusi dhe provimet në një vend, me linkun zyrtar.
 2. **Udhëzuesi për vitin e parë:** çka duhet bërë, kur dhe te kush.
-3. **Gjetja e sallës**, dhe orari që futet në kalendarin e telefonit.
-4. **"Raporto një problem"** me gjendje: u pranua, po zgjidhet, u krye.
+3. **Gjetja e sallës** në kampusin 3D.
 
-Këto i dalin studentit në punë çdo javë. Muzeu 3D mbetet pjesa që na dallon dhe që e hap derën.
+Këto dy i shtojmë:
+
+4. **Orari në kalendarin e telefonit.**
+5. **"Raporto një problem"** me gjendje: u pranua, po zgjidhet, u krye.
+
+Muzeu 3D mbetet pjesa që na dallon dhe që e hap derën.
 
 ## Para studentëve të vërtetë
 
