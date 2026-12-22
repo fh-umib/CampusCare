@@ -297,7 +297,7 @@ Tani duam ta bëjmë për të gjashtë fakultetet. Duam që të mbetet edhe pas 
 Të jemi të qartë: këtë mund ta përfundojmë edhe vetë. Por duam që sa më shumë studentë të jenë pjesë, sepse platforma është e të gjithëve.
 
 DETYRA JOTE: FAKTET DHE BURIMET
-Çka bën: E udhëheq kontrollin e fakteve: çdo përgjigje e Pyet dhe e muzeut krahasohet me burimin nga një person i dytë. Punon ngushtë me Bleonin.
+Çka bën: E udhëheq kontrollin e fakteve: çdo përgjigje e Pyet dhe e muzeut krahasohet me burimin nga një person i dytë. Punon ngushtë me Bleonin. Bashkë me Grezën, i mbledh edhe fotot e krejt kampusit, brenda dhe jashtë, për versionin 3D.
 Hapi i parë: Bëj listën e fakteve që presin ende kontrollin e dytë, dhe kush mund t'i shikojë.
 Është kryer kur: Asnjë fakt nuk del në faqe pa burim dhe pa dy persona që e kanë parë.
 Grupi yt: Përgjigjet, bashkë me Bleoni, Kroni dhe Devletja.
