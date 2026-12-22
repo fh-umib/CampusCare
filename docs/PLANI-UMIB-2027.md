@@ -46,24 +46,11 @@ Nuk është këshillë juridike. E konfirmon një person i kualifikuar.
 - [ ] Studentit i thuhet qartë sa anonime është kërkesa, para se ta shkruajë
 - [ ] Kontaktet për raste krize, të konfirmuara me telefon
 
-## Dhjetë pjesë, një përgjegjës për secilën
+## Kush çka bën
 
-Emrat i vendosim pasi njerëzit të thonë po. Secili hyn me PR të vogla dhe prek vetëm pjesën e vet.
+Ftojmë 19 persona, në pesë grupe: Përditë, Përgjigjet, Kampusi dhe muzeu, Studentët, Siguria dhe cilësia. Detyrat dhe emailat janë te [EMAILAT-EKIPI.md](EMAILAT-EKIPI.md). Ndarja është propozim derisa secili të thotë po.
 
-| | Pjesa | Është kryer kur |
-|---|---|---|
-| 1 | Hapja te studentët: një ambasador në çdo fakultet, bisedat dhe provat | Gjashtë ambasadorë, 30–50 studentë e kanë provuar, problemet janë të shkruara |
-| 2 | Afatet dhe udhëzuesi për vitin e parë | Studenti i ri e di çka bën, kur dhe te kush |
-| 3 | Lëndët dhe dokumentet | Dokumenti gjendet për më pak se një minutë |
-| 4 | Pyet me AI | 100 pyetje të vërteta, asnjë datë e shpikur |
-| 5 | Bisedat e lëndëve dhe sondazhet | Një lëndë e përdor dy javë |
-| 6 | Muzeu i gjashtë fakulteteve, me Gentin | Fakulteti e ka konfirmuar tekstin e sallës |
-| 7 | Faqja Sot | Studenti e di për 20 sekonda a mbahet ligjërata dhe ku |
-| 8 | Hyrja me umib.net dhe serveri | Studenti hyn me një klikim |
-| 9 | Njoftimet nga umib.net | Njoftimi i ri del vetë, me burim |
-| 10 | Pamja, shqipja dhe qasshmëria | Asnjë faqe nuk ka më anglisht |
-
-Flutura i bashkon PR-të, Genti udhëheq kampusin 3D dhe muzeun. Pjesët 3, 5 dhe 7 presin hyrjen dhe tabelën e lëndëve. Të tjerat mund të nisin menjëherë.
+Secili hyn me PR të vogla dhe prek vetëm pjesën e vet. Flutura i bashkon PR-të, Genti udhëheq kampusin 3D dhe muzeun. Lëndët, bisedat, sondazhet dhe faqja Sot presin hyrjen dhe tabelën e lëndëve. Të tjerat mund të nisin menjëherë.
 
 ## Serveri dhe paratë
 
@@ -80,3 +67,4 @@ Përgjigju te PR-ja, mjafton numri dhe një fjali.
 4. A mund ta bësh **gjetjen e sallës** në kampusin 3D, dhe çka të duhet për të?
 5. A dalin gjashtë sallat deri në fund të shkurtit, apo tri tani dhe tri më vonë?
 6. Çka mungon këtu?
+7. A janë detyrat te [njeriu i duhur](EMAILAT-EKIPI.md), para se t'i dërgojmë emailat?
