@@ -49,7 +49,7 @@ Nuk është këshillë juridike. E konfirmon një person i kualifikuar.
 
 ## Kush çka bën
 
-Ftojmë 22 veta, në pesë grupe: Përditë, Përgjigjet, Kampusi dhe muzeu, Studentët, Siguria dhe cilësia. Detyrat dhe emailat janë te [EMAILAT-EKIPI.md](EMAILAT-EKIPI.md). Ndarja është propozim derisa secili të thotë po.
+Ftojmë 22 veta, në pesë grupe: Përditë, Përgjigjet, Kampusi dhe muzeu, Studentët, Siguria dhe cilësia. Detyrat dhe emailat janë te [#84](https://github.com/fh-umib/CampusCare/issues/84), me tekstet e Gentit. Ndarja është propozim derisa secili të thotë po.
 
 Secili hyn me PR të vogla dhe prek vetëm pjesën e vet. Flutura i bashkon PR-të, Genti udhëheq kampusin 3D dhe muzeun. Lëndët, bisedat, sondazhet dhe faqja Sot presin hyrjen dhe tabelën e lëndëve. Të tjerat mund të nisin menjëherë.
 
@@ -67,4 +67,4 @@ Përgjigju te PR-ja, mjafton numri dhe një fjali.
 3. ~~Gjashtë sallat.~~ Mbyllur te dokumenti final: FIMK, Ekonomik dhe Juridik deri më 31 janar, tri tjerat deri më 15 shkurt.
 4. ~~Hapja e madhe në vjeshtë.~~ Mbyllur: është te dokumenti final.
 5. Çka mungon këtu?
-6. A janë detyrat te [njeriu i duhur](EMAILAT-EKIPI.md), para se t'i dërgojmë emailat?
+6. ~~Detyrat dhe emailat.~~ Mbyllur: Genti i përgatiti te [#84](https://github.com/fh-umib/CampusCare/issues/84).
