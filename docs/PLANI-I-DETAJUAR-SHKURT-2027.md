@@ -2,7 +2,7 @@
 
 22 dhjetor 2026. Ky është plani i punës për ekipin. Për fakultetin dhe për printim është [PDF-ja me 3 faqe](CampusCare-Plani-Shkurt-2027.pdf). Hulumtimi me burime është te [`hulumtimi-2027/`](hulumtimi-2027/README.md).
 
-> **Ende në diskutim:** Flutura ka hapur [#81](https://github.com/fh-umib/CampusCare/pull/81) me ndryshime të propozuara për krejt UMIB-në: votimi, bisedat, ofruesi i AI-së, hyrja rezervë dhe rruga pas shkurtit. Ky dokument e tregon planin siç ishte para atij diskutimi. Kur të pajtohemi, përditësohet këtu.
+> **I barazuar me dokumentin final për profesorin** ([#81](https://github.com/fh-umib/CampusCare/pull/81)), 23 dhjetor. Të mbyllura: votimi prove, bisedat për çdo lëndë, serveri nga universiteti, fakultetet tjera në mars dhe prill, hapja e madhe në vjeshtë. Ende të hapura: ofruesi i AI-së dhe hyrja rezervë.
 
 ## Ideja
 
@@ -53,7 +53,7 @@ Provimet e janarit janë 2–27 shkurt dhe semestri veror nis më 16 shkurt. Pra
 
 ## Pjesët e punës
 
-Emrat vendosen kur ta ndajmë punën. Secila pjesë ka një përgjegjës dhe një zëvendës. [#81](https://github.com/fh-umib/CampusCare/pull/81) propozon një ndarje me dhjetë pjesë. Zgjedhim njërën.
+Emrat dhe detyrat janë te [#84](https://github.com/fh-umib/CampusCare/issues/84). Secila pjesë ka një përgjegjës dhe një zëvendës.
 
 ### A. Platforma dhe siguria
 - Serveri i universitetit: Docker, HTTPS me WebSocket, kopje rezervë çdo natë, mjedis prove. Vlerësimi ynë: 4 vCPU, 16 GB RAM, 300 GB disk.
@@ -126,7 +126,9 @@ Emrat vendosen kur ta ndajmë punën. Secila pjesë ka një përgjegjës dhe nj�
 
 ## Pas shkurtit
 
-Bisedat dhe orari i pesë fakulteteve tjera, aplikacioni në App Store, afatet nga Google Classroom, të dhënat nga SMU pa nota, pllakat në Braille dhe videot në gjuhën e shenjave.
+Fakultetet tjera hyjnë me radhë në mars dhe prill. Hapja e madhe është në vjeshtë, me studentët e rinj.
+
+Puna që vjen më pas: bisedat dhe orari i pesë fakulteteve tjera, aplikacioni në App Store, afatet nga Google Classroom, të dhënat nga SMU pa nota, pllakat në Braille dhe videot në gjuhën e shenjave.
 
 ## Rreziqet
 
