@@ -18,7 +18,9 @@
     "video:render": "npm run video:assets && remotion render video/remotion/index.ts CampusCareShowcase out/campuscare-showcase.mp4",
     "video:validate": "tsx video/scripts/validate-video.ts",
     "build": "npm run build --workspace frontend && npm run build --workspace backend",
-    "lint": "npm run lint --workspace frontend && npm run lint --workspace backend"
+    "lint": "npm run lint --workspace frontend && npm run lint --workspace backend",
+    "test": "npm test --workspace backend",
+    "check:pages": "node .github/scripts/check-pages.mjs"
   },
   "devDependencies": {
     "@remotion/cli": "^4.0.543",

@@ -39,3 +39,77 @@ jobs:
         env:
           # Test-only value so token tests can sign JWTs. Not used anywhere else.
           JWT_SECRET: ci-test-only-secret
+
+  files:
+    name: Changed files
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: No secrets files, no huge files, no edited migrations
+        run: node .github/scripts/check-changes.mjs "origin/$BASE"
+        env:
+          BASE: ${{ github.base_ref }}
+
+  database:
+    name: Database migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: campuscare
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # A throwaway database that exists only while this job runs.
+      DATABASE_URL: postgresql://postgres:ci-only@localhost:5432/campuscare
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run every migration on an empty database
+        run: npm run migrate --workspace backend
+
+      - name: Run them again, nothing may change
+        run: |
+          npm run migrate --workspace backend | tee second-run.log
+          ! grep "Running migration" second-run.log
+
+  pages:
+    name: Pages open on a phone
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the pages
+        run: npm run build --workspace frontend
+
+      - name: Open every public page
+        run: npm run check:pages
