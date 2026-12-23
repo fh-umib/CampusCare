@@ -14,7 +14,7 @@
     "seed:admin": "tsx src/database/seed_admin.ts",
     "migrate:notifications": "tsx src/database/migrate_notifications.ts",
     "lint": "eslint .",
-    "test": "node --import tsx --test 'src/**/*.test.ts'"
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
