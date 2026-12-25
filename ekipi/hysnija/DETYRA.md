@@ -16,7 +16,7 @@ Shkruaje te kjo dosje, në skedarin `ekipi/hysnija/hapi-1.md`. Nuk të duhet kod
 - **1. Sondazhet.** Një student, një përgjigje. Rezultati del pa emra.
 - **2. Klubet.** Çdo klub e ka faqen e vet, me një përgjegjës që e ka pranuar.
 - **3. Votimi prove.** Lista e atyre që kanë votuar ruhet ndarë nga votat, që vota të mbetet e fshehtë. Kandidatët janë të shpikur dhe shënohen “Provë”.
-- Shiko shembullin e Anilës te [#54](https://github.com/fh-umib/CampusCare/pull/54) për ide. Mos e merr të gjithë atë degë, sepse është e vjetër.
+- Shiko shembullin e Anila V. te [#54](https://github.com/fh-umib/CampusCare/pull/54) për ide. Mos e merr të gjithë atë degë, sepse është e vjetër.
 
 ## Pastaj: Ngjarjet e klubeve
 
