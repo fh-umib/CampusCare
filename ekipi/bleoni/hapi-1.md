@@ -38,6 +38,13 @@ Burimi: [Pyetjet e shpeshta të SMU-së](https://smu.umib.net/Home/Contact), [SM
 
 Në SMU: Njoftimet/Tjera → Apliko për bursë. Pas aplikimit në SMU, dokumentet dorëzohen në fakultet.
 
+Dokumentet që i kërkoi konkursi i fundit:
+
+- dëshmia e aplikimit për bursë në SMU
+- vërtetimi për statusin e studentit, nga fakulteti
+- pasqyra e notave, nga fakulteti
+- deklarata nën betim, e nënshkruar
+
 Afati i fundit ishte 18.11.2026 – 25.11.2026 dhe është mbyllur. Për afatin e ardhshëm: “Nuk e di”.
 
 Burimi: [SMU, bursa](https://smu.umib.net/BursaKerkesa) 🔒, [Konkursi për bursa, 17.11.2026](https://umib.net/wp-content/uploads/2026/11/Konkurs-per-ndarjen-e-bursave-universitare-per-studentet-e-studimeve-bachelor-dhe-master-te-UIBM.pdf)
@@ -104,9 +111,11 @@ Shënim: në SMU ka edhe e-Karriera → [Shpallje pune](https://smu.umib.net/Job
 
 ### 16. Ku informohem për shkëmbimet ndërkombëtare?
 
-Te Zyra për Bashkëpunim Ndërkombëtar dhe Kërkime Shkencore. Ajo i publikon thirrjet në umib.net dhe ua dërgon studentëve me email. Aplikimi bëhet te kjo zyrë, brenda afatit të thirrjes.
+Te Zyra për Bashkëpunim Ndërkombëtar dhe Kërkime Shkencore. Ajo i publikon thirrjet në umib.net dhe ua dërgon studentëve me email. Aplikimi bëhet te kjo zyrë, brenda afatit të thirrjes. Zyra është në Ndërtesën I, kati 0.
 
-Burimi: [Rregullorja për mobilitet, 04.09.2024](https://drive.google.com/file/d/18x66PKBbX-_8C1KFWYGoBbRwlwBsVZ0r/view), nenet 4, 5 dhe 16, [shembull i një thirrjeje, 21.12.2026](https://umib.net/thirrje-per-mobilitet-studentor-per-praktike-profesionale-erasmus-traineeship-mobility/)
+Thirrja e fundit është për praktikë profesionale Erasmus+ në Ankara, për 2 studentë të FIMK-së. Është e hapur deri më 04.01.2027.
+
+Burimi: [Rregullorja për mobilitet, 04.09.2024](https://drive.google.com/file/d/18x66PKBbX-_8C1KFWYGoBbRwlwBsVZ0r/view), nenet 4, 5 dhe 16, [thirrja për praktikë, 21.12.2026](https://umib.net/thirrje-per-mobilitet-studentor-per-praktike-profesionale-erasmus-traineeship-mobility/)
 
 Shënim: rregullorja e quan “Zyra për Bashkëpunim Ndërkombëtar”. Emri më i ri është te thirrja.
 
@@ -134,9 +143,13 @@ Shënim: mesatarja 9.0 për master është vetëm te rregullorja, konkursi nuk e
 
 Në SMU: Orari → Orari i provimeve. Orari shkarkohet si skedar për secilin afat. Orari i janarit shpallet më 18.01.2027.
 
-Burimi: [SMU, orari i provimeve](https://smu.umib.net/OrariProvimeveStudenti) 🔒, [Kalendari akademik 2026/2027](https://umib.net/wp-content/uploads/2026/12/KALENDARI-2026-2027.pdf)
+FIMK-ja e publikon orarin edhe në umib.net, te faqja e fakultetit → “Afate, orare, rezultate”. Aty janë data dhe ora për secilën lëndë.
 
-**Mungon:** ora dhe salla. Më 25.12.2026 faqja kishte 5 afate të vitit 2026, por të 5 butonat “SHKARKO” kishin të njëjtin link dhe kthyen skedar bosh.
+Burimi: [SMU, orari i provimeve](https://smu.umib.net/OrariProvimeveStudenti) 🔒, [orari i FIMK-së](https://umib.net/fakulteti-inxhinierise-mekanike-dhe-kompjuterike/orari-i-provimeve-fakulteti-i-inxhinierise-mekanike-dhe-kompjuterike/), [shembull: shtator 2026](https://umib.net/orari-i-provimeve-per-afatin-e-shtatorit-2026-2/), [Kalendari akademik 2026/2027](https://umib.net/wp-content/uploads/2026/12/KALENDARI-2026-2027.pdf)
+
+**Mungon:** orari i janarit, sepse ende nuk është shpallur. Salla nuk shkruhet gjithmonë: për shtatorin 2026 e kishte Inxhinieria Ekonomike, por jo Shkencat Kompjuterike.
+
+Shënim: më 25.12.2026 faqja në SMU kishte 5 afate të vitit 2026, por të 5 butonat “SHKARKO” kishin të njëjtin link dhe kthyen skedar bosh.
 
 ### 10. Çka bëj nëse një lëndë nuk më shfaqet në SMU?
 
@@ -164,11 +177,11 @@ Burimi: [Rregullorja për studimet bachelor, 07.11.2022](https://umib.net/wp-con
 
 ### 17. Ku i gjej rregulloret dhe formularët e UMIB-së?
 
-Rregulloret janë në umib.net, te faqja “Rregulloret”.
+Rregulloret janë në umib.net, te faqja “Rregulloret”. Formularët janë në fund të faqes së secilit fakultet, te “Formularë”. Për FIMK-në aty hapen ankesa, formulari për zyrtarizimin e punimit të diplomës dhe aplikimi për transfer.
 
-**Mungon:** një vend i përbashkët për formularët. Nuk e gjetëm.
+**Mungon:** disa formularë. Më 25.12.2026 “Aplikim për diplomë” nuk hapej te asnjë fakultet, “Fletëregjistrim për semestër” hapej vetëm te Teknologjia Ushqimore, dhe “Ankesa” vetëm te FIMK-ja dhe Teknologjia Ushqimore.
 
-Burimi: [Rregulloret](https://umib.net/rregulloret/)
+Burimi: [Rregulloret](https://umib.net/rregulloret/), [faqja e FIMK-së](https://umib.net/fakulteti-inxhinierise-mekanike-dhe-kompjuterike/)
 
 ### 19. A merret parasysh aktiviteti në klasë gjatë vlerësimit përfundimtar?
 
