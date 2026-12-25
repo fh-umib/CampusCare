@@ -29,8 +29,10 @@ Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issu
 
 | Kush | Detyra | Pastaj | Dega |
 |---|---|---|---|
-| [Arianiti](arianiti/DETYRA.md) | Përmbajtja e muzeut | Ndërtimi i sallave | `arianiti/muzeu` |
-| [Vesa](vesa/DETYRA.md) | Harta e sallave dhe zyrave | Profesorët dhe konsultimet | `vesa/sallat` |
+| [Arianiti](arianiti/DETYRA.md) | Muzeu: FIMK, Juridik, Ekonomik | Ndërtimi i sallave | `arianiti/muzeu` |
+| [Artiola](artiola/DETYRA.md) | Muzeu: Gjeoshkenca, Teknologji Ushqimore, Edukim | – | `artiola/muzeu` |
+| [Vesa](vesa/DETYRA.md) | Harta e sallave dhe zyrave | – | `vesa/sallat` |
+| [Eltoni](elton/DETYRA.md) | Profesorët dhe konsultimet | – | `elton/profesoret` |
 | [Greza](greza/DETYRA.md) | Fotot e kampusit | Të humburat | `greza/fotot` |
 | [Anila V.](anila-v/DETYRA.md) | Fotot e kampusit, me Grezën | – | `anila-v/fotot` |
 | [Gentiani](genti/DETYRA.md) | Kampusi 3D, muzeu dhe rishikimi | – | `genti/kampusi-3d-sallat` |
@@ -42,6 +44,8 @@ Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issu
 | [Erza Z.](erza-z/DETYRA.md) | Hapja te studentët | Sa po përdoret | `erza-z/hapja` |
 | [Erza O.](erza-o/DETYRA.md) | Mentorët | – | `erza-o/mentoret` |
 | [Hysnija](hysnija/DETYRA.md) | Sondazhet, klubet dhe votimi prove | Ngjarjet e klubeve | `hysnija/sondazhet` |
+| [Shkurtja](shkurtja/DETYRA.md) | Harta e aftësive | – | `shkurtja/aftesite` |
+| [Krenarja](krenarja/DETYRA.md) | Si ndihesh dhe stresi | – | `krenarja/mireqenia` |
 | [Aulona](aulona/DETYRA.md) | Fotot, videot dhe rrjetet sociale | Udhëzuesi brenda aplikacionit | `aulona/materialet` |
 
 ### Siguria dhe cilësia
@@ -65,7 +69,7 @@ Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issu
 Nuk ka afat. Ka vetëm rend, sepse disa pjesë ndërtohen mbi të tjerat.
 
 1. **Themeli:** Tringa (tabelat), Zana (hyrja), Alberti (pjesët e përbashkëta të pamjes) dhe Rinori (serveri). Këto PR i shikojmë të parat.
-2. **Nisin sot, pa pritur tabelat:** Hana, Bleoni, Anila I., Kroni, Devletja, Arianiti, Vesa, Greza, Anila V., Erza Z., Erza O., Hysnija, Aulona, Enesi dhe Gentiani.
+2. **Nisin sot, pa pritur tabelat:** Hana, Bleoni, Anila I., Kroni, Devletja, Arianiti, Artiola, Vesa, Eltoni, Greza, Anila V., Erza Z., Erza O., Hysnija, Shkurtja, Krenarja, Aulona, Enesi dhe Gentiani.
 3. **E bëjnë hapin e parë dhe skicën, pastaj presin tabelat:** Elda, Elios, Learta dhe Albatriti. Deri atëherë punojnë me të dhëna shembull.
 
 ## Një vend për çdo gjë
@@ -82,7 +86,8 @@ Përplasjet vijnë kur e njëjta gjë shkruhet në dy vende. Prandaj:
 | Skedarët e lëndëve | dokumentet | Learta |
 | Mesazhet në kohë reale | `backend/src/realtime/` | Albatriti |
 | Faktet me burim | faktet | Anila I. |
-| Kodet e sallave, siç shkruhen te dera | lista e sallave | Vesa |
+| Kodet e sallave dhe zyrave, siç shkruhen te dera | lista e sallave | Vesa |
+| Zyra dhe konsultimet e profesorit | lista e profesorëve | Eltoni |
 | Butonat, ngjyrat dhe shkronjat | pjesët e përbashkëta | Alberti |
 
 **Derisa orari të jetë gati**, ndryshimi i sallës shkruhet te Njoftimet, si sot. Kur orari të hyjë në `main`, Elda dhe Hana e bëjnë kalimin bashkë.
@@ -91,8 +96,9 @@ Përplasjet vijnë kur e njëjta gjë shkruhet në dy vende. Prandaj:
 
 - **Tri lloje bisedash.** Biseda e lëndës dhe grupet e studimit: Albatriti. Biseda pa emër me mentorin: Erza O. Klubet: Hysnija.
 - **Dy lloje raportimi.** Mesazh i keq në bisedë: Albatriti. Gabim në aplikacion: Enesi.
+- **Tri lloje ndihme.** Pa emër, me mentorin: Erza O. Një student që e di një gjë: Shkurtja. Si ndihem unë: Krenarja.
 - **Dy udhëzues.** Si funksionon universiteti: Kroni. Si përdoret CampusCare: Aulona.
-- **Tri lloje fotosh.** Ndërtesat pa njerëz: Greza me Anila V. Arritjet në muze: Arianiti. Rrjetet sociale: Aulona.
+- **Tri lloje fotosh.** Ndërtesat pa njerëz: Greza me Anila V. Arritjet në muze: Arianiti dhe Artiola. Rrjetet sociale: Aulona.
 - **Dy lloje ngjarjesh.** Hackathone, bursa dhe praktika: Devletja. Ngjarjet e klubeve: Hysnija.
 - **Faqja e lëndës** është e Leartës. Të tjerët ia japin pjesën e gatshme, nuk e ndryshojnë faqen.
 
