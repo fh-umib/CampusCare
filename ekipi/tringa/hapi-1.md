@@ -42,9 +42,13 @@ erDiagram
 | `rooms` | Sallat | kodi si te dera, ndërtesa, kati, lloji, si arrihet?, a arrihet me karrocë? |
 | `student_programs` | Ku studion studenti | studenti, programi, viti i studimit |
 | `enrolments` | Lëndët e studentit | studenti, lënda në semestër, grupi i ligjëratës?, grupi i ushtrimeve? |
-| `schedule_slots` | Orari i javës | lënda në semestër, grupi?, lloji, dita, fillon, mbaron, salla?, ligjëruesi?, vlen prej, vlen deri |
-| `schedule_changes` | Ndryshimi për një datë | ora e orarit, data, anuluar ose zhvendosur, data, ora dhe salla e re?, shënim?, kush e shkroi, kur |
+| `schedule_slots` | Orari i javës | lënda në semestër, grupi?, lloji, dita, fillon, mbaron, salla?, ligjëruesi?, vlen prej, vlen deri, burimi?, shembull |
+| `schedule_changes` | Ndryshimi për një datë | ora e orarit, data, anuluar ose zhvendosur, data, ora dhe salla e re?, shënim?, kush e shkroi?, kur |
 | `exams` | Provimet | lënda në semestër, afati, data dhe ora, sa zgjat?, salla?, burimi?, shembull |
+
+“Burimi” tregon nga erdhi orari ose provimi, për shembull linku te umib.net.
+
+“Kush e shkroi” mbetet bosh kur fshihet llogaria e atij personi. Ndryshimi i orarit mbetet, dhe llogaria mund të fshihet.
 
 ### Një shembull
 
@@ -64,11 +68,12 @@ Orari i javës nuk preket kur ndryshon një ditë. Ndryshimi shkruhet si rresht 
 
 Sot një llogari ka një rol: `student`, `mentor` ose `admin`. Na duhen edhe përfaqësues, moderator dhe staf.
 
-**Propozimi:** `users.role` mbetet siç është, dhe shtohet një tabelë `role_assignments`: personi, roli (përfaqësues, moderator, staf), për cilin fakultet, program ose lëndë, kush ia dha, prej kur dhe deri kur.
+**Vendosur me Fluturën:** `users.role` mbetet siç është, dhe shtohet një tabelë `role_assignments`: personi, roli (përfaqësues, moderator, staf), për cilin fakultet, program ose lëndë, kush ia dha?, prej kur dhe deri kur.
 
 - Përfaqësuesi mbetet student. Me një rol të vetëm do të duhej të zgjidhnim njërin.
 - Stafi i një fakulteti e ndryshon vetëm orarin e atij fakulteti.
 - Roli merret mbrapsht pa e prekur llogarinë.
+- “Kush ia dha” mbetet bosh kur fshihet llogaria e atij që e dha. Roli mbetet.
 
 Rolet i bëj në PR të veçantë, pas tabelave.
 
@@ -106,9 +111,8 @@ Për studentin shtohen vetëm programi, viti dhe lëndët me grupin. Nuk ruajmë
 ### Çka duhet rregulluar te privatësia
 
 1. Stresi dhe disponimi trajtohen si të dhëna shëndetësore: pëlqim i veçantë, ose nuk hapen.
-2. Niveli i stresit dhe disponimi shkruhen edhe te njoftimet dhe te `audit_logs`. Propozoj që aty të mbetet vetëm “u regjistrua”, pa vlerën.
-3. Teksti që mbetet pa emër mund ta tregojë prapë personin. Duhet vendosur a fshihet krejt.
-4. Fshirja duhet të punojë edhe për studentin që është në ekip.
+2. Teksti që mbetet pa emër mund ta tregojë prapë personin. Duhet vendosur a fshihet krejt.
+3. Fshirja duhet të punojë edhe për studentin që është në ekip.
 
 ## 5. Pyetjet para se ta bëj kodin
 
@@ -128,16 +132,19 @@ Për studentin shtohen vetëm programi, viti dhe lëndët me grupin. Nuk ruajmë
 1. A është një bisedë për lëndën në semestër, apo edhe nga një për çdo grup?
 2. A është moderatori për një lëndë, apo për krejt programin?
 
+**Hana**
+1. Te njoftimet lënda sot është vetëm tekst. A e lidhim me lëndën në semestër?
+
 **Vesa**
 1. A përsëritet i njëjti kod salle në të dy ndërtesat? Propozimi im: kodi është i vetëm brenda ndërtesës.
 
 **Zana**
 1. Studenti i zgjedh vetë lëndët, dhe askush nuk e konfirmon. A mjafton kjo për dokumentet dhe bisedat?
 
-**Flutura**
-1. A pajtohesh që rolet të jenë tabelë e veçantë?
-2. Kush përgjigjet për të dhënat te universiteti?
-3. Cili program i FIMK-së hyn si shembull, dhe si quhet zyrtarisht?
+**Flutura** (u përgjigj)
+1. Rolet: po, në tabelë të veçantë.
+2. Kush përgjigjet për të dhënat: Flutura e pyet universitetin. Tabelat nuk e presin këtë.
+3. Programi shembull: “Shkenca Kompjuterike dhe Inxhinieri”, i shënuar “Shembull”.
 
 ## 6. Pastaj
 
