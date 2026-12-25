@@ -1,6 +1,6 @@
 # Hapi 1: tabelat për një lëndë me orar, dhe çka ruajmë për një student
 
-**Gjendja:** propozim, ende pa kod. E shohin Elda, Eliosi, Learta dhe Albatriti para se të bëhet tabela, sepse pasi hyn në `main` nuk ndryshohet më.
+**Gjendja:** tetë tabelat e para janë bërë me kod: fakultetet, programet, lëndët, lëndët e programit, semestrat, lënda në semestër, programi i studentit dhe regjistrimi. Të tjerat janë ende propozim. I shohin Elda, Eliosi, Learta dhe Albatriti para se të bëhen, sepse pasi hyn në `main` tabela nuk ndryshohet më.
 
 ## 1. Vizatimi
 
@@ -33,7 +33,7 @@ erDiagram
 | Tabela | Çka ruan | Fushat |
 |---|---|---|
 | `faculties` | Fakultetet | kodi, emri |
-| `programs` | Programet | fakulteti, emri, niveli (bachelor, master), sa semestra, shembull |
+| `programs` | Programet | fakulteti, emri, niveli (bachelor, master), sa semestra?, shembull |
 | `courses` | Lëndët | emri, kodi?, ECTS?, shembull |
 | `program_courses` | Cila lëndë është te cili program | programi, lënda, semestri i studimit, obligative ose zgjedhore |
 | `semesters` | Semestrat | viti akademik, dimëror ose veror, fillon, mbaron |
@@ -41,7 +41,7 @@ erDiagram
 | `course_groups` | Grupet | lënda në semestër, emri, ligjëratë ose ushtrime |
 | `rooms` | Sallat | kodi si te dera, ndërtesa, kati, lloji, si arrihet?, a arrihet me karrocë? |
 | `student_programs` | Ku studion studenti | studenti, programi, viti i studimit |
-| `enrolments` | Lëndët e studentit | studenti, lënda në semestër, grupi i ligjëratës?, grupi i ushtrimeve? |
+| `enrolments` | Lëndët e studentit | studenti, lënda në semestër. Më vonë: grupi i ligjëratës?, grupi i ushtrimeve? |
 | `schedule_slots` | Orari i javës | lënda në semestër, grupi?, lloji, dita, fillon, mbaron, salla?, ligjëruesi?, vlen prej, vlen deri, burimi?, shembull |
 | `schedule_changes` | Ndryshimi për një datë | ora e orarit, data, anuluar ose zhvendosur, data, ora dhe salla e re?, shënim?, kush e shkroi?, kur |
 | `exams` | Provimet | lënda në semestër, afati, data dhe ora, sa zgjat?, salla?, burimi?, shembull |
@@ -148,9 +148,10 @@ Për studentin shtohen vetëm programi, viti dhe lëndët me grupin. Nuk ruajmë
 
 ## 6. Pastaj
 
-1. I mbledh përgjigjet dhe e ndreq vizatimin.
-2. Një PR vetëm me tabelat, leximin e tyre dhe një program të shënuar “Shembull”.
-3. PR për rolet.
-4. PR për privatësinë.
+1. PR-ja e parë: tetë tabelat, leximi i tyre dhe një program i shënuar “Shembull”.
+2. I mbledh përgjigjet dhe e ndreq vizatimin.
+3. Skedari i dytë: orari, ndryshimet, provimet, sallat dhe grupet.
+4. PR për rolet.
+5. PR për privatësinë.
 
 Te databaza e vërtetë nuk lëshoj asgjë. Atë e bën Flutura pasi ta kontrollojmë.
