@@ -16,7 +16,7 @@ Shkruaje te kjo dosje, në skedarin `ekipi/genti/hapi-1.md`. Nuk të duhet kod p
 - Të dy ndërtesat që shtypen, me hyrjet e tyre ([#83](https://github.com/fh-umib/CampusCare/pull/83)).
 - Modelin e përbashkët të muzeut `/muzeu/:fakulteti`, që Arianiti ta mbushë.
 - Gjetjen e sallës në 3D: ndërtesa, kati, salla. Kodet i merr nga lista e Vesës. Kjo varet nga përgjigjja jote te #81.
-- Listën e pamjeve që i duhen nga Greza dhe Anila.
+- Listën e pamjeve që i duhen nga Greza dhe Anila V.
 - Rishikimin e PR-ve, bashkë me Fluturën.
 
 ## Çka nuk bën ti
