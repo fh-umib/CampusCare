@@ -218,6 +218,46 @@ test('ordinary questions with similar words are still answered', () => {
   }
 });
 
+test('everyday words do not block an answer we have', () => {
+  // From the review of #95: these said "Nuk e di" although the fact exists.
+  const cases: Array<[string, string]> = [
+    ['Kur e kam provimin e parë në janar?', 'jan-provimet'],
+    ['Kur është provimi i parë i janarit?', 'jan-provimet'],
+    ['Kur e kam provimin e fundit në qershor?', 'qershor-provimet'],
+    ['Kur e kam provimin e mbetur në shtator?', 'shtator-provimet'],
+    ['Kur dalin notat e provimit të parë në janar?', 'jan-notat'],
+    ['Dua me kalu vitin, kur janë provimet e shtatorit?', 'shtator-provimet'],
+    ['Ku aplikoj për bursë këtë vit?', 'smu-bursa'],
+    ['Ku aplikoj për bursë, faleminderit shumë', 'smu-bursa'],
+    ['Dua të aplikoj për bursë, faleminderit shumë', 'smu-bursa'],
+    ['Ku aplikoj për bursë nëse jam në vitin e dytë?', 'smu-bursa'],
+    ['Si aplikoj për bursë me mesatare 9?', 'smu-bursa'],
+    ['Ku drejtohem për vërtetim?', 'smu-vertetimi']
+  ];
+  for (const [question, id] of cases) {
+    const result = ask(question);
+    assert.equal(result.status === 'found' ? result.facts[0].id : result.status, id, question);
+  }
+  const transfer = ask('Kujt i drejtohem për transfer?');
+  assert.equal(transfer.status, 'choose');
+  assert.ok(transfer.facts.every((fact) => fact.id.startsWith('transfer-')));
+  // Two sessions are named, so the student chooses.
+  assert.equal(ask('Nëse nuk e kaloj në qershor, kur është afati i shtatorit?').status, 'choose');
+  // Close to the ones above, but about something we do not know.
+  for (const question of [
+    'Kur e kam provimin e parë të Matematikës në janar?',
+    'Kur është provimi i pranimit në shtator?',
+    'Kur ishin provimet e janarit vitin e kaluar?',
+    'A do ta kaloj provimin në janar?',
+    'A mundem me aplikuar për bursë në vitin e parë?',
+    'Sa para është bursa këtë vit?',
+    'Sa është shuma e bursës?',
+    'Kujt i drejtohem për notat e janarit?'
+  ]) {
+    assert.equal(ask(question).status, 'unknown', question);
+  }
+});
+
 test('a new fact tagged with a topic answers it', () => {
   const cases: Array<[string, string]> = [
     ['A muj me refuzu notën?', 'refuzim'],

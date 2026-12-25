@@ -88,20 +88,30 @@ const TOPICS: Record<string, Signals> = {
   vleresim: { stems: ['vleresim', 'aktivitet', 'prezenc'] },
   // Why something does not work, and who to ask.
   arsye: { stems: [], exact: ['pse', 'perse'] },
-  kontakt: { stems: ['drejtohe'], exact: ['kujt'] },
+  kontakt: { stems: [], exact: ['kujt'] },
   // What will be in the exam, if I will pass, which professor grades higher.
   pyetjet: { stems: ['cilat pyetje', 'cfare pyetje'], exact: ['pyetjet'] },
-  kalim: { stems: [], exact: ['kaloj', 'kalu', 'kaluar', 'kaluara'] },
+  // Not every "kaloj": "Nëse nuk e kaloj në qershor, kur është afati i shtatorit?" is about dates.
+  kalim: { stems: ['a do ta kaloj', 'a do te kaloj', 'a e kaloj', 'a kam me kalu', 'a kam me e kalu'] },
+  kaluar: { stems: ['provimet e kaluar', 'provimeve te kaluar', 'vitin e kaluar', 'vitit te kaluar'] },
   krahasim: { stems: ['cili profesor', 'cilet profesor', 'nota me te larta', 'nota te larta'] }
 };
 
 /** Topics that count only together with "bursa". Where to apply is not one of them. */
 const SCHOLARSHIP_TOPICS: Record<string, Signals> = {
-  'bursa-kushtet': { stems: ['mesatar', 'kusht'], exact: ['vit', 'vitin'] },
+  // The year of study, not "këtë vit".
+  'bursa-kushtet': { stems: ['mesatar', 'kusht', 'vitin e pare', 'vitin e dyte', 'vitin e trete', 'vit te pare', 'vit te perserit'] },
   'bursa-dokumentet': { stems: ['dokument'] },
   'bursa-afati': { stems: ['mbyll'], exact: ['hapur', 'hapet'] },
-  'bursa-shuma': { stems: ['shum', 'sa student'], exact: ['para'] }
+  // Whole words: "faleminderit shumë" is not about the amount.
+  'bursa-shuma': { stems: ['sa student'], exact: ['para', 'shuma', 'shumen', 'shumes'] }
 };
+
+/** "Ku aplikoj për bursë?" asks for the place, whatever else the student says about themselves. */
+const WHERE_TO_APPLY = /\b(?:ku|si|qysh)\b.*\baplik/;
+
+/** "Provimin e parë" is not a course called "parë". */
+const EXAM_ORDER = ['pare', 'dyte', 'trete', 'fundit', 'radhes', 'ardhshem', 'mbetur', 'rregullt'];
 
 /** Words after "provimin e ..." that still mean a whole session, not one course. */
 const SESSION_WORDS = ['janar', 'shkurt', 'prill', 'qershor', 'shtator', 'tetor', 'vit', 'afat', 'semest', 'kusht'];
@@ -169,13 +179,16 @@ export function detectTopics(question: string, ideas = detectIdeas(question)) {
   for (const [topic, signals] of Object.entries(TOPICS)) {
     if (signalled(text, words, signals)) topics.add(topic);
   }
-  if (ideas.has('bursa')) {
+  // "Kujt i drejtohem për transfer?": the facts we have on these are a useful answer.
+  if (['transf', 'vertetim', 'transkript'].some((idea) => ideas.has(idea))) topics.delete('kontakt');
+  if (ideas.has('bursa') && !WHERE_TO_APPLY.test(text)) {
     for (const [topic, signals] of Object.entries(SCHOLARSHIP_TOPICS)) {
       if (signalled(text, words, signals)) topics.add(topic);
     }
   }
   // "Kur e kam provimin e Matematikës?" asks about one exam. We only know the whole session.
-  const course = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga)\s+([a-z]+)/)?.[1];
+  const exam = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga)\s+([a-z]+)(?:\s+(?:i|e|te|nga)\s+([a-z]+))?/);
+  const course = exam && EXAM_ORDER.includes(exam[1]) ? exam[2] : exam?.[1];
   if (course && !ideas.has('paraqit') && !SESSION_WORDS.some((word) => wordMatches(course, word))) topics.add('provimi-i-lendes');
   // Registering a course is not registering the semester.
   if (ideas.has('regjistr') && !ideas.has('semestr') && words.some((word) => /^l[ea]nd/.test(word))) topics.add('regjistrimi-i-lendes');
