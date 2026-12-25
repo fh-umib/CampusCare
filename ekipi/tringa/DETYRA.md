@@ -63,7 +63,7 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 ## Kush pret kë
 
 - Ti pret nga [Flutura](../flutura/DETYRA.md): kush përgjigjet për të dhënat te universiteti.
-- Punën tënde e presin: [Elda](../elda/DETYRA.md), [Hana](../hana/DETYRA.md), [Learta](../learta/DETYRA.md), [Albatriti](../albatriti/DETYRA.md), [Elios](../elios/DETYRA.md), [Anila](../anila/DETYRA.md), [Vesa](../vesa/DETYRA.md), [Zana](../zana/DETYRA.md). Trego sapo të hyjë në `main`.
+- Punën tënde e presin: [Elda](../elda/DETYRA.md), [Hana](../hana/DETYRA.md), [Learta](../learta/DETYRA.md), [Albatriti](../albatriti/DETYRA.md), [Elios](../elios/DETYRA.md), [Anila I.](../anila/DETYRA.md), [Vesa](../vesa/DETYRA.md), [Zana](../zana/DETYRA.md). Trego sapo të hyjë në `main`.
 
 ## Është gati kur
 

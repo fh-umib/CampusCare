@@ -3,7 +3,7 @@
 **Dega jote:** `arianiti/muzeu`  
 **Grupi:** Kampusi dhe muzeu
 
-**Qëllimi:** Të gjashtë fakultetet e kanë sallën e vet, me tekst që e ka konfirmuar fakulteti.
+**Qëllimi:** FIMK-ja, Juridiku dhe Ekonomiku e kanë sallën e vet, me tekst që e ka konfirmuar fakulteti.
 
 ## Hapi i parë
 
@@ -14,7 +14,7 @@ Shkruaje te kjo dosje, në skedarin `ekipi/arianiti/hapi-1.md`. Nuk të duhet ko
 ## Çka bën ti
 
 - Për çdo sallë: historia, arritjet, burimi i secilës dhe idetë për pamjen.
-- Rendi: FIMK (është live), Juridik, Ekonomik, pastaj Gjeoshkenca, Teknologji Ushqimore dhe Edukim.
+- Tri salla: FIMK (është live), Juridik dhe Ekonomik.
 - Fillo nga shënimet te `docs/hulumtimi-2027/`. Janë mbledhur me AI, prandaj hape çdo link dhe krahasoje.
 
 ## Pastaj: Ndërtimi i sallave
@@ -27,9 +27,10 @@ E nis kur e para është në `main`.
 
 | Kjo | E ka |
 |---|---|
+| Sallat Gjeoshkenca, Teknologji Ushqimore dhe Edukim | [Artiola](../artiola/DETYRA.md) |
 | Kampusi 3D dhe kodi i muzeut | [Gentiani](../genti/DETYRA.md) |
 | Fotot e ndërtesave | [Greza](../greza/DETYRA.md) |
-| Kontrolli i dytë i fakteve | [Anila](../anila/DETYRA.md) |
+| Kontrolli i dytë i fakteve | [Anila I.](../anila/DETYRA.md) |
 
 ## Skedarët e tu
 
@@ -37,7 +38,9 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 **I krijon ti:**
 
-- `frontend/src/pages/museum/content/`
+- `frontend/src/pages/museum/content/fimk.ts`
+- `frontend/src/pages/museum/content/juridik.ts`
+- `frontend/src/pages/museum/content/ekonomik.ts`
 
 **Ekzistojnë:**
 
@@ -49,13 +52,13 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 ## Është gati kur
 
-- [ ] Çdo arritje ka burim publik dhe është parë nga Anila.
+- [ ] Çdo arritje ka burim publik dhe është parë nga Anila I.
 - [ ] Fakulteti e ka konfirmuar tekstin.
 - [ ] Asnjë emër dhe asnjë foto personi pa pëlqim.
 
 ## Kujdes
 
-- Edukimi nuk ka pranuar studentë të rinj sipas konkurseve që i pamë. Pyete fakultetin para se ta shkruash sallën.
+- Merru vesh me Artiolën, që të gjashtë sallat të kenë të njëjtin rend.
 - Fotot nga umib.net duan leje me shkrim.
 
 ## Fjalia e parë për agjentin tënd

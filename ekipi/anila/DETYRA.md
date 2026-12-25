@@ -1,4 +1,4 @@
-# Anila: Faktet dhe burimet
+# Anila I.: Faktet dhe burimet
 
 **Dega jote:** `anila/faktet`  
 **Grupi:** Përgjigjet
@@ -16,7 +16,6 @@ Shkruaje te kjo dosje, në skedarin `ekipi/anila/hapi-1.md`. Nuk të duhet kod p
 - Kontrollin e fakteve të Pyet dhe të muzeut: burimi, data kur u lexua, dhe deri kur vlen.
 - Konfirmimin e rrugëve të SMU-së me një student që hyn në SMU, buton për buton.
 - Rregullin me një faqe: çka quhet burim i mirë dhe çka jo.
-- Bashkë me Grezën, fotot e kampusit. Greza e mban listën, ti ndihmon me një pjesë.
 
 ## Pastaj: Faqja për faktet
 
@@ -32,6 +31,7 @@ E nis kur e para është në `main`.
 | Si i zgjedh Pyet përgjigjet | [Bleoni](../bleoni/DETYRA.md) |
 | Mbledhja e historisë së muzeut | [Arianiti](../arianiti/DETYRA.md) |
 | Teksti i udhëzuesit | [Kroni](../kroni/DETYRA.md) |
+| Fotot e kampusit | [Anila V.](../anila-v/DETYRA.md) dhe [Greza](../greza/DETYRA.md) |
 
 ## Skedarët e tu
 
@@ -59,10 +59,11 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 ## Kujdes
 
+- Dosjen `Anila/` e ka shkruar Anila V. Aty janë faktet e para me burim. Pyete atë kur diçka nuk është e qartë.
 - Formën e `facts.ts` mos e ndrysho pa e pyetur Bleonin, sepse Pyet lexon prej aty.
 
 ## Fjalia e parë për agjentin tënd
 
 ```text
-Lexo AGENTS.md, CONTRIBUTING.md, ekipi/README.md dhe ekipi/anila/DETYRA.md. Unë jam Anila. Puno vetëm te skedarët që i kam në listë. Para se të shkruash kod, më trego me pak fjalë çka do të bësh dhe çka ekziston tashmë. Nëse diçka nuk është e qartë ose prek pjesën e tjetrit, ndalu dhe më pyet.
+Lexo AGENTS.md, CONTRIBUTING.md, ekipi/README.md dhe ekipi/anila/DETYRA.md. Unë jam Anila I. Puno vetëm te skedarët që i kam në listë. Para se të shkruash kod, më trego me pak fjalë çka do të bësh dhe çka ekziston tashmë. Nëse diçka nuk është e qartë ose prek pjesën e tjetrit, ndalu dhe më pyet.
 ```
