@@ -1,15 +1,17 @@
 # Rishikimi i PR-ve
 
-Flutura dhe unë i shikojmë. Mjafton njëri. PR-në time e miraton Flutura, dhe anasjelltas.
+Çdo punë e shikon një i dytë:
+
+- **PR-të e mia** i shikon dhe i bashkon Flutura.
+- **PR-të e Fluturës** i shikoj dhe i bashkoj unë.
+- **PR-të e ekipit** i shikon njëri prej nesh, pasi t'i ketë parë përgjegjësi i grupit.
 
 ## Presin tani
 
 | PR | Çka është | Gjendja |
 |---|---|---|
-| [#87](https://github.com/fh-umib/CampusCare/pull/87) | Dosjet e ekipit | Kontrollet janë të gjelbra, pret miratimin tim |
-| [#86](https://github.com/fh-umib/CampusCare/pull/86) | Pastrimi i dokumenteve | Kontrollet janë të gjelbra, pret miratimin tim |
-| [#81](https://github.com/fh-umib/CampusCare/pull/81) | Plani për UMIB-në | Pret tri përgjigjet e mia |
-| [#83](https://github.com/fh-umib/CampusCare/pull/83) | Hyrja e Objektit 1 | E imja, ende *Draft* |
+| [#81](https://github.com/fh-umib/CampusCare/pull/81) | Plani për UMIB-në | E Fluturës. Pret tri përgjigjet e mia, pastaj e bashkoj unë |
+| [#83](https://github.com/fh-umib/CampusCare/pull/83) | Hyrja e Objektit 1 | E imja, ende *Draft*. E bashkon Flutura |
 
 Të vjetra, vendoset çka mbyllet: #2, #4, #5, #8, #54, #56.
 

@@ -12,11 +12,10 @@ Detyra e plotë: [DETYRA.md](DETYRA.md).
 | 2 | Modeli i përbashkët i muzeut | Nuk ka nisur | [muzeu.md](muzeu.md) |
 | 3 | Gjetja e sallës në 3D | Nuk ka nisur, pret kodet nga Vesa | [gjetja-e-salles.md](gjetja-e-salles.md) |
 | 4 | Lista e fotove për Grezën dhe Anila V. | Lista është gati | [fotot.md](fotot.md) |
-| 5 | Rishikimi i PR-ve, bashkë me Fluturën | Dy PR presin | [rishikimi.md](rishikimi.md) |
+| 5 | Rishikimi i PR-ve, bashkë me Fluturën | Punët e Fluturës i shikoj dhe i bashkoj unë, të miat Flutura | [rishikimi.md](rishikimi.md) |
 
 ## Çka pret nga unë
 
-- [ ] Shikimi i [#87](https://github.com/fh-umib/CampusCare/pull/87) dhe [#86](https://github.com/fh-umib/CampusCare/pull/86)
 - [ ] Përgjigjja te [#81](https://github.com/fh-umib/CampusCare/pull/81): çka nuk arrihet, gjetja e sallës, çka mungon
 - [ ] Shikimi im i #83 në telefon
 
