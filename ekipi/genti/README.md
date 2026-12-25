@@ -10,7 +10,7 @@ Detyra e plotë: [DETYRA.md](DETYRA.md).
 |---|---|---|---|
 | 1 | Mbyllja e [#83](https://github.com/fh-umib/CampusCare/pull/83): hyrja e Objektit 1 | Gati, përveç videos përfundimtare dhe provës në telefon | [hapi-1.md](hapi-1.md) |
 | 2 | Modeli i përbashkët i muzeut | Nuk ka nisur | [muzeu.md](muzeu.md) |
-| 3 | Gjetja e sallës në 3D | Nuk ka nisur, pret kodet nga Vesa | [gjetja-e-salles.md](gjetja-e-salles.md) |
+| 3 | Gjetja e sallës në 3D | Bëhet. Pret kodet, fotot dhe planet e kateve | [gjetja-e-salles.md](gjetja-e-salles.md) |
 | 4 | Lista e fotove për Grezën dhe Anila V. | Lista është gati | [fotot.md](fotot.md) |
 | 5 | Rishikimi i PR-ve, bashkë me Fluturën | Punët e Fluturës i shikoj dhe i bashkoj unë, të miat Flutura | [rishikimi.md](rishikimi.md) |
 
@@ -23,14 +23,13 @@ Detyra e plotë: [DETYRA.md](DETYRA.md).
 
 - **Greza dhe Anila V.** presin listën e fotove. Është te [fotot.md](fotot.md).
 - **Arianiti** pret modelin e sallës. Tekstet i mbledh ndërkohë.
-- **Unë** pres nga Vesa kodet e sallave, dhe nga Greza fotot e një kati.
+- **Unë** pres nga Vesa kodet e sallave, nga Greza dhe Anila V. fotot, dhe planet e kateve.
 
 ## Rendi kur të nisim
 
 1. Videoja dhe prova në telefon, pastaj mbyllet #83.
 2. Modeli i muzeut, që Arianiti të mos presë.
-3. Gjetja e sallës, sapo Vesa ta ketë një kat.
-4. Brendësia e ndërtesave vjen e fundit.
+3. Gjetja e sallës dhe brendësia e ndërtesave, kat për kat, sapo të kemi fotot dhe planet.
 
 ## Degët
 
