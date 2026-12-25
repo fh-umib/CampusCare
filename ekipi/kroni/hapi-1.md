@@ -17,7 +17,7 @@ SMU është sistemi ku studentët mund t'i shohin dhe t'i menaxhojnë shumë nga
 **Hapat për kyçje:**
 1. Hape faqen e SMU-së.
 2. Shkruaje numrin personal dhe fjalëkalimin.
-3. Nëse kyçesh për herë të parë, mund të të kërkohet ta ndryshosh fjalëkalimin.
+3. Nëse kyçesh për herë të parë, ndryshoje fjalëkalimin menjëherë.
 4. Pas kyçjes, mund t'i përdorësh shërbimet që janë të disponueshme për studentët.
 
 Nëse e harron fjalëkalimin, përdore mundësinë për rikthimin e tij në faqen e kyçjes. Nëse llogaria bllokohet pas disa tentimeve të pasuksesshme, mund të duhet të presësh deri në 60 minuta ose të kontaktosh administratorin e SMU-së.
@@ -72,6 +72,8 @@ Për orarin e provimeve dhe paraqitjen e tyre përdoren dy shërbime të ndryshm
 5. Ndiqi hapat që shfaqen në sistem.
 
 **Kujdes:** Provimi mund të paraqitet vetëm kur afati për paraqitjen e provimeve është i hapur. Kontrollo datën dhe afatin para se ta paraqesësh provimin.
+
+**Shënim:** Rruga dhe procedura e paraqitjes së provimeve duhet të konfirmohen në SMU para se të konsiderohen të verifikuara.
 
 **Kur?** Gjatë afatit zyrtar për paraqitjen e provimeve.
 
@@ -180,15 +182,18 @@ Ky shërbim të mundëson t'i kontrollosh fletëpagesat që janë të disponuesh
 
 Biblioteka Universitare u mundëson studentëve të përdorin dhe të huazojnë libra për nevojat e tyre akademike.
 
+**Regjistrimi në bibliotekë:**
+- Studenti duhet ta plotësojë formularin e regjistrimit në bibliotekë.
+
 **Rregullat kryesore të huazimit:**
 - Një student mund të huazojë deri në 3 libra.
 - Afati maksimal i huazimit është 20 ditë.
 - Afati mund të vazhdohet nëse libri nuk është rezervuar nga një student tjetër.
-- Në rast të kthimit me vonesë, studenti mund të mos ketë të drejtë të huazojë libra për një muaj pas kthimit të librit.
+- Në rast të kthimit me vonesë, huazimi pezullohet për 1 muaj nga dita e kthimit të librit.
 
 **Rregullat gjatë qëndrimit në bibliotekë:**
-- Nuk lejohet përdorimi i telefonit në mënyrë që pengon të tjerët.
-- Nuk lejohet dëgjimi i muzikës pa kufje.
+- Nuk lejohet përdorimi i telefonit.
+- Nuk lejohet dëgjimi i muzikës.
 - Nuk lejohet konsumimi i ushqimit.
 - Ndalohet pirja e duhanit.
 
@@ -272,6 +277,21 @@ Për pyetje ose informata shtesë, studentët mund të kontaktojnë Universiteti
 
 - [Faqja zyrtare e kontakteve](https://umib.net/kontakti/)
 - [Administrata e FIMK-së](https://umib.net/fakulteti-inxhinierise-mekanike-dhe-kompjuterike/administrata/)
+
+---
+
+## Për t'u konfirmuar
+
+Përpara se ky udhëzues të konsiderohet plotësisht i verifikuar, duhet të konfirmohen edhe këto informata:
+
+1. **Biblioteka:** Vendi dhe orari aktual i punës.
+2. **Regjistrimi në bibliotekë:** Çfarë dokumentesh nevojiten për regjistrim.
+3. **Shërbimi për Studentë në FIMK:** Vendi ku ndodhet zyra dhe orari aktual i punës.
+4. **Dokumentet administrative:** Cilat dokumente merren ose dorëzohen vetëm në zyrë.
+5. **Vërtetimi online:** A pranohet vërtetimi digjital pa vulë fizike.
+6. **Paraqitja e provimeve:** Të konfirmohet rruga dhe procedura e saktë në SMU.
+
+Këto informata duhet të konfirmohen drejtpërdrejt në bibliotekë ose te Shërbimi për Studentë i FIMK-së.
 
 ---
 
