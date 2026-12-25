@@ -1,239 +1,276 @@
 # Udhëzues për studentët e vitit të parë – SMU
 
+**E kontrolluar në SMU më 25.12.2026.**
+
 ## 1. Si të kyçesh në SMU?
 
-SMU (Sistemi Menaxhues i Universitetit) është platforma online ku studentët mund të përdorin shërbimet universitare.
+SMU (Sistemi Menaxhues i Universitetit) përdoret për shërbimet online të studentëve.
 
-**Çka duhet të bësh?**
-
-1. Hape faqen zyrtare të SMU-së.
-2. Kliko te **Qasja**.
-3. Shkruaj numrin e ID-së studentore ose numrin personal, sipas fushës së paraqitur.
-4. Shkruaj fjalëkalimin.
-5. Pas kyçjes, do të hapet profili yt studentor, ku mund t'i përdorësh shërbimet e SMU-së.
-
-**Kur?** Sa herë që të nevojitet të përdorësh shërbimet studentore.
-
-**Ku?** Në platformën zyrtare SMU.
-
-**Linku zyrtar:** https://smu.umib.net/
-
----
-
-## 2. Si të zgjedhësh lëndët obligative dhe zgjedhore?
-
-Përmes SMU-së, studentët mund t'i shohin lëndët që u takojnë sipas nivelit të studimeve, fakultetit, departamentit dhe semestrit.
-
-**Çka duhet të bësh?**
-
-1. Hape faqen zyrtare të SMU-së.
-2. Kliko te **Qasja** dhe kyçu me të dhënat e tua studentore.
-3. Hape menynë **Lëndët/fletparaqitjet**.
-4. Zgjidh **Zgjedh lëndët obligative/zgjedhore**.
-5. Përzgjidh nivelin e studimeve, fakultetin dhe departamentin.
-6. Zgjidh semestrin përkatës për t'i parë lëndët.
-
-**Kur?** Gjatë periudhës së përzgjedhjes së lëndëve ose kur dëshiron të kontrollosh lëndët që i përkasin semestrit tënd.
-
-**Ku?** Në platformën SMU, te kategoria **Lëndët/fletparaqitjet**.
-
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Zgjedhja e lëndëve obligative/zgjedhore: https://smu.umib.net/StudeniLendaProfesori
-
-**Kujdes:** Shfaqja e lëndëve në këtë faqe nuk do të thotë domosdoshmërisht se ato janë regjistruar. Ndiq procedurën e përzgjedhjes sipas udhëzimeve të universitetit.
-
----
-
-## 3. Si ta gjesh orarin e ligjëratave dhe provimeve?
-
-Përmes SMU-së, studentët mund t'i kontrollojnë oraret e ligjëratave dhe provimeve.
-
-**Çka duhet të bësh?**
+**Linku:** https://smu.umib.net/
 
 1. Hape platformën SMU.
-2. Kliko te **Qasja** dhe kyçu me numrin personal ose ID-në studentore dhe fjalëkalimin tënd.
-3. Pasi të kyçesh, hap kategorinë **Orari**.
-4. Zgjidh **Orari i ligjëratave** për të parë orarin e ligjëratave.
-5. Zgjidh **Orari i provimeve** për të parë orarin e provimeve.
+2. Shkruaj numrin personal dhe fjalëkalimin.
+3. Pas kyçjes, mund t'i përdorësh shërbimet e disponueshme.
+4. Nëse është hera e parë që kyçesh, ndryshoje fjalëkalimin menjëherë.
 
-**Kur duhet ta kontrollosh?**
+**Nëse fjalëkalimi nuk funksionon:**
+- Përdore opsionin “Keni harruar fjalëkalimin!” në faqen e kyçjes.
+- Pas disa tentimeve të pasuksesshme, llogaria mund të bllokohet për 60 minuta.
+- Nëse problemi vazhdon, kontakto administratorin e SMU-së.
 
-- Orarin e ligjëratave para fillimit të semestrit dhe gjatë tij.
-- Orarin e provimeve para dhe gjatë afatit të provimeve.
+**Pyetje të shpeshta për SMU:**  
+https://smu.umib.net/Home/Contact
 
-**Ku?** Në platformën zyrtare SMU, te kategoria **Orari**.
+## 2. Si t'i zgjedhësh lëndët obligative dhe zgjedhore?
 
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Orari i ligjëratave: https://smu.umib.net/OrariStudenti
-- Orari i provimeve: https://smu.umib.net/OrariProvimeveStudenti
+**Linku:** https://smu.umib.net/StudeniLendaProfesori
 
-**Shënim:** Nëse shfaqet faqja e kyçjes, duhet të kyçesh me llogarinë tënde studentore për të vazhduar te shërbimi përkatës.
+1. Kyçu në SMU.
+2. Hape menynë “Lëndët”.
+3. Zgjedh nënmenynë për zgjedhjen e lëndëve obligative dhe zgjedhore.
+4. Kontrollo lëndët që të shfaqen.
 
----
+**Kujdes:** Shfaqja e një lënde në platformë nuk do të thotë domosdoshmërisht se je regjistruar në të.
 
-## 4. Si t'i kontrollosh rezultatet e provimeve?
+## 3. Ku mund ta shoh orarin e ligjëratave dhe ushtrimeve?
 
-Për t'i kontrolluar rezultatet e provimeve, studentët mund ta përdorin shërbimin përkatës në platformën SMU.
+**Linku:** https://smu.umib.net/OrariStudenti
 
-**Çka duhet të bësh?**
+- Kyçu në SMU.
+- Hape linkun e orarit.
+- Kontrollo orarin e ligjëratave dhe ushtrimeve.
 
-1. Hape platformën SMU.
-2. Kliko te **Qasja** dhe kyçu me numrin personal ose ID-në studentore dhe fjalëkalimin tënd.
-3. Pasi të kyçesh, hap kategorinë **Shkarko**.
-4. Zgjidh **Shkarko rezultatet**.
-5. Kontrollo rezultatet që janë publikuar në platformë.
+## 4. Ku mund ta shoh orarin dhe si t'i paraqes provimet?
 
-**Kur?** Pas përfundimit të provimeve, kur publikohen rezultatet.
+**Orari i provimeve:**  
+https://smu.umib.net/OrariProvimeveStudenti
 
-**Ku?** Në platformën zyrtare SMU, te kategoria **Shkarko**.
+**Paraqitja e provimeve:**
 
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Shkarko rezultatet: https://smu.umib.net/ShikoRezultatet
+1. Kyçu në SMU.
+2. Hape menynë “Fletëparaqitjet”.
+3. Zgjedh opsionin për paraqitjen e provimeve.
+4. Ndiq udhëzimet e platformës.
 
-**Shënim:** Rezultatet mund të shfaqen vetëm pasi të jenë publikuar nga personat përgjegjës.
+**Pyetje të shpeshta për SMU:**  
+https://smu.umib.net/Home/Contact
 
----
+## 5. Ku mund t'i shoh rezultatet dhe transkriptën?
 
-## 5. Si t'i shkarkosh materialet mësimore?
+**Rezultatet e provimeve:**  
+https://smu.umib.net/ShikoRezultatet
 
-Përmes SMU-së, studentët mund të kërkojnë dhe të shkarkojnë materialet mësimore të publikuara për lëndët e tyre.
+- Kyçu në SMU.
+- Kontrollo rezultatet e provimeve.
+- Sipas udhëzimeve të SMU-së, rezultatet mund të gjenden edhe te menyja “Fletëparaqitjet”.
 
-**Çka duhet të bësh?**
+**Transkripta:**
 
-1. Hape platformën SMU.
-2. Kliko te **Qasja** dhe kyçu me numrin personal ose ID-në studentore dhe fjalëkalimin tënd.
-3. Pasi të kyçesh, hap kategorinë **Shkarko**.
-4. Zgjidh **Shkarko materialet mësimore**.
-5. Gjej materialin e lëndës që të nevojitet dhe shkarkoje, nëse është i publikuar.
+1. Kyçu në SMU.
+2. Hape menynë “Tjera...”.
+3. Zgjedh opsionin për transkriptën.
 
-**Kur?** Gjatë semestrit, kur të nevojiten materialet për ligjërata dhe ushtrime.
+Transkripta mund të shikohet përmes platformës. Për dokumentin zyrtar dhe vulosjen, kontakto Zyrën për Shërbime Studentore.
 
-**Ku?** Në platformën zyrtare SMU, te kategoria **Shkarko**.
+## 6. Ku mund t'i shkarkoj materialet mësimore?
 
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Shkarko materialet mësimore: https://smu.umib.net/ShkarkoMaterialin
+**Linku:** https://smu.umib.net/ShkarkoMaterialin
 
-**Shënim:** Disponueshmëria e materialeve varet nga publikimi i tyre në platformë.
+- Kyçu në SMU.
+- Hape shërbimin për shkarkimin e materialeve.
+- Zgjedh materialin që të nevojitet.
 
----
+## 7. Ku mund ta shoh syllabuset e lëndëve?
 
-## 6. Si ta gjesh syllabusin e lëndëve?
+**Linku:** https://smu.umib.net/SyllabusiStudenti
 
-Syllabusi përmban informata rreth përmbajtjes së lëndës, temave që trajtohen dhe organizimit të saj.
+- Kyçu në SMU.
+- Hape shërbimin e syllabuseve.
+- Kontrollo përmbajtjen dhe informatat e lëndëve.
 
-**Çka duhet të bësh?**
+## 8. Ku mund t'i shoh njoftimet e universitetit?
 
-1. Hape platformën SMU.
-2. Kliko te **Qasja** dhe kyçu me numrin personal ose ID-në studentore dhe fjalëkalimin tënd.
-3. Pasi të kyçesh, hap kategorinë **Shkarko**.
-4. Zgjidh **Syllabusi**.
-5. Gjej syllabusin e lëndës që të intereson dhe shiko ose shkarko dokumentin, nëse është i disponueshëm.
+**Linku:** https://smu.umib.net/Home/Njoftimet
 
-**Kur?** Në fillim të semestrit dhe gjatë tij, për t'u informuar rreth përmbajtjes dhe organizimit të lëndëve.
+- Kyçu në SMU.
+- Hape shërbimin e njoftimeve.
+- Kontrollo informatat dhe njoftimet e publikuara.
 
-**Ku?** Në platformën zyrtare SMU, te kategoria **Shkarko**.
+## 9. Ku mund t'i shoh semestrat e regjistruar?
 
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Syllabusi: https://smu.umib.net/SyllabusiStudenti
+**Linku:** https://smu.umib.net/ShowSemestriStudenti
 
-**Shënim:** Dokumentet shfaqen nëse janë të publikuara në platformë.
+- Kyçu në SMU.
+- Hape shërbimin për semestrat.
+- Kontrollo semestrat që i ke të regjistruar.
 
----
+## 10. Si mund të kërkoj vërtetim online?
 
-## 7. Si t'i kontrollosh njoftimet në SMU?
+**Linku:** https://smu.umib.net/DigitalAttestation
 
-Përmes kategorisë **Njoftimet**, studentët mund të informohen rreth informatave dhe njoftimeve të publikuara në platformë.
+- Kyçu në SMU.
+- Hape shërbimin për vërtetime.
+- Ndiq udhëzimet që shfaqen në platformë.
 
-**Çka duhet të bësh?**
+**Shënim:** Nëse kërkohet vulë ose dokument fizik, konfirmoje me Zyrën për Shërbime Studentore nëse vërtetimi online pranohet pa vulë.
 
-1. Hape platformën SMU.
-2. Kliko te **Qasja** dhe kyçu me numrin personal ose ID-në studentore dhe fjalëkalimin tënd.
-3. Pasi të kyçesh, hap kategorinë **Njoftimet**.
-4. Zgjidh **Njoftimet** për t'i parë informacionet e publikuara.
+## 11. Ku mund t'i shoh fletëpagesat?
 
-**Kur?** Rregullisht gjatë semestrit, sidomos para provimeve dhe gjatë periudhave të regjistrimit të semestrit.
+**Linku:** https://smu.umib.net/FletePagesaStudenti
 
-**Ku?** Në platformën zyrtare SMU, te kategoria **Njoftimet**.
-
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Njoftimet: https://smu.umib.net/Home/Njoftimet
-
-**Shënim:** Kontrolloji njoftimet rregullisht për të mos humbur informata të rëndësishme për studimet.
-
----
-
-## 8. Si t'i kontrollosh semestrat e regjistruar?
-
-Përmes këtij shërbimi, studentët mund të kontrollojnë semestrat që figurojnë të regjistruar në llogarinë e tyre studentore.
-
-**Çka duhet të bësh?**
-
-1. Hape platformën SMU.
-2. Kliko te **Qasja** dhe kyçu me numrin personal ose ID-në studentore dhe fjalëkalimin tënd.
-3. Pasi të kyçesh, hap kategorinë **Njoftimet**.
-4. Zgjidh **Semestrat e regjistruara**.
-5. Kontrollo semestrat që shfaqen në llogarinë tënde studentore.
-
-**Kur?** Pas regjistrimit të një semestri dhe kur dëshiron të kontrollosh semestrat që figurojnë në sistem.
-
-**Ku?** Në platformën zyrtare SMU, te kategoria **Njoftimet**.
-
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Semestrat e regjistruara: https://smu.umib.net/ShowSemestriStudenti
-
-**Shënim:** Informacionet shfaqen sipas të dhënave të regjistruara në sistem.
+- Kyçu në SMU.
+- Hape shërbimin e fletëpagesave.
+- Kontrollo informatat e pagesave.
 
 ---
 
-## 9. Si të kërkosh vërtetim online në SMU?
+# Pjesa II – Informata të tjera të rëndësishme për studentët
 
-SMU ofron një shërbim të emërtuar **Vërtetimi ONLINE**, përmes të cilit studentët mund të kërkojnë informata ose dokumente që lidhen me statusin e tyre studentor.
+## 12. Si të përdorësh Bibliotekën Universitare?
+
+Biblioteka Universitare u mundëson studentëve të përdorin literaturë dhe libra për nevojat e tyre akademike.
+
+**Çka kryhet aty?**
+- Regjistrimi i studentëve si përdorues të bibliotekës.
+- Huazimi dhe kthimi i librave.
+
+**Si të regjistrohesh?**
+
+1. Drejtohu te Biblioteka Universitare.
+2. Plotëso formularin e regjistrimit në vetë bibliotekën.
+3. Ndiq udhëzimet e stafit për huazimin e librave.
+
+**Rregullat e huazimit:**
+- Studenti mund të huazojë deri në 3 libra.
+- Afati maksimal i huazimit është 20 ditë.
+- Afati mund të vazhdohet nëse libri nuk është rezervuar nga një student tjetër.
+- Në rast të vonesës në kthimin e librit, studentit i ndalohet huazimi i librave për një muaj pas kthimit të tyre.
+
+**Rregullat gjatë qëndrimit në bibliotekë:**
+- Nuk lejohet përdorimi i telefonit.
+- Nuk lejohet dëgjimi i muzikës.
+- Nuk lejohet konsumimi i ushqimit.
+- Ndalohet duhani.
+
+**Kur?** Kur të nevojitet literaturë për ligjërata, ushtrime ose studim individual.
+
+**Ku?** Lokacioni i bibliotekës: Për t'u konfirmuar.
+
+**Orari:** Për t'u konfirmuar.
+
+**Çfarë duhet të marrësh me vete për regjistrim?** Për t'u konfirmuar.
+
+**Rregullorja zyrtare e Bibliotekës (2022):**  
+https://umib.net/wp-content/uploads/2022/11/Vendim-i-Senatit-Aprovohet-draft-Rregullorja-per-Bibliotek.pdf
+
+**Shënim:** Për rregullat e huazimit përdoret rregullorja e vitit 2022, jo rregullorja e vjetër e vitit 2020.
+
+## 13. Ku të drejtohesh për shërbime studentore në FIMK?
+
+Zyra për Shërbime Studentore është një nga pikat ku studentët mund të drejtohen për çështje administrative që lidhen me studimet.
+
+**Çka kryhet aty?**
+
+Shërbimet konkrete që ofrohen nga zyra: Për t'u konfirmuar.
 
 **Çka duhet të bësh?**
 
-1. Hape platformën SMU.
-2. Kliko te **Qasja** dhe kyçu me numrin personal ose ID-në studentore dhe fjalëkalimin tënd.
-3. Pasi të kyçesh, hap kategorinë **Shkarko**.
-4. Zgjidh **Vërtetimi ONLINE**.
-5. Kontrollo udhëzimet që shfaqen në platformë dhe ndiqi për të vazhduar me kërkesën.
+1. Kontrollo nëse kërkesa jote mund të kryhet përmes SMU-së.
+2. Nëse kërkohet shërbim fizik, drejtohu te Zyra për Shërbime Studentore.
+3. Pyet për procedurën dhe dokumentet që nevojiten për kërkesën tënde.
 
-**Kur?** Kur të nevojitet një vërtetim që lidhet me studimet e tua.
+**Kur?** Kur ke nevojë për ndihmë ose shërbime administrative që lidhen me studimet.
 
-**Ku?** Në platformën zyrtare SMU, te kategoria **Shkarko**.
+**Ku?** Objekti, lokacioni dhe kodi i zyrës: Për t'u konfirmuar.
 
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Vërtetimi ONLINE: https://smu.umib.net/DigitalAttestation
+**Orari:** Për t'u konfirmuar.
 
-**Shënim:** Ndiq udhëzimet e paraqitura në platformë për të kuptuar procedurën e kërkesës dhe marrjes së vërtetimit.
+**Çfarë duhet të marrësh me vete?** Varet nga kërkesa që dëshiron të kryesh: Për t'u konfirmuar.
+
+**Burimet zyrtare:**
+- Orari i punës me studentë (dokument i vitit 2020): https://umib.net/wp-content/uploads/2020/10/Puna-Me-Studente.pdf
+- Kontaktet zyrtare: https://umib.net/kontakti/
+- Administrata: https://umib.net/administrata/
+
+**Shënim:** Dokumenti i orarit është i vitit 2020. Orari aktual duhet të konfirmohet në FIMK para publikimit.
+
+## 14. Ku mund t'i gjesh dokumentet dhe formularët e FIMK-së?
+
+Universiteti ofron formularë dhe dokumente për procedura të ndryshme administrative.
+
+**Faqja zyrtare e FIMK-së:**  
+https://umib.net/fakulteti-inxhinierise-mekanike-dhe-kompjuterike/
+
+Formularët e FIMK-së gjenden në fund të kësaj faqeje.
+
+**Shërbimet dhe dokumentet që mund të përdoren online përmes SMU-së:**
+- Vërtetimi ONLINE.
+- Fletëpagesat.
+- Rezultatet e provimeve.
+- Transkripta për shikim.
+- Aplikimi për diplomë.
+- Aplikimi për transfer.
+
+**Formularët e FIMK-së:**
+
+Në fund të faqes zyrtare të FIMK-së mund të gjenden formularë si:
+- Fletëaplikacioni.
+- Fletëregjistrimi për semestër.
+- Fletëpagesa.
+- Aplikimi për diplomë.
+- Statusi i diplomës.
+- Aplikimi për transfer.
+- Verifikimi i dokumenteve.
+- Formulari për zyrtarizimin e punimit të diplomës.
+- Ankesa.
+
+**Kujdes:** Jo të gjitha procedurat kryhen domosdoshmërisht vetëm online. Për dokumentet që kërkojnë vulë ose dorëzim fizik, kontakto Zyrën për Shërbime Studentore.
+
+**Cilat dokumente duhet të merren fizikisht në zyrë dhe çfarë nevojitet për secilin?** Për t'u konfirmuar.
+
+**A pranohet Vërtetimi ONLINE pa vulë?** Për t'u konfirmuar.
+
+## 15. Si të veprosh nëse dëshiron të ankohesh për një notë?
+
+Sipas doracakut për studentë të vitit 2021, ankesa për notë bëhet me shkrim dhe i drejtohet dekanit brenda 2 ditëve të punës pas publikimit të rezultateve.
+
+**Çka duhet të bësh?**
+
+1. Kontrollo rezultatet e provimit në SMU.
+2. Nëse dëshiron të ankohesh, përgatit ankesën me shkrim.
+3. Drejtoje ankesën te dekani sipas procedurës zyrtare.
+
+**Kujdes:** Ky afat është marrë nga doracaku i vitit 2021 dhe duhet të konfirmohet nëse vazhdon të jetë në fuqi.
+
+**Burimi:**  
+https://umib.net/manual-per-studente/
+
+## 16. Kontaktet zyrtare të universitetit
+
+Për informata shtesë ose për konfirmimin e procedurave, studentët mund të përdorin kontaktet zyrtare të universitetit.
+
+**Burimet:**
+- Kontaktet zyrtare: https://umib.net/kontakti/
+- Administrata e universitetit: https://umib.net/administrata/
+
+**Kontakt i përgjithshëm:** info@umib.net
+
+**Adresa e universitetit:** Rr. Ukshin Kovaçica, 40000 Mitrovicë, Kosovë.
+
+**Shënim:** Për çështje specifike, drejtohu te zyra përkatëse dhe përdor vetëm kontaktet zyrtare të publikuara nga universiteti.
 
 ---
 
-## 10. Si t'i kontrollosh pagesat në SMU?
+## Shënim për verifikimin e dokumentit
 
-Përmes shërbimit **Pagesat**, studentët mund të kontrollojnë informatat që lidhen me pagesat e tyre në platformën SMU.
+Informatat e mëposhtme mbeten për t'u konfirmuar në FIMK:
 
-**Çka duhet të bësh?**
+1. Lokacioni i bibliotekës dhe orari aktual i punës.
+2. Dokumentet që duhen për regjistrim në bibliotekë.
+3. Lokacioni dhe kodi i Zyrës për Shërbime Studentore.
+4. Orari aktual i Zyrës për Shërbime Studentore.
+5. Dokumentet që duhet të merren fizikisht në zyrë dhe procedura për secilin.
+6. Nëse Vërtetimi ONLINE pranohet pa vulë.
+7. Nëse afati dyditor për ankesë ndaj notës vazhdon të jetë në fuqi.
 
-1. Hape platformën SMU.
-2. Kliko te **Qasja** dhe kyçu me numrin personal ose ID-në studentore dhe fjalëkalimin tënd.
-3. Pasi të kyçesh, hap kategorinë **Pagesat/kërkesat**.
-4. Zgjidh **Pagesat**.
-5. Shiko informatat që paraqiten në shërbimin Pagesat dhe ndiq udhëzimet përkatëse.
-
-**Kur?** Kur të nevojitet të kontrollosh informatat rreth pagesave që lidhen me studimet, sidomos gjatë regjistrimit të semestrit.
-
-**Ku?** Në platformën zyrtare SMU, te kategoria **Pagesat/kërkesat**.
-
-**Linket zyrtare:**
-- Hyrja në SMU: https://smu.umib.net/
-- Pagesat: https://smu.umib.net/FletePagesaStudenti
-
-**Shënim:** Për të përdorur këtë shërbim, duhet të jesh i kyçur me llogarinë tënde studentore.
+**Data e konfirmimit të këtyre informatave:** Për t'u plotësuar pas kontaktimit me zyrat përkatëse.
