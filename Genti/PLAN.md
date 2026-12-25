@@ -7,7 +7,7 @@ Draft v0.2, 14 Dec 2026, written by Genti with an AI assistant. **A proposal for
 ## 0. To confirm first
 
 - **The problem we stated in the UPSHIFT application.** The plan must match it. Whatever we pitch has to be the same problem.
-- **Judging criteria and grant rules.** We have not read them yet. Ask the organizers (kosovoupshift@gmail.com) or check the info pack. Until then the winning ideas below are assumptions about what a social-impact jury values: a sharp problem, proof that real people have it, a solution that works, and a way to keep it alive.
+- **Judging criteria and grant rules.** We have not read them yet. Ask the organizers or check the info pack. Until then the winning ideas below are assumptions about what a social-impact jury values: a sharp problem, proof that real people have it, a solution that works, and a way to keep it alive.
 - **Each person's real skills.** Section 3 is a first guess. Swap roles freely.
 - **Workshop hours per day** (Fri 18 to Sun 20 Dec).
 

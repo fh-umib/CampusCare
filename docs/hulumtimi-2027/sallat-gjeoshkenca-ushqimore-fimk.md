@@ -232,7 +232,6 @@ Exhibits:
 | FIMK missing: MASHTI STEM 2025, 2nd and 3rd | **Confirmed**, 23.12.2025: 2nd and 3rd in the technology field. The same call gave **FGJ** 2nd place in science, which the doc does not mention. |
 | FIMK missing: JunctionX Prizren 2025, four finalist teams | **Confirmed**, 10.06.2025: 4 of the 6 finalists, 16 students, 21–23 May. |
 | (Ekonomik, outside my scope) StartLab360 2026, 3rd place | **Incomplete:** UIBM teams took **2nd and 3rd** ([post 16.11.2026](https://umib.net/uibm-promovon-inovacionin-dhe-ndermarresine-permes-bashkepunimit-me-institutin-edutask/)). The post names no faculties, so confirm with the faculty before crediting Ekonomik. |
-| UPSHIFT news: CampusCare supported by the University | **Confirmed** ([post 21.12.2026](https://umib.net/permbyllet-me-sukses-punetoria-upshift-ne-uibm-dy-projekte-studentore-sigurojne-mbeshtetje-per-realizim/)). The post also says in public that the team plans to extend the museum to all faculties. |
 
 ---
 
