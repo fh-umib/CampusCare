@@ -33,10 +33,10 @@ erDiagram
 | Tabela | Çka ruan | Fushat |
 |---|---|---|
 | `faculties` | Fakultetet | kodi, emri |
-| `programs` | Programet | fakulteti, emri, niveli (bachelor, master), sa semestra?, shembull |
+| `programs` | Programet | fakulteti, emri, niveli (bachelor, master), plani i studimit (p.sh. “2022” ose “2026-2031”), sa semestra?, shembull |
 | `courses` | Lëndët | emri, kodi?, ECTS?, shembull |
 | `program_courses` | Cila lëndë është te cili program | programi, lënda, semestri i studimit, obligative ose zgjedhore |
-| `semesters` | Semestrat | viti akademik, dimëror ose veror, fillon, mbaron |
+| `semesters` | Semestrat | viti akademik, dimëror ose veror, fillon, mbaron? |
 | `course_offerings` | Lënda në një semestër | lënda, semestri |
 | `course_groups` | Grupet | lënda në semestër, emri, ligjëratë ose ushtrime |
 | `rooms` | Sallat | kodi si te dera, ndërtesa, kati, lloji, si arrihet?, a arrihet me karrocë? |

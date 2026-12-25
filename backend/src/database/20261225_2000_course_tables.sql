@@ -14,16 +14,19 @@ CREATE TABLE IF NOT EXISTS faculties (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- The same program has one row per study plan, because each plan has its own courses:
+-- first-year students can follow a new plan while the older years finish the previous one.
 CREATE TABLE IF NOT EXISTS programs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   faculty_id UUID NOT NULL REFERENCES faculties(id),
   name VARCHAR(200) NOT NULL CHECK (char_length(trim(name)) > 0),
   level VARCHAR(20) NOT NULL CHECK (level IN ('bachelor', 'master')),
+  study_plan VARCHAR(9) NOT NULL CHECK (study_plan ~ '^20[0-9]{2}(-20[0-9]{2})?$'),
   -- Empty when we have no source for it.
   semester_count SMALLINT CHECK (semester_count BETWEEN 1 AND 12),
   is_sample BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  UNIQUE (faculty_id, name, level)
+  UNIQUE (faculty_id, name, level, study_plan)
 );
 
 -- No unique code or name: two programs may teach different courses with the same name.
@@ -51,7 +54,8 @@ CREATE TABLE IF NOT EXISTS semesters (
   academic_year CHAR(7) NOT NULL CHECK (academic_year ~ '^20[0-9]{2}/[0-9]{2}$'),
   season VARCHAR(10) NOT NULL CHECK (season IN ('dimeror', 'veror')),
   starts_on DATE NOT NULL,
-  ends_on DATE NOT NULL,
+  -- Empty until the university publishes it.
+  ends_on DATE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (academic_year, season),
   CHECK (ends_on > starts_on)

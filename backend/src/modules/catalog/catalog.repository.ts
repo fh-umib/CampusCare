@@ -5,6 +5,8 @@ export type Program = {
   id: string;
   name: string;
   level: 'bachelor' | 'master';
+  /** "2022" or "2026-2031". The same program has one row per plan. */
+  studyPlan: string;
   semesterCount: number | null;
   isSample: boolean;
   facultyId: string;
@@ -12,13 +14,13 @@ export type Program = {
 };
 export type Course = { id: string; name: string; code: string | null; ects: number | null; isSample: boolean };
 export type ProgramCourse = Course & { studySemester: number; kind: 'obligative' | 'zgjedhore' };
-/** Dates are plain days, "2027-02-16", with no time zone. */
-export type Semester = { id: string; academicYear: string; season: 'dimeror' | 'veror'; startsOn: string; endsOn: string };
+/** Dates are plain days, "2027-02-16", with no time zone. `endsOn` is null until it is published. */
+export type Semester = { id: string; academicYear: string; season: 'dimeror' | 'veror'; startsOn: string; endsOn: string | null };
 /** `id` is the offering: the course in one semester. */
 export type Offering = { id: string; course: Course; semester: Semester };
 export type StudentProgram = { studyYear: number; program: Program };
 
-const programColumns = `p.id, p.name, p.level, p.semester_count AS "semesterCount", p.is_sample AS "isSample",
+const programColumns = `p.id, p.name, p.level, p.study_plan AS "studyPlan", p.semester_count AS "semesterCount", p.is_sample AS "isSample",
   f.id AS "facultyId", f.name AS "facultyName"`;
 const semesterColumns = `s.id, s.academic_year AS "academicYear", s.season, s.starts_on::text AS "startsOn", s.ends_on::text AS "endsOn"`;
 const offeringSelect = `SELECT o.id,
@@ -36,7 +38,7 @@ export const catalogRepository = {
   programs: async (facultyId: string | null) => (await queryDatabase<Program>(
     `SELECT ${programColumns} FROM programs p JOIN faculties f ON f.id = p.faculty_id
      WHERE $1::uuid IS NULL OR p.faculty_id = $1
-     ORDER BY f.name, p.level, p.name`,
+     ORDER BY f.name, p.level, p.name, p.study_plan DESC`,
     [facultyId]
   )).rows,
 

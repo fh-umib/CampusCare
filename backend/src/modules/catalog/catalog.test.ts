@@ -6,12 +6,12 @@ import { errorHandler } from '../../middleware/errorHandler.js';
 import type { PublicUser } from '../../types/user.js';
 import { catalogRepository, type Program } from './catalog.repository.js';
 import { catalogRoutes } from './catalog.routes.js';
-import { addSampleCourses, assertLocalDatabase, sampleCourses, taughtInSummer } from './catalog.sample.js';
+import { addSampleCourses, assertLocalDatabase, sampleCourses, sampleSemesters } from './catalog.sample.js';
 import { catalogService } from './catalog.service.js';
 
 const ID = 'c1000000-0000-4000-8000-000000000001';
 const student: PublicUser = { id: '10000000-0000-4000-8000-000000000301', role: 'student', fullName: 'Test student', email: 'student@example.invalid', createdAt: new Date(), updatedAt: new Date() };
-const program: Program = { id: ID, name: 'Shembull', level: 'bachelor', semesterCount: null, isSample: true, facultyId: ID, facultyName: 'Fakulteti' };
+const program: Program = { id: ID, name: 'Shembull', level: 'bachelor', studyPlan: '2022', semesterCount: null, isSample: true, facultyId: ID, facultyName: 'Fakulteti' };
 
 function patch(values: Partial<typeof catalogRepository>) {
   const originals = { ...catalogRepository };
@@ -87,9 +87,10 @@ test('"mine" reads only the signed-in user, also before the student has chosen a
   }
 });
 
-test('every invented course says "Shembull", and only even semesters are taught in summer', async () => {
+test('every invented course says "Shembull", and an unpublished end of semester stays empty', async () => {
   assert.ok(sampleCourses.every((course) => course.name.startsWith('Shembull')));
-  assert.deepEqual([...new Set(taughtInSummer.map((course) => course.studySemester))], [2, 4]);
+  assert.deepEqual(sampleCourses.filter((course) => course.season === 'veror').map((course) => course.studySemester), [2, 2, 4, 4]);
+  assert.equal(sampleSemesters.find((semester) => semester.season === 'dimeror')?.endsOn, null);
   const statements: string[] = [];
   await addSampleCourses({ query: async (sql) => statements.push(sql) });
   assert.ok(statements.every((sql) => sql.includes('ON CONFLICT DO NOTHING')));
