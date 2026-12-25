@@ -31,8 +31,7 @@ Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issu
 |---|---|---|---|
 | [Arianiti](arianiti/DETYRA.md) | Muzeu: FIMK, Juridik, Ekonomik | Ndërtimi i sallave | `arianiti/muzeu` |
 | [Artiola](artiola/DETYRA.md) | Muzeu: Gjeoshkenca, Teknologji Ushqimore, Edukim | – | `artiola/muzeu` |
-| [Vesa](vesa/DETYRA.md) | Harta e sallave dhe zyrave | – | `vesa/sallat` |
-| [Hata](hata/DETYRA.md) | Profesorët dhe konsultimet | – | `hata/profesoret` |
+| [Vesa](vesa/DETYRA.md) | Harta e sallave dhe zyrave | Profesorët dhe konsultimet | `vesa/sallat` |
 | [Greza](greza/DETYRA.md) | Fotot e kampusit | Të humburat | `greza/fotot` |
 | [Anila V.](anila-v/DETYRA.md) | Fotot e kampusit, me Grezën | – | `anila-v/fotot` |
 | [Gentiani](genti/DETYRA.md) | Kampusi 3D, muzeu dhe rishikimi | – | `genti/kampusi-3d-sallat` |
@@ -69,7 +68,7 @@ Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issu
 Nuk ka afat. Ka vetëm rend, sepse disa pjesë ndërtohen mbi të tjerat.
 
 1. **Themeli:** Tringa (tabelat), Zana (hyrja), Alberti (pjesët e përbashkëta të pamjes) dhe Rinori (serveri). Këto PR i shikojmë të parat.
-2. **Nisin sot, pa pritur tabelat:** Hana, Bleoni, Anila I., Kroni, Devletja, Arianiti, Artiola, Vesa, Hata, Greza, Anila V., Erza Z., Erza O., Hysnija, Shkurtja, Krenarja, Aulona, Enesi dhe Gentiani.
+2. **Nisin sot, pa pritur tabelat:** Hana, Bleoni, Anila I., Kroni, Devletja, Arianiti, Artiola, Vesa, Greza, Anila V., Erza Z., Erza O., Hysnija, Shkurtja, Krenarja, Aulona, Enesi dhe Gentiani.
 3. **E bëjnë hapin e parë dhe skicën, pastaj presin tabelat:** Elda, Elios, Learta dhe Albatriti. Deri atëherë punojnë me të dhëna shembull.
 
 ## Një vend për çdo gjë
@@ -87,7 +86,7 @@ Përplasjet vijnë kur e njëjta gjë shkruhet në dy vende. Prandaj:
 | Mesazhet në kohë reale | `backend/src/realtime/` | Albatriti |
 | Faktet me burim | faktet | Anila I. |
 | Kodet e sallave dhe zyrave, siç shkruhen te dera | lista e sallave | Vesa |
-| Zyra dhe konsultimet e profesorit | lista e profesorëve | Hata |
+| Zyra dhe konsultimet e profesorit | lista e profesorëve | Vesa |
 | Butonat, ngjyrat dhe shkronjat | pjesët e përbashkëta | Alberti |
 
 **Derisa orari të jetë gati**, ndryshimi i sallës shkruhet te Njoftimet, si sot. Kur orari të hyjë në `main`, Elda dhe Hana e bëjnë kalimin bashkë.
