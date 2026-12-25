@@ -30,7 +30,7 @@ E nis kur e para është në `main`.
 |---|---|
 | Si përdoret CampusCare | [Aulona](../aulona/DETYRA.md) |
 | Ku gjenden sallat | [Vesa](../vesa/DETYRA.md) |
-| Kontrolli i dytë i fakteve | [Anila](../anila/DETYRA.md) |
+| Kontrolli i dytë i fakteve | [Anila I.](../anila/DETYRA.md) |
 | Bursat | [Devletja](../devletja/DETYRA.md) |
 
 ## Skedarët e tu
@@ -51,7 +51,7 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 ## Është gati kur
 
 - [ ] Një student i vitit të parë i ndjek hapat pa pyetur askënd.
-- [ ] Anila i ka kontrolluar faktet.
+- [ ] Anila I. i ka kontrolluar faktet.
 - [ ] Llogaritësi jep të njëjtin rezultat si llogaritja me dorë, në pesë shembuj.
 
 ## Kujdes

@@ -29,7 +29,7 @@ E nis kur e para është në `main`.
 |---|---|
 | Kampusi 3D dhe kodi i muzeut | [Gentiani](../genti/DETYRA.md) |
 | Fotot e ndërtesave | [Greza](../greza/DETYRA.md) |
-| Kontrolli i dytë i fakteve | [Anila](../anila/DETYRA.md) |
+| Kontrolli i dytë i fakteve | [Anila I.](../anila/DETYRA.md) |
 
 ## Skedarët e tu
 
@@ -49,7 +49,7 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 ## Është gati kur
 
-- [ ] Çdo arritje ka burim publik dhe është parë nga Anila.
+- [ ] Çdo arritje ka burim publik dhe është parë nga Anila I.
 - [ ] Fakulteti e ka konfirmuar tekstin.
 - [ ] Asnjë emër dhe asnjë foto personi pa pëlqim.
 

@@ -29,7 +29,7 @@ E nis kur e para është në `main`.
 
 | Kjo | E ka |
 |---|---|
-| Lista e fakteve dhe kontrolli i tyre | [Anila](../anila/DETYRA.md) |
+| Lista e fakteve dhe kontrolli i tyre | [Anila I.](../anila/DETYRA.md) |
 | Fjalët e krizës dhe kartela e ndihmës | [Flutura](../flutura/DETYRA.md) |
 | Ngarkimi i dokumenteve | [Learta](../learta/DETYRA.md) |
 | Udhëzuesi i vitit të parë | [Kroni](../kroni/DETYRA.md) |
@@ -55,7 +55,7 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 ## Kush pret kë
 
 - Ti pret nga [Flutura](../flutura/DETYRA.md): ofruesi i AI-së, që ende nuk është zgjedhur.
-- Ti pret nga [Anila](../anila/DETYRA.md): faktet e kontrolluara nga dy veta.
+- Ti pret nga [Anila I.](../anila/DETYRA.md): faktet e kontrolluara nga dy veta.
 
 ## Është gati kur
 

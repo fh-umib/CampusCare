@@ -13,7 +13,7 @@ Shkruaje te kjo dosje, në skedarin `ekipi/greza/hapi-1.md`. Nuk të duhet kod p
 
 ## Çka bën ti
 
-- Listën e fotove: vendi, ndërtesa, kati, data, dhe a është gati. Anila ndihmon me një pjesë, të ndarë sipas ndërtesës që të mos bëhet dy herë.
+- Listën e fotove: vendi, ndërtesa, kati, data, dhe a është gati. [Anila V.](../anila-v/DETYRA.md) i bën një pjesë, të ndarë sipas ndërtesës që të mos bëhet dy herë.
 - Fotot jashtë dhe brenda, pa njerëz, në dritë dite.
 - Emrin e skedarit sipas një rregulli: `objekti2-kati1-hyrja-01.jpg`.
 
