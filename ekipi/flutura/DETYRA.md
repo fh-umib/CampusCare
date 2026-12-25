@@ -39,9 +39,6 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 - `backend/src/modules/ask/ask.safety.ts`
 - `frontend/src/components/safety/`
 - `frontend/src/pages/DashboardPage.tsx`
-- `frontend/src/pages/MoodCampusPage.tsx`
-- `frontend/src/pages/StressTrackerPage.tsx`
-- `frontend/src/pages/SkillMapPage.tsx`
 - `backend/src/database/README.md`
 - `CONTRIBUTING.md`
 - `AGENTS.md`
@@ -59,7 +56,8 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 ## Kujdes
 
-- Paneli, disponimi, stresi dhe harta e aftësive nuk kanë pronar tjetër tash. Rrinë siç janë derisa të vendoset.
+- Paneli nuk ka pronar tjetër tash. Rri siç është derisa të vendoset.
+- Disponimin dhe stresin i ka [Krenarja](../krenarja/DETYRA.md), por çdo tekst e pret fjalën tënde para hapjes.
 
 ## Fjalia e parë për agjentin tënd
 
