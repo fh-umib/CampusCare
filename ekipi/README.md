@@ -4,6 +4,12 @@ Secili e ka dosjen, skedarin dhe degën me emrin e vet. Hape dosjen tënde dhe f
 
 Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issues/84). Këtu shtuam çka i duhet secilit që të mos e prekë punën e tjetrit: skedarët, kufijtë dhe kush pret kë. Rregullat e punës janë te [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+## Ku flasim
+
+Në Discord, te kanali **#campuscare**: [hyr këtu](https://discord.gg/WmD2yp3zp). Aty pyet kur ngec, trego çka po bën, dhe thuaj kur PR-ja jote pret shikim.
+
+Shkruaje emrin tënd që të dimë kush je. Fjalëkalime, çelësa dhe të dhëna të studentëve nuk dërgohen as aty.
+
 ## Dosjet
 
 ### Përditë
