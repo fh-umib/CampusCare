@@ -21,6 +21,10 @@ npm run check:pages    # pas npm run build
 
 `npm test` i kërkon vlerat nga `backend/.env`. Kopjoje nga `backend/.env.example`.
 
+## Kush je dhe çka ke detyrë
+
+Lexoje `ekipi/README.md` dhe `ekipi/<emri>/DETYRA.md` të personit që po e ndihmon. Aty janë skedarët që i ka ai person dhe çka e ka dikush tjetër. Nëse puna kërkon një skedar jashtë listës, ndalu dhe pyet.
+
 ## Rregullat
 
 1. Puno në degë `emri/detyra` nga `origin/main`. Kurrë drejt në `main`, kurrë `git push --force` te dega e tjetrit.

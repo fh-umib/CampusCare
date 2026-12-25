@@ -2,6 +2,8 @@
 
 Jemi shumë veta dhe secili punon me agjentin e vet. Ky udhëzues na ndihmon të mos e prishim punën e njëri-tjetrit. Ndërtoje pjesën tënde sa më mirë dhe sa më shpejt që mundesh. Kur ngec, shkruaj.
 
+**Detyra jote** është te [ekipi/](ekipi/README.md), në dosjen me emrin tënd: çka bën, cilët skedarë i ke, çka e ka dikush tjetër dhe kush pret kë.
+
 ## Herën e parë
 
 1. Instalo [Node.js 22](https://nodejs.org) ose më të ri, [Git](https://git-scm.com) dhe [PostgreSQL](https://www.postgresql.org/download/).
