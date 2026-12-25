@@ -1,6 +1,6 @@
 # Udhëzues për studentët e vitit të parë – SMU
 
-**E kontrolluar në SMU më 25.12.2026.**
+**SMU e kontrolluar më 25.12.2026. Informata shtesë të konfirmuara më 25–26.12.2026.**
 
 Ky udhëzues është përgatitur për t'i ndihmuar studentët e vitit të parë të përdorin **Sistemin për Menaxhimin Universitar (SMU)** dhe të gjejnë shërbimet dhe informatat që u nevojiten gjatë studimeve.
 
@@ -66,14 +66,14 @@ Për orarin e provimeve dhe paraqitjen e tyre përdoren dy shërbime të ndryshm
 
 **Hapat për paraqitjen e provimit:**
 1. Kyçu në SMU.
-2. Hape menynë **Lëndët / Fleteparaqitjet**.
+2. Hape menynë **Lëndët**.
 3. Zgjedhe opsionin **Paraqit provimet**.
 4. Gjeje lëndën për të cilën dëshiron ta paraqesësh provimin.
 5. Ndiqi hapat që shfaqen në sistem.
 
 **Kujdes:** Provimi mund të paraqitet vetëm kur afati për paraqitjen e provimeve është i hapur. Kontrollo datën dhe afatin para se ta paraqesësh provimin.
 
-**Shënim:** Rruga dhe procedura e paraqitjes së provimeve duhet të konfirmohen në SMU para se të konsiderohen të verifikuara.
+**Verifikimi:** Rruga **Lëndët → Paraqit provimet** është kontrolluar në SMU nga Bleoni më 25.12.2026.
 
 **Kur?** Gjatë afatit zyrtar për paraqitjen e provimeve.
 
@@ -180,10 +180,20 @@ Ky shërbim të mundëson t'i kontrollosh fletëpagesat që janë të disponuesh
 
 ## 12. Biblioteka Universitare
 
-Biblioteka Universitare u mundëson studentëve të përdorin dhe të huazojnë libra për nevojat e tyre akademike.
+Biblioteka Universitare u mundëson studentëve të përdorin dhe të huazojnë libra për nevojat e tyre akademike, si dhe të shfrytëzojnë hapësirat për studim.
+
+**Lokacionet e bibliotekave:**
+- **Biblioteka 1:** Objekti 1, kati përdhes.
+- **Biblioteka 2:** Objekti 2, kati i dytë.
+
+**Orari i shërbimeve:**
+- Shërbimi për studentë: 08:00–16:00.
+- Hapësirat për studim: deri në orën 18:00.
+- Gjatë afateve të provimeve, edhe të shtunave: 09:00–15:00.
 
 **Regjistrimi në bibliotekë:**
 - Studenti duhet ta plotësojë formularin e regjistrimit në bibliotekë.
+- Për regjistrim duhet ta marrë me vete **ID-kartelën e studentit**.
 
 **Rregullat kryesore të huazimit:**
 - Një student mund të huazojë deri në 3 libra.
@@ -197,7 +207,9 @@ Biblioteka Universitare u mundëson studentëve të përdorin dhe të huazojnë 
 - Nuk lejohet konsumimi i ushqimit.
 - Ndalohet pirja e duhanit.
 
-Për më shumë informata mund ta konsultosh rregulloren zyrtare:
+**Burimi i informatave për lokacionin, orarin dhe ID-kartelën:** Konfirmuar nga Biblioteka me email, më 25.12.2026.
+
+Për më shumë informata rreth rregullave të huazimit mund ta konsultosh rregulloren zyrtare:
 
 - [Rregullorja e Bibliotekës Universitare (2022)](https://umib.net/wp-content/uploads/2022/11/Vendim-i-Senatit-Aprovohet-draft-Rregullorja-per-Bibliotek.pdf)
 
@@ -232,9 +244,33 @@ Në pjesën e formularëve mund të gjenden dokumente si:
 - Aplikimi për diplomë.
 - Kontrollimi i statusit të diplomës.
 - Kërkesa për transferim.
-- Verifikimi i dokumenteve.
 - Formalizimi i temës së diplomës.
 - Formulari për ankesë.
+
+**Vërejtje për lidhjet e formularëve:**
+
+Gjatë kontrollimit më 25.12.2026, lidhjet për këto dy formularë në faqen e FIMK-së kanë kthyer gabimin 404 (faqja nuk u gjet):
+
+- **Aplikim për diplomë.**
+- **Fletëregjistrim për semestër.**
+
+Prandaj, këto lidhje duhet të kontrollohen përsëri ose formularët të kërkohen nga administrata e fakultetit.
+
+**Dokumentet që lëshohen nga fakulteti:**
+
+Sipas konkursit për ndarjen e bursave universitare, të publikuar më 17.11.2026:
+
+- Vërtetimin e statusit të studentit e lëshon fakulteti.
+- Pasqyrën e notave e lëshon fakulteti.
+
+Burimi:
+- [Konkursi për bursa universitare (17.11.2026)](https://umib.net/konkurs-per-ndarjen-e-bursave-universitare-per-studentet-e-niveli-bacelor-dhe-master-ne-uibm/)
+
+**Verifikimi i dokumenteve në SMU:**
+
+Verifikimi i dokumenteve nuk është formular në faqen e FIMK-së. Ky shërbim ofrohet përmes SMU-së dhe mundëson verifikimin e dokumenteve të Universitetit, digjitale ose fizike, përmes numrit të barkodit.
+
+- [Verifikimi i dokumenteve në SMU](https://smu.umib.net/VerifyDoc)
 
 **Disa shërbime të tjera përmes SMU-së:**
 
@@ -282,16 +318,13 @@ Për pyetje ose informata shtesë, studentët mund të kontaktojnë Universiteti
 
 ## Për t'u konfirmuar
 
-Përpara se ky udhëzues të konsiderohet plotësisht i verifikuar, duhet të konfirmohen edhe këto informata:
+Përpara se ky udhëzues të konsiderohet plotësisht i verifikuar, duhet të konfirmohen edhe këto tri informata:
 
-1. **Biblioteka:** Vendi dhe orari aktual i punës.
-2. **Regjistrimi në bibliotekë:** Çfarë dokumentesh nevojiten për regjistrim.
-3. **Shërbimi për Studentë në FIMK:** Vendi ku ndodhet zyra dhe orari aktual i punës.
-4. **Dokumentet administrative:** Cilat dokumente merren ose dorëzohen vetëm në zyrë.
-5. **Vërtetimi online:** A pranohet vërtetimi digjital pa vulë fizike.
-6. **Paraqitja e provimeve:** Të konfirmohet rruga dhe procedura e saktë në SMU.
+1. **Shërbimi për Studentë në FIMK:** Lokacioni i zyrës dhe orari aktual i punës.
+2. **Dokumentet administrative:** Cilat dokumente mund të kryhen ose duhet të dorëzohen vetëm në zyrë.
+3. **Vërtetimi online:** A pranohet vërtetimi digjital pa vulë fizike?
 
-Këto informata duhet të konfirmohen drejtpërdrejt në bibliotekë ose te Shërbimi për Studentë i FIMK-së.
+Për këto informata është kërkuar sqarim nga zyra përkatëse. Pikat do të plotësohen pasi të merret përgjigjja zyrtare.
 
 ---
 
