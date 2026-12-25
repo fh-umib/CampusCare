@@ -8,7 +8,7 @@
 
 ## Çka e ndryshon planin
 
-1. **Mbështetja duhet të konfirmohet me shkrim.** [Lajmi i UMIB-së për UPSHIFT-in](https://umib.net/permbyllet-me-sukses-punetoria-upshift-ne-uibm-dy-projekte-studentore-sigurojne-mbeshtetje-per-realizim/) (21.12.2026) thotë se CampusCare do të përkrahet nga Universiteti, ndërsa projekti tjetër nga programi i UNICEF-it. Nuk përmend shumë, as shkurtin, as shtatorin 2027.
+1. **Marrëveshja me universitetin duhet të jetë me shkrim:** kush është përgjegjës dhe çka nis kur.
 2. **1 shtatori është në afat provimesh.** Provimet e shtatorit janë 01.09–30.09.2027. Viti i ri akademik zakonisht hapet më 1 tetor, me Ditën e Pritjes, kur vijnë studentët e rinj.
 3. **Krejt fakultetet janë në dy ndërtesa, dhe të dyja janë tashmë në modelin 3D.** Prandaj Gentit nuk i duhen gjashtë ndërtesa të reja.
 4. **Fakulteti i Edukimit nuk ka pranuar studentë të rinj** në konkurset 2024/25, 2025/26 dhe 2026/27. E pyesim fakultetin para se ta planifikojmë.
@@ -89,7 +89,7 @@ Nga [kalendari 2026/2027](https://umib.net/wp-content/uploads/2026/12/KALENDARI-
 
 Asgjë nga kjo nuk është vendosur. E diskutojmë bashkë.
 
-- [ ] Merret me shkrim nga UMIB-ja: çka mbështetet, sa, kur dhe kush është përgjegjës
+- [ ] Merret me shkrim nga UMIB-ja kush është përgjegjës dhe kur nisim
 - [ ] Vendoset data e hapjes: shtator, apo 1 tetor me studentët e rinj
 - [ ] Korrigjohet BlockJump te muzeu dhe te Pyet
 - [ ] Një person për fakultet i kontrollon faktet e këtij shënimi
