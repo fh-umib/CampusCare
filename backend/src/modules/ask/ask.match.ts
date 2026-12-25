@@ -88,12 +88,11 @@ const TOPICS: Record<string, Signals> = {
   vleresim: { stems: ['vleresim', 'aktivitet', 'prezenc'] },
   // Why something does not work, and who to ask.
   arsye: { stems: [], exact: ['pse', 'perse'] },
-  kontakt: { stems: [], exact: ['kujt'] },
+  kontakt: { stems: ['drejtohe'], exact: ['kujt'] },
   // What will be in the exam, if I will pass, which professor grades higher.
   pyetjet: { stems: ['cilat pyetje', 'cfare pyetje'], exact: ['pyetjet'] },
-  // Not every "kaloj": "Nëse nuk e kaloj në qershor, kur është afati i shtatorit?" is about dates.
   kalim: { stems: ['a do ta kaloj', 'a do te kaloj', 'a e kaloj', 'a kam me kalu', 'a kam me e kalu'] },
-  kaluar: { stems: ['provimet e kaluar', 'provimeve te kaluar', 'vitin e kaluar', 'vitit te kaluar'] },
+  kaluar: { stems: ['e kaluar', 'i kaluar', 'provimeve te kaluar', 'vitit te kaluar'] },
   krahasim: { stems: ['cili profesor', 'cilet profesor', 'nota me te larta', 'nota te larta'] }
 };
 
@@ -112,6 +111,9 @@ const WHERE_TO_APPLY = /\b(?:ku|si|qysh)\b.*\baplik/;
 
 /** "Provimin e parë" is not a course called "parë". */
 const EXAM_ORDER = ['pare', 'dyte', 'trete', 'fundit', 'radhes', 'ardhshem', 'mbetur', 'rregullt'];
+
+/** Words that can follow "provimin e parë" without naming a course. */
+const NOT_A_COURSE = ['i', 'e', 'te', 'nga', 'ne', 'me', 'per', 'dhe', 'ose', 'kete', 'ketij', 'kesaj', 'fimk', 'faleminderit'];
 
 /** Words after "provimin e ..." that still mean a whole session, not one course. */
 const SESSION_WORDS = ['janar', 'shkurt', 'prill', 'qershor', 'shtator', 'tetor', 'vit', 'afat', 'semest', 'kusht'];
@@ -179,6 +181,12 @@ export function detectTopics(question: string, ideas = detectIdeas(question)) {
   for (const [topic, signals] of Object.entries(TOPICS)) {
     if (signalled(text, words, signals)) topics.add(topic);
   }
+  // "Qysh me kalu provimin e janarit?" is about passing. "Nëse nuk e kaloj, kur është afati?" asks for a date,
+  // and "Nuk e kalova, ku i paraqes provimet?" for a place.
+  const saysPass = ['kaloj', 'kalu', 'kalova', 'kaloi', 'kaluan'].some((word) => words.includes(word));
+  if (saysPass && !words.includes('kur') && !words.includes('ku')) topics.add('kalim');
+  // Whole words: "te kushtet" is not "te kush".
+  if (/\bte kush\b/.test(text)) topics.add('kontakt');
   // "Kujt i drejtohem për transfer?": the facts we have on these are a useful answer.
   if (['transf', 'vertetim', 'transkript'].some((idea) => ideas.has(idea))) topics.delete('kontakt');
   if (ideas.has('bursa') && !WHERE_TO_APPLY.test(text)) {
@@ -187,8 +195,9 @@ export function detectTopics(question: string, ideas = detectIdeas(question)) {
     }
   }
   // "Kur e kam provimin e Matematikës?" asks about one exam. We only know the whole session.
-  const exam = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga)\s+([a-z]+)(?:\s+(?:i|e|te|nga)\s+([a-z]+))?/);
-  const course = exam && EXAM_ORDER.includes(exam[1]) ? exam[2] : exam?.[1];
+  const exam = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga)\s+(.+)/)?.[1].split(' ') ?? [];
+  // After "provimin e parë" the course may come with "të", "në" or nothing before it.
+  const course = EXAM_ORDER.includes(exam[0]) ? exam.find((word) => !EXAM_ORDER.includes(word) && !NOT_A_COURSE.includes(word)) : exam[0];
   if (course && !ideas.has('paraqit') && !SESSION_WORDS.some((word) => wordMatches(course, word))) topics.add('provimi-i-lendes');
   // Registering a course is not registering the semester.
   if (ideas.has('regjistr') && !ideas.has('semestr') && words.some((word) => /^l[ea]nd/.test(word))) topics.add('regjistrimi-i-lendes');

@@ -226,13 +226,17 @@ test('everyday words do not block an answer we have', () => {
     ['Kur e kam provimin e fundit në qershor?', 'qershor-provimet'],
     ['Kur e kam provimin e mbetur në shtator?', 'shtator-provimet'],
     ['Kur dalin notat e provimit të parë në janar?', 'jan-notat'],
+    ['Kur e kam provimin e parë dhe të dytë në janar?', 'jan-provimet'],
+    ['Kur e kam provimin e parë këtë vit në janar?', 'jan-provimet'],
+    ['Kur janë provimet të kushtit?', 'tetor-kusht'],
     ['Dua me kalu vitin, kur janë provimet e shtatorit?', 'shtator-provimet'],
     ['Ku aplikoj për bursë këtë vit?', 'smu-bursa'],
     ['Ku aplikoj për bursë, faleminderit shumë', 'smu-bursa'],
     ['Dua të aplikoj për bursë, faleminderit shumë', 'smu-bursa'],
     ['Ku aplikoj për bursë nëse jam në vitin e dytë?', 'smu-bursa'],
     ['Si aplikoj për bursë me mesatare 9?', 'smu-bursa'],
-    ['Ku drejtohem për vërtetim?', 'smu-vertetimi']
+    ['Ku drejtohem për vërtetim?', 'smu-vertetimi'],
+    ['Nuk e kalova provimin, ku i paraqes provimet?', 'smu-paraqitja']
   ];
   for (const [question, id] of cases) {
     const result = ask(question);
@@ -252,6 +256,15 @@ test('everyday words do not block an answer we have', () => {
     'A mundem me aplikuar për bursë në vitin e parë?',
     'Sa para është bursa këtë vit?',
     'Sa është shuma e bursës?',
+    // From the review of #96: these got exam or grade dates.
+    'Sa pikë duhen me kalu provimin në janar?',
+    'Qysh me kalu provimin e janarit?',
+    'A mund ta kaloj provimin në qershor?',
+    'Kur e kam provimin e parë në Matematikë në janar?',
+    'Te kush drejtohem për notat e janarit?',
+    'Kur ka qenë janari i kaluar provimet?',
+    'Kur ishin provimet janarin e kaluar?',
+    'Kur e kam provimin e parë Matematikë në janar?',
     'Kujt i drejtohem për notat e janarit?'
   ]) {
     assert.equal(ask(question).status, 'unknown', question);
