@@ -17,12 +17,18 @@ Shkruaje te kjo dosje, në skedarin `ekipi/vesa/hapi-1.md`. Nuk të duhet kod p�
 - Faqen e kërkimit `/sallat`, që punon edhe pa 3D.
 - Një kod të vetëm për çdo sallë, siç shkruhet te dera. Të njëjtin kod e përdorin orari, provimet dhe kampusi 3D.
 
+## Pastaj: Profesorët dhe konsultimet
+
+E nis kur e para është në `main`.
+
+- Për secilin profesor: zyra, orari i konsultimeve dhe linku zyrtar.
+- Vetëm çka është publike te umib.net.
+
 ## Çka nuk bën ti
 
 | Kjo | E ka |
 |---|---|
 | Rruga në kampusin 3D | [Gentiani](../genti/DETYRA.md) |
-| Profesorët dhe konsultimet | [Hata](../hata/DETYRA.md) |
 | Orari i ligjëratave | [Elda](../elda/DETYRA.md) |
 | Fotot | [Greza](../greza/DETYRA.md) |
 
@@ -34,12 +40,13 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 - `frontend/src/content/rooms.ts`
 - `frontend/src/pages/RoomsPage.tsx`
+- `frontend/src/pages/ProfessorsPage.tsx`
 - `backend/src/modules/rooms/`
 
 ## Kush pret kë
 
 - Ti pret nga [Tringa](../tringa/DETYRA.md): tabela e sallave. Deri atëherë lista rri te `rooms.ts`.
-- Punën tënde e presin: [Gentiani](../genti/DETYRA.md) dhe [Hata](../hata/DETYRA.md). Trego sapo të hyjë në `main`.
+- Punën tënde e presin: [Gentiani](../genti/DETYRA.md). Trego sapo të hyjë në `main`.
 
 ## Është gati kur
 
@@ -50,7 +57,7 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 - Emri i Objektit 1 dhe ndarja e fakulteteve duhet konfirmuar në vend.
 - Mos shëno dhoma teknike, kode dyersh ose gjëra sigurie.
-- Te zyrat shkruaj vetëm kodin dhe si arrihet, jo emrin e personit.
+- Mos shkruaj numra telefoni të profesorëve.
 
 ## Fjalia e parë për agjentin tënd
 
