@@ -25,12 +25,15 @@ export type AskOptions = {
 export const MAX_QUESTION_LENGTH = 300;
 const MAX_CHOICES = 4;
 
+/** Word beginnings and whole words that signal an idea. */
+type Signals = { stems: string[]; exact?: string[] };
+
 /**
  * Each idea and the word beginnings that signal it. Matching is on the start of a word,
  * so "provimet", "provimeve" and "provimi" all count, and one typo is forgiven in
  * longer words ("janrit" → janar).
  */
-const IDEAS: Record<string, { stems: string[]; exact?: string[] }> = {
+const IDEAS: Record<string, Signals> = {
   provim: { stems: ['provim', 'provime', 'afat', 'ezam'] },
   paraqit: { stems: ['paraqit', 'paraqes', 'paraqet', 'lajmero'] },
   orari: { stems: ['orar'] },
@@ -72,6 +75,76 @@ const IDEAS: Record<string, { stems: string[]; exact?: string[] }> = {
   where: { stems: [], exact: ['ku', 'si', 'where'] }
 };
 
+/**
+ * Topics that no date fact covers. "A muj me refuzu notën?" has the word "notën", but the
+ * day grades are published does not answer it. When a topic is in the question, only a fact
+ * tagged with that topic may answer. A new fact with the tag is picked up without changes here.
+ */
+const TOPICS: Record<string, Signals> = {
+  refuzim: { stems: ['refuz'] },
+  fjalekalim: { stems: ['fjalekalim', 'password', 'pasvord'] },
+  salla: { stems: ['sall'] },
+  trajnim: { stems: ['trajnim'] },
+  vleresim: { stems: ['vleresim', 'aktivitet', 'prezenc'] },
+  // Why something does not work, and who to ask.
+  arsye: { stems: [], exact: ['pse', 'perse'] },
+  kontakt: { stems: ['drejtohe'], exact: ['kujt'] },
+  // What will be in the exam, if I will pass, which professor grades higher.
+  pyetjet: { stems: ['cilat pyetje', 'cfare pyetje'], exact: ['pyetjet'] },
+  kalim: { stems: ['a do ta kaloj', 'a do te kaloj', 'a e kaloj', 'a kam me kalu', 'a kam me e kalu'] },
+  kaluar: { stems: ['e kaluar', 'i kaluar', 'provimeve te kaluar', 'vitit te kaluar'] },
+  krahasim: { stems: ['cili profesor', 'cilet profesor', 'nota me te larta', 'nota te larta'] }
+};
+
+/** Topics that count only together with "bursa". Where to apply is not one of them. */
+const SCHOLARSHIP_TOPICS: Record<string, Signals> = {
+  // The year of study, not "këtë vit".
+  'bursa-kushtet': { stems: ['mesatar', 'kusht', 'vitin e pare', 'vitin e dyte', 'vitin e trete', 'vit te pare', 'vit te perserit'] },
+  'bursa-dokumentet': { stems: ['dokument'] },
+  'bursa-afati': { stems: ['mbyll'], exact: ['hapur', 'hapet'] },
+  // Whole words: "faleminderit shumë" is not about the amount.
+  'bursa-shuma': { stems: ['sa student'], exact: ['para', 'shuma', 'shumen', 'shumes'] }
+};
+
+/** "Ku aplikoj për bursë?" asks for the place, whatever else the student says about themselves. */
+const WHERE_TO_APPLY = /\b(?:ku|si|qysh)\b.*\baplik/;
+
+/** "Provimin e parë" is not a course called "parë". */
+const EXAM_ORDER = ['pare', 'dyte', 'trete', 'fundit', 'radhes', 'ardhshem', 'mbetur', 'rregullt'];
+
+/** Words that can follow "provimin e" or "provimi në" without naming a course. */
+const NOT_A_COURSE = [
+  'i', 'e', 'te', 'nga', 'ne', 'me', 'per', 'dhe', 'ose', 'kete', 'ketij', 'kesaj', 'here', 'mua', 'fund', 'fillim', 'mes',
+  'muaj', 'muajin', 'javen', 'diten', 'oren', 'master', 'bachelor', 'fimk', 'umib', 'smu', 'fakultet', 'fakultetin', 'fakultetit', 'universitet', 'universitetin', 'faleminderit'
+];
+
+/**
+ * Courses named without "provimin e", e.g. "Kur e kam provimin Matematikë në janar?". Only names
+ * that are not also a study programme: "Jam në Informatikë, kur janë provimet?" is a normal question.
+ */
+const COURSES = /\b(?:matemat|fizik|statistik|programim|anglisht|angleze|kimi|algoritm|kontabil|marketing|mikroekonomi|makroekonomi|elektronik)/;
+
+/**
+ * Asks who, what or how many, not when. "Sa ditë", "deri me sa", "çfarë dite" and "çka është afati"
+ * still ask about the dates.
+ */
+const NOT_A_DATE = new RegExp(
+  [
+    '\\bkush\\b',
+    '\\b(?:cka|qka|cfare|qfare)\\b(?! (?:(?:eshte|jane|osht|jan) )?(?:afat|provim|dit|dat|muaj|jav))',
+    '(?<!deri me )\\bsa\\b(?! (?:zgjat|zgjas|vono|koh|dit|muaj|jav|her|afat|provim))',
+    '\\bveshtir',
+    '\\bkalkulator',
+    '\\blehte\\b'
+  ].join('|')
+);
+
+/** Words after "provimin e ..." that still mean a whole session, not one course. */
+const SESSION_WORDS = ['janar', 'shkurt', 'prill', 'qershor', 'shtator', 'tetor', 'vit', 'afat', 'semest', 'kusht'];
+
+/** "Ku" facts are menu paths. These words ask for a date, a number or a list instead. */
+const NOT_A_PLACE = ['kur', 'sa', 'cilat', 'cilet', 'cili', 'cila'];
+
 /** Ideas that only say "this is about exams". They never decide between facts. */
 const GENERIC = new Set(['provim']);
 /** What a question asks about an exam session. Without one, it asks when exams are held. */
@@ -95,6 +168,8 @@ function levenshtein(a: string, b: string) {
 
 function wordMatches(word: string, stem: string) {
   if (word.startsWith(stem)) return true;
+  // "gjatë" (during) is one letter away from "zgjat" (lasts), but it is not a typo.
+  if (word === 'gjate') return false;
   if (stem.length < 5 || word.length < stem.length - 1) return false;
   // One typo: compare the stem with the start of the word, one letter shorter or longer too.
   for (const length of [stem.length - 1, stem.length, stem.length + 1]) {
@@ -103,22 +178,54 @@ function wordMatches(word: string, stem: string) {
   return false;
 }
 
+function signalled(text: string, words: string[], { stems, exact = [] }: Signals) {
+  return (
+    exact.some((value) => words.includes(value)) ||
+    stems.some((stem) => (stem.includes(' ') ? text.includes(stem) : words.some((word) => wordMatches(word, stem))))
+  );
+}
+
 export function detectIdeas(question: string) {
   const text = normalize(question);
   const words = text.split(' ').filter(Boolean);
   const found = new Set<string>();
-  for (const [idea, { stems, exact = [] }] of Object.entries(IDEAS)) {
-    if (exact.some((value) => words.includes(value))) found.add(idea);
-    for (const stem of stems) {
-      if (stem.includes(' ') ? text.includes(stem) : words.some((word) => wordMatches(word, stem))) {
-        found.add(idea);
-        break;
-      }
-    }
+  for (const [idea, signals] of Object.entries(IDEAS)) {
+    if (signalled(text, words, signals)) found.add(idea);
   }
   // "Kur janë provimet e janarit?" asks when the exams are held.
   if (found.has('provim') && !STAGES.some((stage) => found.has(stage))) found.add('periudha');
   return found;
+}
+
+/** Topics in the question that a fact must be tagged with before it may answer. */
+export function detectTopics(question: string, ideas = detectIdeas(question)) {
+  const text = normalize(question);
+  const words = text.split(' ').filter(Boolean);
+  const topics = new Set<string>();
+  for (const [topic, signals] of Object.entries(TOPICS)) {
+    if (signalled(text, words, signals)) topics.add(topic);
+  }
+  // "Qysh me kalu provimin e janarit?" is about passing. "Nëse nuk e kaloj, kur është afati?" asks for a date,
+  // and "Nuk e kalova, ku i paraqes provimet?" for a place.
+  const saysPass = ['kaloj', 'kalu', 'kalova', 'kaloi', 'kaluan'].some((word) => words.includes(word));
+  if (saysPass && !words.includes('kur') && !words.includes('ku')) topics.add('kalim');
+  // Whole words: "te kushtet" is not "te kush".
+  if (/\bte kush\b/.test(text)) topics.add('kontakt');
+  // "Kujt i drejtohem për transfer?": the facts we have on these are a useful answer.
+  if (['transf', 'vertetim', 'transkript'].some((idea) => ideas.has(idea))) topics.delete('kontakt');
+  if (ideas.has('bursa') && !WHERE_TO_APPLY.test(text)) {
+    for (const [topic, signals] of Object.entries(SCHOLARSHIP_TOPICS)) {
+      if (signalled(text, words, signals)) topics.add(topic);
+    }
+  }
+  // "Kur e kam provimin e Matematikës?" asks about one exam. We only know the whole session.
+  const exam = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga|ne|per)\s+(.+)/)?.[1].split(/ (?:jam|nese) /)[0].split(' ') ?? [];
+  const course = exam.find((word) => !EXAM_ORDER.includes(word) && !NOT_A_COURSE.includes(word));
+  if (course && !ideas.has('paraqit') && !SESSION_WORDS.some((word) => wordMatches(course, word))) topics.add('provimi-i-lendes');
+  if (ideas.has('periudha') && COURSES.test(text)) topics.add('provimi-i-lendes');
+  // Registering a course is not registering the semester.
+  if (ideas.has('regjistr') && !ideas.has('semestr') && words.some((word) => /^l[ea]nd/.test(word))) topics.add('regjistrimi-i-lendes');
+  return topics;
 }
 
 /** Years named in the question, e.g. 2028 or 2026/2027. */
@@ -145,14 +252,22 @@ export function answerQuestion(question: string, options: AskOptions = {}): AskR
   if (isCrisis(question)) return { status: 'help', facts: [] };
 
   const now = options.now ?? new Date();
-  const ideas = detectIdeas(question);
+  const topics = [...detectTopics(question)];
+  const ideas = new Set([...detectIdeas(question), ...topics]);
   const years = detectYears(question);
+  const words = normalize(question).split(' ');
+  const asksForDate = words.includes('kur') || words.some((word) => word.startsWith('dat')) || !NOT_A_DATE.test(normalize(question));
+  const asksForPlace = ideas.has('where') || !NOT_A_PLACE.some((word) => words.includes(word));
 
   const usable = (options.facts ?? allFacts).filter(
     (fact) =>
       (fact.checked || options.includeUnchecked) &&
       new Date(`${fact.validUntil}T23:59:59Z`) >= now &&
       yearAllowed(fact, years) &&
+      topics.every((topic) => fact.tags.some((set) => set.includes(topic))) &&
+      // Date facts are the ones that a "where" question rules out.
+      (asksForDate || !fact.notIf?.includes('where')) &&
+      (asksForPlace || !fact.id.startsWith('smu-')) &&
       !(fact.notIf ?? []).some((idea) => ideas.has(idea))
   );
 
