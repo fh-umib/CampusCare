@@ -2,6 +2,8 @@
 
 Shared notes for the whole team (Flutura, Tringa, Anila, Greza, Genti) and for any coding agent (Claude, Codex, Copilot) working on CampusCare. Nothing here is used by the app; it is safe to read, copy or delete.
 
+> **Current work (from 25 Dec 2026) is in [`ekipi/genti/`](../ekipi/genti/README.md).** The files below are from the UPSHIFT period, until 20 Dec.
+
 | File | What it is |
 | --- | --- |
 | **`PLANI-FINAL.md`** | **Start here.** The final plan in Albanian: three doors (Gjej, Pyet, Bashkohu), the assistant, where we use AI and where not, teams, the 3D map, the pitch demo, the UMIB pilot and the voting table. |
