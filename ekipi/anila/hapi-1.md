@@ -10,13 +10,13 @@ Asnjë fakt më poshtë nuk shënohet checked: true pa u krahasuar me burimin ng
 
 Të shtatë faktet në backend/src/modules/ask/facts.ts mbeten checked: false.
 
-| ID | Rruga e shënuar në draft | Burimi | Çka pret kontrollin e dytë |
+| ID | Rruga e shënuar në kod | Burimi | Çka pret kontrollin e dytë |
 |---|---|---|---|
-| smu-paraqitja | Lëndët → Paraqit provimet | [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact) | FAQ-ja publike thotë Fletëparaqitja. Hape SMU-në me llogari studenti dhe shëno emrat aktualë të menysë e butonit. |
-| smu-transkripta | Lëndët → Transkripta e notave | [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact) | FAQ-ja publike thotë Tjera... Shikoje rrugën aktuale në SMU dhe krahasoje. |
+| smu-paraqitja | Fletëparaqitja → Paraqit provimet | [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact) | FAQ-ja publike e konfirmon rrugën; krahasoje me menynë aktuale në llogarinë e studentit. |
+| smu-transkripta | Tjera... → Transkripta e notave | [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact) | FAQ-ja publike e konfirmon rrugën; krahasoje me menynë aktuale në llogarinë e studentit. |
 | smu-vertetimi | Shkarko → Vërtetimi ONLINE | [SMU](https://smu.umib.net) | Konfirmo menynë, emrin e butonit dhe nëse shërbimi hapet. |
 | smu-materialet | Shkarko → Shkarko materialet mësimore | [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact), [SMU](https://smu.umib.net/ShkarkoMaterialin) | Konfirmo emrin aktual të butonit në llogari studenti. |
-| smu-syllabusi | Shkarko → Syllabusi | [SMU](https://smu.umib.net/SyllabusiStudenti) | Konfirmo menynë dhe emrin aktual të butonit. |
+| smu-syllabusi | Shkarko → Syllabusi | [SMU](https://smu.umib.net/SyllabusiStudenti), [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact) | FAQ-ja thotë se Plan programet janë te Tjera..., por nuk e lidh këtë me “Syllabusi”. Konfirmo në SMU nëse janë e njëjta faqe dhe shëno rrugën aktuale. |
 | smu-bursa | Njoftimet/Tjera → Apliko për bursë | [SMU](https://smu.umib.net/BursaKerkesa) | Konfirmo menynë dhe emrin aktual të butonit. |
 | smu-orari | Orari → Orari i provimeve | [SMU](https://smu.umib.net/OrariProvimeveStudenti) | Konfirmo menynë dhe emrin aktual të butonit. |
 
@@ -56,6 +56,6 @@ Përmbledhja e BlockJump-it u përditësua sipas [njoftimit zyrtar të UMIB-së]
 Kontrolluesi i dytë duhet të jetë person tjetër nga ai që e përgatiti faktin. Shënohet vetëm fakti që është krahasuar me burimin e vet. Nëse burimi nuk e vërteton një pjesë, ajo pjesë mbetet e pakontrolluar ose hiqet.
 ## Shënim i punës
 
-**U bë:** u rishikuan shtatë rrugët e SMU-së dhe u shënuan mospërputhjet me FAQ-në; u plotësua udhëzimi për fjalëkalimin; u lidhën burimet për faktet e FIMK-së dhe u përditësua përmbledhja e BlockJump-it. U përmirësua edhe shënimi për refuzimin e notës. Asnjë fakt i SMU-së ose i FIMK-së nuk u shënua checked: true.
+**U bë:** FAQ-ja publike u krahasua me shtatë rrugët e SMU-së; rrugët për paraqitjen e provimeve dhe transkriptën u përditësuan sipas FAQ-së, ndërsa për “Syllabusi” u shënua dallimi nga përgjigjja për Plan programet. U plotësua udhëzimi për fjalëkalimin, u lidhën burimet zyrtare për faktet e FIMK-së dhe u përditësua përmbledhja e BlockJump-it. U përmirësua edhe shënimi për refuzimin e notës. Asnjë fakt i SMU-së ose i FIMK-së nuk u shënua checked: true.
 
 **Mbetet:** një person i dytë duhet të provojë rrugët e SMU-së me qasje të vet; të krahasojë secilin fakt të FIMK-së me njoftimin zyrtar; të kontrollojë drejtpërdrejt PDF-në e bursave 2026 për kushtet dhe katër dokumentet; dhe, kur të publikohen notat, të provojë rrugën e refuzimit dhe nisjen e afatit 48-orësh. Fjalëkalimi duhet krahasuar edhe një herë me FAQ-në. Vetëm faktet e konfirmuara nga kontrolluesi i dytë mund të marrin checked: true.

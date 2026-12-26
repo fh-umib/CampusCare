@@ -40,7 +40,7 @@ const CALENDAR = {
 const SMU_GUIDE = {
   sourceName: 'SMU-ja, faqja zyrtare dhe pyetjet e shpeshta',
   sourceUrl: 'https://smu.umib.net/Home/Contact',
-  sourceVersion: 'draft; rrugët u shënuan nga një student më 25.12.2026; FAQ-ja publike u lexua më 26.12.2026 dhe ndryshon për paraqitjen e provimeve dhe transkriptën; pret kontroll praktik nga personi i dytë',
+  sourceVersion: 'draft i rishikuar më 26.12.2026; FAQ-ja publike konfirmon Paraqit provimet te Fletëparaqitja, Transkripta e notave te Tjera... dhe Shkarko materialet mësimore te Shkarko; përmend Plan programet te Tjera..., por nuk konfirmon rrugën e Syllabusi; bursat, vërtetimi dhe orari presin kontroll praktik; të gjitha presin kontrollin e personit të dytë',
   validUntil: '2027-09-30',
   checked: false
 } as const;
@@ -105,8 +105,8 @@ export const facts: Fact[] = [
   { id: 'festat', question: 'Ku i shoh festat zyrtare?', answer: 'Kalendari i UMIB-së nuk i liston festat. Për festat zyrtare në Kosovë, kalendari të dërgon te njoftimi në rks-gov.net.', tags: [['festa']], notIf: ['mesim', 'periudha', 'paraqit'], years: [], ...CALENDAR },
 
   // Udhëzuesit për SMU-në (ku, jo kur)
-  { id: 'smu-paraqitja', question: 'Ku i paraqes provimet në SMU?', answer: 'Në SMU: Lëndët → Paraqit provimet.', tags: [['where', 'paraqit']], years: [], ...SMU_GUIDE },
-  { id: 'smu-transkripta', question: 'Ku e shoh transkriptën?', answer: 'Në SMU: Lëndët → Transkripta e notave.', tags: [['transkript'], ['where', 'notat']], years: [], ...SMU_GUIDE },
+  { id: 'smu-paraqitja', question: 'Ku i paraqes provimet në SMU?', answer: 'Në SMU: Fletëparaqitja → Paraqit provimet.', tags: [['where', 'paraqit']], years: [], ...SMU_GUIDE },
+  { id: 'smu-transkripta', question: 'Ku e shoh transkriptën?', answer: 'Në SMU: Tjera... → Transkripta e notave.', tags: [['transkript'], ['where', 'notat']], years: [], ...SMU_GUIDE },
   { id: 'smu-vertetimi', question: 'Ku e marr vërtetimin?', answer: 'Në SMU: Shkarko → Vërtetimi ONLINE.', tags: [['vertetim']], years: [], ...SMU_GUIDE },
   { id: 'smu-materialet', question: 'Ku janë materialet e profesorit?', answer: 'Në SMU: Shkarko → Shkarko materialet mësimore.', tags: [['material']], years: [], ...SMU_GUIDE },
   { id: 'smu-syllabusi', question: 'Ku është syllabusi?', answer: 'Në SMU: Shkarko → Syllabusi.', tags: [['syllabus']], years: [], ...SMU_GUIDE },
