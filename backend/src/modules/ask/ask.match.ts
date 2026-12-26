@@ -112,8 +112,32 @@ const WHERE_TO_APPLY = /\b(?:ku|si|qysh)\b.*\baplik/;
 /** "Provimin e parë" is not a course called "parë". */
 const EXAM_ORDER = ['pare', 'dyte', 'trete', 'fundit', 'radhes', 'ardhshem', 'mbetur', 'rregullt'];
 
-/** Words that can follow "provimin e parë" without naming a course. */
-const NOT_A_COURSE = ['i', 'e', 'te', 'nga', 'ne', 'me', 'per', 'dhe', 'ose', 'kete', 'ketij', 'kesaj', 'fimk', 'faleminderit'];
+/** Words that can follow "provimin e" or "provimi në" without naming a course. */
+const NOT_A_COURSE = [
+  'i', 'e', 'te', 'nga', 'ne', 'me', 'per', 'dhe', 'ose', 'kete', 'ketij', 'kesaj', 'here', 'mua', 'fund', 'fillim', 'mes',
+  'muaj', 'muajin', 'javen', 'diten', 'oren', 'master', 'bachelor', 'fimk', 'umib', 'smu', 'fakultet', 'fakultetin', 'fakultetit', 'universitet', 'universitetin', 'faleminderit'
+];
+
+/**
+ * Courses named without "provimin e", e.g. "Kur e kam provimin Matematikë në janar?". Only names
+ * that are not also a study programme: "Jam në Informatikë, kur janë provimet?" is a normal question.
+ */
+const COURSES = /\b(?:matemat|fizik|statistik|programim|anglisht|angleze|kimi|algoritm|kontabil|marketing|mikroekonomi|makroekonomi|elektronik)/;
+
+/**
+ * Asks who, what or how many, not when. "Sa ditë", "deri me sa", "çfarë dite" and "çka është afati"
+ * still ask about the dates.
+ */
+const NOT_A_DATE = new RegExp(
+  [
+    '\\bkush\\b',
+    '\\b(?:cka|qka|cfare|qfare)\\b(?! (?:(?:eshte|jane|osht|jan) )?(?:afat|provim|dit|dat|muaj|jav))',
+    '(?<!deri me )\\bsa\\b(?! (?:zgjat|zgjas|vono|koh|dit|muaj|jav|her|afat|provim))',
+    '\\bveshtir',
+    '\\bkalkulator',
+    '\\blehte\\b'
+  ].join('|')
+);
 
 /** Words after "provimin e ..." that still mean a whole session, not one course. */
 const SESSION_WORDS = ['janar', 'shkurt', 'prill', 'qershor', 'shtator', 'tetor', 'vit', 'afat', 'semest', 'kusht'];
@@ -195,10 +219,10 @@ export function detectTopics(question: string, ideas = detectIdeas(question)) {
     }
   }
   // "Kur e kam provimin e Matematikës?" asks about one exam. We only know the whole session.
-  const exam = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga)\s+(.+)/)?.[1].split(' ') ?? [];
-  // After "provimin e parë" the course may come with "të", "në" or nothing before it.
-  const course = EXAM_ORDER.includes(exam[0]) ? exam.find((word) => !EXAM_ORDER.includes(word) && !NOT_A_COURSE.includes(word)) : exam[0];
+  const exam = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga|ne|per)\s+(.+)/)?.[1].split(/ (?:jam|nese) /)[0].split(' ') ?? [];
+  const course = exam.find((word) => !EXAM_ORDER.includes(word) && !NOT_A_COURSE.includes(word));
   if (course && !ideas.has('paraqit') && !SESSION_WORDS.some((word) => wordMatches(course, word))) topics.add('provimi-i-lendes');
+  if (ideas.has('periudha') && COURSES.test(text)) topics.add('provimi-i-lendes');
   // Registering a course is not registering the semester.
   if (ideas.has('regjistr') && !ideas.has('semestr') && words.some((word) => /^l[ea]nd/.test(word))) topics.add('regjistrimi-i-lendes');
   return topics;
@@ -232,6 +256,7 @@ export function answerQuestion(question: string, options: AskOptions = {}): AskR
   const ideas = new Set([...detectIdeas(question), ...topics]);
   const years = detectYears(question);
   const words = normalize(question).split(' ');
+  const asksForDate = words.includes('kur') || words.some((word) => word.startsWith('dat')) || !NOT_A_DATE.test(normalize(question));
   const asksForPlace = ideas.has('where') || !NOT_A_PLACE.some((word) => words.includes(word));
 
   const usable = (options.facts ?? allFacts).filter(
@@ -240,6 +265,8 @@ export function answerQuestion(question: string, options: AskOptions = {}): AskR
       new Date(`${fact.validUntil}T23:59:59Z`) >= now &&
       yearAllowed(fact, years) &&
       topics.every((topic) => fact.tags.some((set) => set.includes(topic))) &&
+      // Date facts are the ones that a "where" question rules out.
+      (asksForDate || !fact.notIf?.includes('where')) &&
       (asksForPlace || !fact.id.startsWith('smu-')) &&
       !(fact.notIf ?? []).some((idea) => ideas.has(idea))
   );

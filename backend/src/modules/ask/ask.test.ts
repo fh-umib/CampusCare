@@ -271,6 +271,54 @@ test('everyday words do not block an answer we have', () => {
   }
 });
 
+test('a question about one exam, or not about dates, does not get the session dates', () => {
+  for (const question of [
+    'Kur është provimi në Matematikë në janar?',
+    'Kur është provimi për Fizikë në qershor?',
+    'Kur e kam provimin Matematikë në janar?',
+    'Kur janë provimet e Matematikës në janar?',
+    'Sa vështirë është provimi në janar?',
+    'Kush e mban provimin në janar?',
+    'Çka duhet me mësu për provimin në janar?',
+    'qka me mesu per provimin e janarit',
+    'Sa pikë duhen në afatin e janarit?',
+    'A më lejohet kalkulatori në provimin e janarit?',
+    'Sa kushton transferi në shkurt?',
+    'Çka është transferi?',
+    'Çka duhet për transfer në shkurt?'
+  ]) {
+    assert.equal(ask(question).status, 'unknown', question);
+  }
+  const cases: Array<[string, string]> = [
+    ['Kur është provimi në janar?', 'jan-provimet'],
+    ['Kur është provimi në fund të janarit?', 'jan-provimet'],
+    ['Kur e kam provimin në muajin janar?', 'jan-provimet'],
+    ['Kur është provimi në javën e parë të qershorit?', 'qershor-provimet'],
+    ['Kur është provimi për master në janar?', 'jan-provimet'],
+    ['Sa herë ka provime?', 'choose'],
+    ['Sa afate provimesh kemi?', 'choose'],
+    ['provimet e janarit', 'jan-provimet'],
+    ['Çfarë date janë provimet e janarit?', 'jan-provimet'],
+    ['Jam në Informatikë, kur janë provimet e janarit?', 'jan-provimet'],
+    ['Kur mbahet provimi në FIMK në qershor?', 'qershor-provimet'],
+    ['Sa zgjat afati i janarit?', 'jan-provimet'],
+    ['Sa provime mundem me i dhënë në prill?', 'prill-provimet'],
+    ['Çka është afati i prillit?', 'prill-provimet'],
+    ['ne cfare dite fillojne provimet e janarit', 'jan-provimet'],
+    ['sa dit kom me i paraqit provimet e janarit', 'jan-paraqitja'],
+    ['deri me sa mundem me i paraqit provimet ne qershor', 'qershor-paraqitja'],
+    ['qfare provimesh ka ne prill', 'prill-provimet'],
+    // The dates for registering and for grades are the same for every course.
+    ['Kur e paraqes provimin në Matematikë në janar?', 'jan-paraqitja'],
+    ['Kur dalin notat e Matematikës në janar?', 'jan-notat'],
+    ['Kush i bën njoftimet e transferit?', 'transfer-kushtet']
+  ];
+  for (const [question, id] of cases) {
+    const result = ask(question);
+    assert.equal(result.status === 'found' ? result.facts[0].id : result.status, id, question);
+  }
+});
+
 test('a new fact tagged with a topic answers it', () => {
   const cases: Array<[string, string]> = [
     ['A muj me refuzu notën?', 'refuzim'],
