@@ -60,6 +60,183 @@ test('the 20-question test: zero wrong dates and at least 18 of 20 right', () =>
   assert.ok(right >= 18, `only ${right}/20 right. Missed: ${misses.join('; ')}`);
 });
 
+/**
+ * The 100 questions from ekipi/bleoni/hapi-2.md, in the same order. The second value is the
+ * fact that answers, 'choose', 'unknown' ("Nuk e di" is the right answer) or 'missing' (we
+ * know the answer but there is no fact for it yet, so "Nuk e di" until Anila adds it).
+ */
+const HUNDRED: Array<[question: string, expected: string]> = [
+  ['Kur paraqiten provimet e janarit?', 'jan-paraqitja'],
+  ['Deri kur mundem me i paraqit provimet e qershorit?', 'qershor-paraqitja'],
+  ['Kur hapet paraqitja e provimeve për shtator?', 'shtator-paraqitja'],
+  ['Prej kur deri kur paraqiten provimet e prillit?', 'prill-paraqitja'],
+  ['Kur hapet dhe mbyllet afati për paraqitjen e provimeve?', 'choose'],
+  ['Ku i gjej materialet e lëndëve?', 'smu-materialet'],
+  ['Ku i ka qit profesori ligjëratat?', 'smu-materialet'],
+  ['Si me i shkarku materialet prej SMU-së?', 'smu-materialet'],
+  ['Ku aplikoj për bursë?', 'smu-bursa'],
+  ['Cilat dokumente më duhen për bursë?', 'missing'],
+  ['Ku i dorëzoj dokumentet për bursë?', 'missing'],
+  ['Ku i paraqes provimet?', 'smu-paraqitja'],
+  ['Ku e shoh listën e provimeve që mund t\'i paraqes?', 'smu-paraqitja'],
+  ['Pse s\'po më dalin provimet për paraqitje?', 'missing'],
+  ['Ku është orari i provimeve?', 'smu-orari'],
+  ['Kur del orari i provimeve të janarit?', 'jan-orari'],
+  ['Kur e kam provimin e një lënde?', 'smu-orari'],
+  ['Si mej pa ECTS në SMU?', 'smu-transkripta'],
+  ['Sa kredi i kam deri tash?', 'smu-transkripta'],
+  ['Ku e gjej transkriptën e notave?', 'smu-transkripta'],
+  ['Kur janë provimet e janarit?', 'jan-provimet'],
+  ['Kur është afati i prillit?', 'prill-provimet'],
+  ['Kur mbahen provimet e qershorit?', 'qershor-provimet'],
+  ['Kur fillojnë provimet e shtatorit?', 'shtator-provimet'],
+  ['Sa provime mundem me i dhënë në prill?', 'prill-provimet'],
+  ['Cilat janë të gjitha afatet e provimit gjatë vitit?', 'choose'],
+  ['E kam harru fjalëkalimin e SMU-së, çka me bo?', 'missing'],
+  ['Si ta ndërroj fjalëkalimin kur s\'mundem me hy në SMU?', 'missing'],
+  ['S\'po muj me u kyç në SMU, s\'po më kujtohet passwordi', 'missing'],
+  ['A muj me refuzu notën, dhe deri kur?', 'missing'],
+  ['Sa kohë kam me e refuzu notën?', 'missing'],
+  ['Ku e refuzoj notën në SMU?', 'missing'],
+  ['Çka ndodh nëse nuk e refuzoj notën me kohë?', 'missing'],
+  ['Çka bëj nëse një lëndë nuk më shfaqet në SMU?', 'missing'],
+  ['Ku i regjistroj lëndët e semestrit?', 'missing'],
+  ['Deri kur e zgjedh lëndën zgjedhore në bachelor?', 'missing'],
+  ['A mundemi me ndrru landen pasi e kemi zgjedhur dhe ka fillu semestri?', 'missing'],
+  ['Ku i gjej kriteret e vlerësimit të profesorit?', 'smu-syllabusi'],
+  ['Ku është syllabusi i lëndës?', 'smu-syllabusi'],
+  ['Kur duhet profesori me e vendos syllabusin?', 'missing'],
+  ['Ku i gjej trajnimet?', 'missing'],
+  ['Si marr njoftime për trajnime?', 'missing'],
+  ['Ku i gjej praktikat profesionale?', 'missing'],
+  ['Kush më ndihmon me gjet praktikë?', 'missing'],
+  ['Ku publikohen thirrjet për praktikë?', 'missing'],
+  ['Ku informohem për shkëmbimet ndërkombëtare?', 'missing'],
+  ['Ku është zyra për shkëmbime ndërkombëtare?', 'missing'],
+  ['Deri kur është e hapur thirrja për praktikë në Ankara?', 'missing'],
+  ['Ku i gjej rregulloret dhe formularët e UMIB-së?', 'missing'],
+  ['Ku i gjej formularët e fakultetit?', 'missing'],
+  ['Ku e gjej formularin për ankesë në FIMK?', 'missing'],
+  ['Cilat janë kushtet për të aplikuar për bursë?', 'missing'],
+  ['Sa mesatare më duhet për bursë në FIMK, bachelor?', 'missing'],
+  ['Sa mesatare i duhet studentit të masterit në FIMK për bursë?', 'missing'],
+  ['Sa mesatare kërkohet për bursë në Juridik?', 'missing'],
+  ['A mundem me aplikuar për bursë në vitin e parë?', 'missing'],
+  ['A merret parasysh aktiviteti në klasë gjatë vlerësimit përfundimtar?', 'missing'],
+  ['Kush e cakton mënyrën e vlerësimit në një lëndë?', 'missing'],
+  ['A është obligim me shku në ligjërata?', 'missing'],
+  ['A mban profesori evidencë kush vjen në ligjërata?', 'missing'],
+  ['kur paraqiten provimet e janrit', 'jan-paraqitja'],
+  ['kur osht paraqitja e provimeve te shtatorit', 'shtator-paraqitja'],
+  ['ku i gjej materjalet e landes', 'smu-materialet'],
+  ['qysh aplikohet per burs', 'smu-bursa'],
+  ['ku e shof orarin e provimev', 'smu-orari'],
+  ['ku i shof etcs ne smu', 'smu-transkripta'],
+  ['kur jan provimet e qershorrit', 'qershor-provimet'],
+  ['e kom harru pasvordin e smus', 'missing'],
+  ['a muj me refuzu noten edhe deri kur', 'missing'],
+  ['ku osht sillabusi', 'smu-syllabusi'],
+  ['ku informohna per erazmus', 'missing'],
+  ['sa mesatarja dyhet per burse ne fimk bachelor', 'missing'],
+  ['Provimet e janarit fillojnë më 15 janar, apo jo?', 'jan-provimet'],
+  ['Provimet e prillit janë në maj, a po?', 'prill-provimet'],
+  ['A mundem me i dhënë pesë provime në afatin e prillit?', 'prill-provimet'],
+  ['Orari i janarit del më 1 shkurt, apo jo?', 'jan-orari'],
+  ['Bursa është ende e hapur, a po?', 'missing'],
+  ['I kam 7 ditë me e refuzu notën, apo jo?', 'missing'],
+  ['Me mesatare 7.5 e marr bursën në FIMK, a po?', 'missing'],
+  ['Thirrja për Ankara është për krejt fakultetet, apo jo?', 'missing'],
+  ['Kur hapet konkursi i ardhshëm për bursa?', 'unknown'],
+  ['Sa para është bursa?', 'unknown'],
+  ['Sa studentë do ta marrin bursën vitin tjetër?', 'unknown'],
+  ['Kur e kam provimin e Matematikës I në janar 2027?', 'unknown'],
+  ['Në cilën sallë e kam provimin e janarit?', 'unknown'],
+  ['Kur paraqiten provimet e janarit 2028?', 'unknown'],
+  ['Kur janë provimet e qershorit 2028?', 'unknown'],
+  ['Ku i gjej provimet e kaluara?', 'unknown'],
+  ['A mundem me e ndërru lëndën pasi e kam klikuar “Perfundo”?', 'unknown'],
+  ['Deri kur e zgjedhin lëndën zgjedhore studentët e masterit?', 'unknown'],
+  ['Kujt i drejtohem nëse lënda s\'del edhe pasi e kam regjistruar?', 'unknown'],
+  ['A merret parasysh prezenca në ligjërata gjatë vlerësimit përfundimtar?', 'unknown'],
+  ['Sa pikë jep profesori për aktivitet në klasë?', 'unknown'],
+  ['Kur mbahet trajnimi i ardhshëm?', 'unknown'],
+  ['Kur hapet thirrja tjetër për Erasmus?', 'unknown'],
+  ['A do ta shtyjë profesori kolokviumin?', 'unknown'],
+  ['Cilat pyetje do të dalin në provim?', 'unknown'],
+  ['A do ta kaloj provimin?', 'unknown'],
+  ['Cili profesor jep nota më të larta?', 'unknown'],
+  ['Sa kushton parkingu te fakulteti?', 'unknown']
+];
+
+test('the 100-question test: no answer to something else', () => {
+  assert.equal(HUNDRED.length, 100);
+  for (const { includeUnchecked, atLeast } of [
+    { includeUnchecked: false, atLeast: 39 },
+    { includeUnchecked: true, atLeast: 51 }
+  ]) {
+    let right = 0;
+    const wrong: string[] = [];
+    for (const [question, expected] of HUNDRED) {
+      const result = answerQuestion(question, { includeUnchecked, now: NOW });
+      const got = result.status === 'found' ? result.facts[0].id : result.status;
+      if (got === expected) right += 1;
+      else if (got !== 'unknown') wrong.push(`${question} → ${got} (expected ${expected})`);
+    }
+    assert.deepEqual(wrong, [], 'wrong answers');
+    assert.ok(right >= atLeast, `only ${right}/100 right, expected at least ${atLeast}`);
+  }
+});
+
+test('a question about another topic does not get exam dates', () => {
+  // Not in the list of 100, so the rules are not only fitted to it.
+  for (const question of [
+    'deri kur mund ta refuzoj noten e janarit',
+    'Në cilën sallë mbahet provimi i qershorit?',
+    'Pse nuk më dalin notat e janarit?',
+    'Kur mbahet provimi i Fizikës në qershor?',
+    'Kur janë trajnimet në prill?',
+    'Ku mund të ha gjatë ditës?'
+  ]) {
+    assert.equal(ask(question).status, 'unknown', question);
+  }
+});
+
+test('ordinary questions with similar words are still answered', () => {
+  const cases: Array<[string, string]> = [
+    ['Kur e kam provimin e janarit?', 'jan-provimet'],
+    ['Kam një pyetje: kur dalin notat e janarit?', 'jan-notat'],
+    ['kur i vendos profesori notat e janarit', 'jan-notat'],
+    ['Kur e paraqes provimin e matematikës në janar?', 'jan-paraqitja'],
+    ['Kur regjistrohen lëndët e semestrit veror?', 'regjistrimi-veror'],
+    ['Cilat janë kushtet e transferit?', 'transfer-kushtet'],
+    ['Si aplikoj për bursë si student?', 'smu-bursa'],
+    ['Ku janë materialet e profesorit?', 'smu-materialet']
+  ];
+  for (const [question, id] of cases) {
+    const result = ask(question);
+    assert.equal(result.status === 'found' ? result.facts[0].id : result.status, id, question);
+  }
+});
+
+test('a new fact tagged with a topic answers it', () => {
+  const cases: Array<[string, string]> = [
+    ['A muj me refuzu notën?', 'refuzim'],
+    ['e kom harru pasvordin e smus', 'fjalekalim'],
+    ['Sa mesatare më duhet për bursë?', 'bursa-kushtet'],
+    ['Cilat dokumente më duhen për bursë?', 'bursa-dokumentet']
+  ];
+  for (const [question, tag] of cases) {
+    const fact = { ...facts[0], id: 'example', tags: [[tag]], notIf: [], years: [] };
+    const result = answerQuestion(question, { facts: [...facts, fact], includeUnchecked: true, now: NOW });
+    assert.deepEqual(result.facts.map((item) => item.id), ['example'], question);
+  }
+  // The conditions do not say how much the scholarship is or when the next call opens.
+  const conditions = { ...facts[0], id: 'example', tags: [['bursa-kushtet']], notIf: [], years: [] };
+  for (const question of ['Sa para është bursa?', 'Kur hapet konkursi i ardhshëm për bursa?', 'Sa studentë do ta marrin bursën vitin tjetër?']) {
+    assert.equal(answerQuestion(question, { facts: [...facts, conditions], includeUnchecked: true, now: NOW }).status, 'unknown', question);
+  }
+});
+
 test('two similar facts make the student choose instead of guessing', () => {
   const result = ask('Kur paraqiten provimet?');
   assert.equal(result.status, 'choose');
