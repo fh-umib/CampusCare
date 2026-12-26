@@ -1,3 +1,4 @@
+
 import { Navigate, Route, Routes } from 'react-router-dom';
 import OpportunitiesPage from '../pages/OpportunitiesPage';
 import { AuthenticatedLayout } from '../components/layout/AuthenticatedLayout';
@@ -15,6 +16,7 @@ import RegisterPage from '../pages/RegisterPage';
 import RoleEntryPage from '../pages/RoleEntryPage';
 import SkillMapPage from '../pages/SkillMapPage';
 import StressTrackerPage from '../pages/StressTrackerPage';
+import FirstYearGuidePage from '../pages/FirstYearGuidePage';
 import { ProtectedRoute } from './ProtectedRoute';
 // The public museum loads in its own chunk, so the student app never downloads it.
 import { MuseumRoute } from './MuseumRoute';
@@ -37,6 +39,13 @@ export function AppRoutes() {
       <Route path="/pyet" element={<AskPage />} />
       <Route path="/njoftimet" element={<AnnouncementsPage />} />
       <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
+
+      {/* Udhëzuesi për studentët e vitit të parë */}
+      <Route
+        path="/udhezuesi-viti-pare"
+        element={<FirstYearGuidePage />}
+      />
+
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
@@ -51,14 +60,19 @@ export function AppRoutes() {
           <Route path="/lost-found" element={<LostFoundPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/profile" element={<ProfilePage />} />
-          <Route element={<ProtectedRoute roles={['admin']} forbiddenElement={<ForbiddenPage />} />}><Route path="/admin/users" element={<AdminUsersPage />} /></Route>
+          <Route element={<ProtectedRoute roles={['admin']} forbiddenElement={<ForbiddenPage />} />}>
+            <Route path="/admin/users" element={<AdminUsersPage />} />
+          </Route>
           <Route element={<ProtectedRoute roles={['student']} />}>
             <Route path="/ai-study-assistant" element={<AIStudyAssistantPage />} />
             <Route path="/dashboard/ai-study-assistant" element={<Navigate to="/ai-study-assistant" replace />} />
           </Route>
-          <Route element={<ProtectedRoute roles={['admin']} />}><Route path="/audit-logs" element={<AuditLogsPage />} /></Route>
+          <Route element={<ProtectedRoute roles={['admin']} />}>
+            <Route path="/audit-logs" element={<AuditLogsPage />} />
+          </Route>
         </Route>
       </Route>
+
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
