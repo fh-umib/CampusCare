@@ -131,10 +131,18 @@ const COURSES = /\b(?:matemat|fizik|statistik|programim|anglisht|angleze|kimi|al
 const COURSE_AFTER_EXAM = /\bprovimi[nt]? (?:lend|histori|juridik|[a-z]*(?:logji|grafi|metri|nomi|sofi|ike|ika|iken)\b)/;
 /** The same for any other name with a capital letter, e.g. "provimin Java". */
 const NAME_AFTER_EXAM = /\bprovimi[nt]? +["'“”„]?(\p{Lu}\p{Ll}+)/u;
-/** And in small letters, when the session comes next: "provimin java në janar". */
-const WORD_BEFORE_SESSION = /\bprovimi[nt]? ([a-z]+)(?: [a-z]+){0,2}? (?:ne|per|e|te) (?:(?:afatin|muajin) e? ?)?(?:janar|shkurt|prill|qershor|shtator|tetor)/;
-/** Ordinary words in that place: "provimin tem në janar", "provimi mbahet në janar". */
+/** And in small letters, anywhere before the session: "provimin java në janar", "provimin na biologji në janar". */
+const WORDS_BEFORE_SESSION = /\bprovimi[nt]? ([a-z]+(?: [a-z]+){0,5}?) (?:ne|per|e|te) (?:(?:afatin|muajin) e? ?)?(?:janar|shkurt|prill|qershor|shtator|tetor)/;
+/**
+ * Ordinary words in that place: "provimin tem në janar", "provimi mbahet në janar". Not "ai" (he),
+ * which is also the name of a course.
+ */
 const NOT_A_NAME = [
+  'ma', 'ju', 'juve', 'na', 'neve', 'une', 'ti', 'ata', 'ato', 'ajo', 'student', 'studenti', 'studentt', 'studentat', 'studentet', 'nxenesit', 'dikush', 'vet', 'vete', 'gjithe', 'krejt', 'bashke',
+  't', 'par', 'dyt', 'temin', 'timin', 'tonin', 'tuaj', 'tuajin', 'tuj', 'zakonshem', 'zyrtar', 'kryesor', 'vjetor', 'shkruar', 'kte', 'qet', 'sot', 'neser', 'qitash', 'masi', 'mandej',
+  'mire', 'ndoshta', 'patjeter', 'gjithmone', 'konkretisht', 'ekzaktesisht', 'afersisht', 'mundesisht', 'pak', 'flm', 'bre', 'o',
+  'afert', 'afer', 'veshtire', 'vshtire', 'lehte', 'shume', 'lutem', 'shok', 'dit', 'dite', 'jave', 'ore',
+  'shkrim', 'goje', 'rinj', 'dhane', 'dhene', 'jap', 'japim', 'saktesi', 'pari',
   'tem', 'tim', 'im', 'tend', 'tone', 'yne', 'yt', 'juaj', 'tjeter', 'final', 'perfundimtar', 'normalisht', 'zyrtarisht', 'fiks', 'perafersisht', 'praktik', 'teorik', 'gojor', 'online', 'vetem', 'a', 'kur', 'ku', 'si', 'qe', 'qysh', 'se', 'sa', 'cka', 'qka', 'cfare', 'qfare', 'cilen', 'cilat',
   'eshte', 'osht', 'asht', 'jane', 'jan', 'jon', 'ka', 'kam', 'kom', 'kemi', 'do', 'duhet', 'mund', 'mundem', 'muj', 'nuk', 'ska', 'po', 'u', 'mbahet', 'mbahen', 'behet', 'bohet', 'fillon', 'nis', 'mbaron', 'del', 'bie', 'zgjat', 'zgjate',
   'tash', 'tani', 'prap', 'prape', 'perseri', 'pastaj', 'sivjet', 'diku', 'sakte', 'saktesisht', 'zakonisht', 'apo', 'edhe', 'pra', 'pas', 'para', 'gjate', 'deri', 'prej', 'mbi', 'nese', 'kesaj', 'ketu', 'saj', 'tij', 'ndonje', 'cdo'
@@ -215,12 +223,20 @@ export function detectIdeas(question: string) {
   return found;
 }
 
+/** A new part of the sentence. What follows is not the name of the exam: "provimin nëse regjistrohem në janar". */
+const NEW_CLAUSE = ['a', 'nese', 'sepse', 'qe', 'se', 'kur', 'ku', 'si', 'qysh', 'apo', 'jam', 'mund', 'mundem', 'muj', 'duhet', 'pas', 'para'];
+
+function isCourseName(word: string) {
+  return !EXAM_ORDER.includes(word) && !NOT_A_COURSE.includes(word) && !NOT_A_NAME.includes(word) && !SESSION_WORDS.some((session) => wordMatches(word, session));
+}
+
 /** "Provimin Java në janar": a capital letter right after "provimin", but not "Janar" or "FIMK". */
 function namesCourse(question: string) {
-  const names = [normalize(question.match(NAME_AFTER_EXAM)?.[1] ?? ''), normalize(question).match(WORD_BEFORE_SESSION)?.[1] ?? ''];
-  return names.some(
-    (name) => name && ![...EXAM_ORDER, ...NOT_A_COURSE, ...NOT_A_NAME].includes(name) && !SESSION_WORDS.some((word) => wordMatches(name, word))
-  );
+  const capital = normalize(question.match(NAME_AFTER_EXAM)?.[1] ?? '');
+  if (capital && isCourseName(capital)) return true;
+  const between = normalize(question).match(WORDS_BEFORE_SESSION)?.[1].split(' ') ?? [];
+  const end = between.findIndex((word) => NEW_CLAUSE.includes(word));
+  return between.slice(0, end === -1 ? undefined : end).some(isCourseName);
 }
 
 /** Topics in the question that a fact must be tagged with before it may answer. */
