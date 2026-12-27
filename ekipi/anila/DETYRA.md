@@ -29,7 +29,7 @@ E nis kur e para është në `main`.
 | Kjo | E ka |
 |---|---|
 | Si i zgjedh Pyet përgjigjet | [Bleoni](../bleoni/DETYRA.md) |
-| Mbledhja e historisë së muzeut | [Arianiti](../arianiti/DETYRA.md) |
+| Mbledhja e historisë së muzeut | [Tringa](../tringa/DETYRA.md) |
 | Teksti i udhëzuesit | [Kroni](../kroni/DETYRA.md) |
 | Fotot e kampusit | [Anila V.](../anila-v/DETYRA.md) dhe [Greza](../greza/DETYRA.md) |
 
