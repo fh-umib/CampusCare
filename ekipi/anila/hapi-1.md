@@ -1,6 +1,6 @@
 # Hapi 1: Faktet që presin kontrollin e dytë
 
-Gjendja më 26.12.2026.
+Gjendja më 27.12.2026.
 
 Asnjë fakt më poshtë nuk shënohet checked: true pa u krahasuar me burimin nga një person i dytë. Mos shkruani emra, emaila ose të dhëna personale të studentëve.
 
@@ -12,33 +12,33 @@ Të shtatë faktet në backend/src/modules/ask/facts.ts mbeten checked: false.
 
 | ID | Rruga e shënuar në kod | Burimi | Çka pret kontrollin e dytë |
 |---|---|---|---|
-| smu-paraqitja | Fletëparaqitja → Paraqit provimet | [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact) | FAQ-ja publike e konfirmon rrugën; krahasoje me menynë aktuale në llogarinë e studentit. |
-| smu-transkripta | Tjera... → Transkripta e notave | [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact) | FAQ-ja publike e konfirmon rrugën; krahasoje me menynë aktuale në llogarinë e studentit. |
-| smu-vertetimi | Shkarko → Vërtetimi ONLINE | [SMU](https://smu.umib.net) | Konfirmo menynë, emrin e butonit dhe nëse shërbimi hapet. |
-| smu-materialet | Shkarko → Shkarko materialet mësimore | [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact), [SMU](https://smu.umib.net/ShkarkoMaterialin) | Konfirmo emrin aktual të butonit në llogari studenti. |
-| smu-syllabusi | Shkarko → Syllabusi | [SMU](https://smu.umib.net/SyllabusiStudenti), [FAQ-ja e SMU-së](https://smu.umib.net/Home/Contact) | FAQ-ja thotë se Plan programet janë te Tjera..., por nuk e lidh këtë me “Syllabusi”. Konfirmo në SMU nëse janë e njëjta faqe dhe shëno rrugën aktuale. |
-| smu-bursa | Njoftimet/Tjera → Apliko për bursë | [SMU](https://smu.umib.net/BursaKerkesa) | Konfirmo menynë dhe emrin aktual të butonit. |
-| smu-orari | Orari → Orari i provimeve | [SMU](https://smu.umib.net/OrariProvimeveStudenti) | Konfirmo menynë dhe emrin aktual të butonit. |
+| smu-paraqitja | Lëndët → Paraqit provimet | [SMU-ja](https://smu.umib.net/), [FAQ-ja](https://smu.umib.net/Home/Contact) | Menuja u pa më 27.12.2026; FAQ-ja publike ende thotë Fletëparaqitja. Faqja e shërbimit nuk u hap; pret konfirmimin e personit të dytë. |
+| smu-transkripta | Lëndët → Transkripta notave | [SMU-ja](https://smu.umib.net/), [FAQ-ja](https://smu.umib.net/Home/Contact) | Menuja u pa më 27.12.2026; FAQ-ja publike ende thotë Tjera... → Transkripta e notave. Faqja e shërbimit nuk u hap; pret konfirmimin e personit të dytë. |
+| smu-vertetimi | Shkarko → Vërtetimi ONLINE | [SMU](https://smu.umib.net/) | Menuja u pa më 27.12.2026; faqja e shërbimit nuk u hap. Pret konfirmimin e personit të dytë. |
+| smu-materialet | Shkarko → Shkarko materialet mësimore | [SMU-ja](https://smu.umib.net/), [FAQ-ja](https://smu.umib.net/Home/Contact) | Menuja u pa më 27.12.2026; FAQ-ja publike e jep të njëjtën rrugë. Faqja e shërbimit nuk u hap; pret konfirmimin e personit të dytë. |
+| smu-syllabusi | Shkarko → Syllabusi | [SMU-ja](https://smu.umib.net/SyllabusiStudenti), [FAQ-ja](https://smu.umib.net/Home/Contact) | Menuja u pa më 27.12.2026. FAQ-ja përmend Plan programet te Tjera..., pa e lidhur me Syllabusi. Faqet nuk u hapën; pret konfirmimin e personit të dytë. |
+| smu-bursa | Njoftimet/Tjera... → Apliko për bursë | [SMU-ja](https://smu.umib.net/BursaKerkesa) | Menuja u pa më 27.12.2026; faqja e shërbimit nuk u hap. Pret konfirmimin e personit të dytë. |
+| smu-orari | Orari → Orari i provimeve | [SMU-ja](https://smu.umib.net/OrariProvimeveStudenti) | Menuja u pa më 27.12.2026; faqja e shërbimit nuk u hap. Pret konfirmimin e personit të dytë. |
 
-Për rrugët e SMU-së, kontrollin praktik mund ta bëjë një student tjetër me qasje në SMU. Për FAQ-në e fjalëkalimit, konkursin e bursave dhe njoftimet e FIMK-së, kontrollues mund të jetë një anëtar tjetër i ekipit që krahason përgjigjen me burimin zyrtar. Për refuzimin e notës duhet një kontrollues me llogari prove ose qasje të miratuar, pasi të publikohen notat. Shënoni datën dhe burimin; mos ruani të dhëna nga llogaria ose rezultatet e studentit. Derisa të bëhet kontrolli, faktet mbeten të pakontrolluara.
+Menytë e studentit u panë më 27.12.2026, pa hapur faqet e shërbimit dhe pa ruajtur pamje me të dhëna personale. Kontrolluesi i dytë duhet t’i konfirmojë të shtatë rrugët dhe emrat e butonave. Për refuzimin e notës duhet kontroll praktik me llogari prove ose qasje të miratuar kur të publikohen notat e janarit; duhen parë butoni dhe çasti kur nis afati 48-orësh. Mos ruani të dhëna nga llogaria ose rezultatet e studentit. Deri në konfirmimin e dytë, faktet mbeten checked: false.
 
 ### Rikthimi i fjalëkalimit
 
-Udhëzimi është te [FAQ-ja zyrtare e SMU-së](https://smu.umib.net/Home/Contact): kliko “Keni harruar fjalëkalimin”, shkruaj përdoruesin dhe emailin, hape lidhjen e dërguar dhe vendos fjalëkalimin e ri. Përgjigjja e plotë u shtua te ekipi/bleoni/faktet-qe-mungojne.md. Pret krahasimin e dytë me FAQ-në.
+Udhëzimi është te [FAQ-ja zyrtare e SMU-së](https://smu.umib.net/Home/Contact): kliko “Keni harruar fjalëkalimin”, shkruaj përdoruesin dhe emailin, hape lidhjen e dërguar dhe vendos fjalëkalimin e ri. Krahasimi ndihmës më 27.12.2026 gjeti se hapat përputhen me FAQ-në. Formulari nuk u provua dhe nuk u përdor email; pret konfirmimin e personit të dytë.
 
 ### Bursa
 
-Burimet janë [konkursi i UMIB-së, 17.11.2026](https://umib.net/konkurs-per-ndarjen-e-bursave-universitare-per-studentet-e-niveli-bacelor-dhe-master-ne-uibm/) dhe [PDF-ja e konkursit](https://umib.net/wp-content/uploads/2026/11/Konkurs-per-ndarjen-e-bursave-universitare-per-studentet-e-studimeve-bachelor-dhe-master-te-UIBM.pdf). Konkursi u mbyll më 25.11.2026. Një kontrollues i dytë duhet t’i krahasojë drejtpërdrejt kushtet dhe katër dokumentet me PDF-në. Mesatarja 9.0 për masterin e Juridikut, Ekonomikut dhe Edukimit citohet nga rregullorja e bursave, jo nga konkursi i vitit 2026; mbajeni të dalluar. Për konkursin e ardhshëm, kushtet nuk dihen derisa të publikohet thirrja e re.
+Burimet janë [konkursi i UMIB-së, 17.11.2026](https://umib.net/konkurs-per-ndarjen-e-bursave-universitare-per-studentet-e-niveli-bacelor-dhe-master-ne-uibm/) dhe [PDF-ja e konkursit](https://umib.net/wp-content/uploads/2026/11/Konkurs-per-ndarjen-e-bursave-universitare-per-studentet-e-studimeve-bachelor-dhe-master-te-UIBM.pdf). Konkursi u mbyll më 25.11.2026. Krahasimi ndihmës më 27.12.2026 nuk gjeti dallime mes përgjigjes dhe PDF-së së konkursit 2026 për kushtet ose katër dokumentet; personi i dytë duhet ta konfirmojë para se fakti të shënohet checked. Mesatarja 9.0 për masterin e Juridikut, Ekonomikut dhe Edukimit citohet nga rregullorja e bursave, jo nga konkursi i vitit 2026; mbajeni të dalluar. Në draftin te documents.ts u gjetën dy gabime shtypi në tekstin e rregullores: “nënparagarfët” → “nënparagrafët” dhe “çdo vitë akademik” → “çdo vit akademik”; ky skedar nuk ndryshohet këtu. Kushtet e konkursit të ardhshëm mund të ndryshojnë.
 
 ### Refuzimi i notës
 
 Drafti citon nenin 15 të [Rregullores së SMU-së](https://umib.net/wp-content/uploads/2021/09/Rregullorja-per-punen-dhe-shfrytezimin-e-Sistemit-te-Menaxhimit-Universitar-SMU.pdf) për afatin 48-orësh dhe [faqen e rezultateve në SMU](https://smu.umib.net/RefuzimiNotes). FAQ-ja publike e vendos “Lista e rezultateve” te Fletëparaqitja.
 
-Mbetet kontroll praktik kur një rezultat publikohet: rruga dhe butoni i refuzimit, çasti kur nis afati 48-orësh dhe çka ndodh pas tij. Më 25.12.2026 nuk kishte rezultat për ta provuar. Kontrolluesi duhet të përdorë llogari prove ose qasje të miratuar dhe të mos regjistrojë të dhëna personale të studentit. Fakti mbetet i pakontrolluar derisa të bëhet ky kontroll.
+Mbetet kontroll praktik kur një rezultat publikohet: rruga dhe butoni i refuzimit, çasti kur nis afati 48-orësh dhe çka ndodh pas tij. Në kontrollin e 27.12.2026 ende nuk ishin publikuar rezultatet e janarit. Kontrolluesi duhet të përdorë llogari prove ose qasje të miratuar dhe të mos regjistrojë të dhëna personale të studentit. Fakti mbetet i pakontrolluar derisa të bëhet ky kontroll.
 
 ### Gjashtë faktet e arritjeve të FIMK-së
 
-Të gjitha gjashtë faktet mbeten checked: false. Kontrolluesi i dytë duhet të krahasojë përgjigjen me njoftimin zyrtar të UMIB-së përkatës:
+Të gjitha gjashtë faktet mbeten checked: false. Krahasimi ndihmës më 27.12.2026 me njoftimet zyrtare të lidhura më poshtë nuk gjeti dallime; personi i dytë duhet ta konfirmojë krahasimin para se të ndryshohet checked: false:
 
 | ID | Burimi zyrtar |
 |---|---|
@@ -49,13 +49,13 @@ Të gjitha gjashtë faktet mbeten checked: false. Kontrolluesi i dytë duhet të
 | fimk-healthcare | [Prishtina Innovate Healthcare Hackathon](https://umib.net/tre-studente-te-fimk-ut-shperblehen-me-cmimin-best-business-idea/) |
 | fimk-cyber | [Kosovo Cyber Challenge](https://umib.net/studentet-e-informatikes-inxhinierike-fitues-te-gares-per-siguri-kibernitike/) |
 
-Përmbledhja e BlockJump-it u përditësua sipas [njoftimit zyrtar të UMIB-së](https://umib.net/studentet-e-fimk-shkelqejne-ne-blockjump-kosovo-hackathon-2026-fitojne-dy-vende-te-para-dhe-nje-te-dyte/), i cili raporton dy vende të para dhe një vend të dytë. Vendi i parë në EDTH mbështetet nga [njoftimi zyrtar i UMIB-së](https://umib.net/studentet-e-uibm-fitojne-vendin-e-pare-ne-edth-prishtina-2026/). Kontrolluesi i dytë duhet t’i krahasojë edhe këto dy pjesë të përmbledhjes me burimet përkatëse.
+Fakti përmbledhës fimk-arritjet përfshin shtatë arritje. BlockJump 2026 raporton dy vende të para dhe një të dytë; EDTH Prishtina 2026 raporton vendin e parë. Këto dy pjesë dhe pesë lajmet e tjera u krahasuan me burimet zyrtare pa gjetur dallime. Nuk përfshihen emra studentësh në përgjigje. Konfirmimi i personit të dytë mbetet i nevojshëm.
 
 ## Para se të shënohet i kontrolluar
 
 Kontrolluesi i dytë duhet të jetë person tjetër nga ai që e përgatiti faktin. Shënohet vetëm fakti që është krahasuar me burimin e vet. Nëse burimi nuk e vërteton një pjesë, ajo pjesë mbetet e pakontrolluar ose hiqet.
 ## Shënim i punës
 
-**U bë:** FAQ-ja publike u krahasua me shtatë rrugët e SMU-së; rrugët për paraqitjen e provimeve dhe transkriptën u përditësuan sipas FAQ-së, ndërsa për “Syllabusi” u shënua dallimi nga përgjigjja për Plan programet. U plotësua udhëzimi për fjalëkalimin, u lidhën burimet zyrtare për faktet e FIMK-së dhe u përditësua përmbledhja e BlockJump-it. U përmirësua edhe shënimi për refuzimin e notës. Asnjë fakt i SMU-së ose i FIMK-së nuk u shënua checked: true.
+**U bë:** U panë menytë e studentit të SMU-së më 27.12.2026; u saktësuan rrugët `Lëndët → Paraqit provimet`, `Lëndët → Transkripta notave` dhe etiketa `Njoftimet/Tjera...`. U shënua mospërputhja e dy rrugëve të para me FAQ-në publike. Hapat e rikthimit të fjalëkalimit u krahasuan me FAQ-në dhe përputhen. Kushtet dhe katër dokumentet e bursës u krahasuan me PDF-në 2026; gjashtë faktet e FIMK-së u krahasuan me njoftimet zyrtare. Në këto krahasime ndihmëse nuk u gjet dallim. Rruga e refuzimit të notës mbetet për provë praktike kur të dalin rezultatet e janarit. Asnjë fakt nuk u shënua checked: true.
 
-**Mbetet:** një person i dytë duhet të provojë rrugët e SMU-së me qasje të vet; të krahasojë secilin fakt të FIMK-së me njoftimin zyrtar; të kontrollojë drejtpërdrejt PDF-në e bursave 2026 për kushtet dhe katër dokumentet; dhe, kur të publikohen notat, të provojë rrugën e refuzimit dhe nisjen e afatit 48-orësh. Fjalëkalimi duhet krahasuar edhe një herë me FAQ-në. Vetëm faktet e konfirmuara nga kontrolluesi i dytë mund të marrin checked: true.
+**Mbetet:** një person tjetër nga ai që përgatiti faktin duhet ta konfirmojë me burimin secilin nga shtatë faktet e SMU-së, udhëzimin e fjalëkalimit, kushtet dhe dokumentet e bursës, si dhe gjashtë faktet e FIMK-së. Për refuzimin e notës duhet prova praktike në SMU kur të dalin rezultatet e janarit, pa përdorur të dhëna personale. Deri atëherë, gjithçka mbetet checked: false; checked: true vendoset vetëm pas konfirmimit të personit të dytë.
