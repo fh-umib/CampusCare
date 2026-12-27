@@ -10,6 +10,7 @@ import LostFoundPage from '../pages/LostFoundPage';
 import MoodCampusPage from '../pages/MoodCampusPage';
 import NotFoundPage from '../pages/NotFoundPage';
 import OnboardingPage from '../pages/OnboardingPage';
+import PrivacyPage from '../pages/PrivacyPage';
 import ProfilePage from '../pages/ProfilePage';
 import RegisterPage from '../pages/RegisterPage';
 import RoleEntryPage from '../pages/RoleEntryPage';
@@ -51,6 +52,7 @@ export function AppRoutes() {
           <Route path="/lost-found" element={<LostFoundPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/privatesia" element={<PrivacyPage />} />
           <Route element={<ProtectedRoute roles={['admin']} forbiddenElement={<ForbiddenPage />} />}><Route path="/admin/users" element={<AdminUsersPage />} /></Route>
           <Route element={<ProtectedRoute roles={['student']} />}>
             <Route path="/ai-study-assistant" element={<AIStudyAssistantPage />} />
