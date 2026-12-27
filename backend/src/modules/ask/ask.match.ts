@@ -192,7 +192,7 @@ function levenshtein(a: string, b: string) {
   return row[b.length];
 }
 
-function wordMatches(word: string, stem: string) {
+export function wordMatches(word: string, stem: string) {
   if (word.startsWith(stem)) return true;
   // "gjatë" (during) is one letter away from "zgjat" (lasts), but it is not a typo.
   if (word === 'gjate') return false;

@@ -17,6 +17,8 @@ export type DocumentSection = {
   page: number;
   /** One entry for each paragraph or numbered point. */
   text: string[];
+  /** Our own words, shown apart from the text when one of these points (by its number) fits the question. */
+  remark?: { points: string[]; text: string };
 };
 
 export type UmibDocument = {
@@ -24,6 +26,10 @@ export type UmibDocument = {
   sourceName: string;
   sourceUrl: string;
   sourceVersion: string;
+  /** Date of the document. The newest one is shown first. */
+  publishedOn: string;
+  /** Word beginnings that name the subject. Without one in the question, the document is not searched. */
+  subject: string[];
   /** Shown with every answer from this document, e.g. that a deadline has passed. */
   note?: string;
   validUntil: string;
@@ -38,6 +44,8 @@ export const documents: UmibDocument[] = [
     sourceUrl: 'https://umib.net/wp-content/uploads/2021/11/Rregollore-per-Ndarjen-e-Bursave-dhe-Shperblimeve-tjera-per-Studente.pdf',
     // sha256 c11596a3ed0be9341a7761186b7b888b57bc5d88ba2a77c1dac209951fbf8a22
     sourceVersion: 'miratuar më 23.11.2021, lexuar më 26.12.2026',
+    publishedOn: '2021-11-23',
+    subject: ['burs'],
     validUntil: '2027-09-30',
     checked: false,
     sections: [
@@ -78,6 +86,11 @@ export const documents: UmibDocument[] = [
         label: 'Neni 4',
         title: 'Kriteret për përfitimin e bursave',
         page: 1,
+        // Decided by Flutura in #101: the regulation is the source, kept apart from the call.
+        remark: {
+          points: ['4.5', '4.5.4'],
+          text: 'Për masterin te Juridiku, Ekonomiku dhe Edukimi: rregullorja e vitit 2021 kërkon 9.00. Konkursi i 17.11.2026 nuk e përmend, prandaj pyete fakultetin para se të aplikosh.'
+        },
         text: [
           'Kushtet për aplikim për bursë studentore janë:',
           '4.1 të jenë student të rregullt të Universitetit “Isa Boletini”, në Mitrovicë,',
@@ -172,6 +185,8 @@ export const documents: UmibDocument[] = [
     sourceUrl: 'https://umib.net/wp-content/uploads/2026/11/Konkurs-per-ndarjen-e-bursave-universitare-per-studentet-e-studimeve-bachelor-dhe-master-te-UIBM.pdf',
     // sha256 92cf6c606197d9d9c10a219c5ba54a65726e1561c7c795de86d7011972081eb1
     sourceVersion: 'konkursi i 17.11.2026, lexuar më 26.12.2026',
+    publishedOn: '2026-11-17',
+    subject: ['burs'],
     note: 'Afati i këtij konkursi u mbyll më 25.11.2026.',
     validUntil: '2027-09-30',
     checked: false,
