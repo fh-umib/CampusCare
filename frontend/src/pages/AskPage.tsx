@@ -43,7 +43,7 @@ function Answer({ fact }: { fact: AskFact }) {
 }
 
 /**
- * A part of a document as it is written, with the points that fit the question marked. The other
+ * A part of a document, with the points that fit the question marked. The other
  * points are behind a button, unless the last marked one only opens a list ("... këto dokumente:").
  */
 function Passage({ passage }: { passage: AskPassage }) {
@@ -229,7 +229,7 @@ export default function AskPage() {
           <>
             <div>
               <h2 className="text-lg font-bold">Kjo shkruan në dokumentet e UMIB-së</h2>
-              <p className="mt-1 text-sm text-[var(--cc-muted)]">Teksti është i dokumentit. Pjesa që i përshtatet pyetjes është e shënuar.</p>
+              <p className="mt-1 text-sm text-[var(--cc-muted)]">Pjesa që i përshtatet pyetjes është e shënuar. Dokumenti origjinal hapet te “Burimi”.</p>
             </div>
             {result.passages.map((passage) => (
               <Passage key={passage.id} passage={passage} />

@@ -2,8 +2,11 @@
  * Public UMIB documents for "Pyet CampusCare". The PDFs are scans without a text layer, so
  * the text is typed here once, article by article.
  *
- * The text is word for word, including the spelling of the original. Letterheads, signatures,
- * names of people and contact details are left out.
+ * The text follows the original, with only its spelling mistakes corrected. Dates, grades and
+ * deadlines are never changed. Letterheads, signatures, names of people and contact details are left out.
+ *
+ * Corrected in the regulation: 4.1, 4.2, 4.5.2, 5.1, 5.3, 6.1 and its footnote, 6.2, 7.4, 7.5, 8.1, 8.5.
+ * Corrected in the call: the introduction, I, II.1, II.2 and the last line.
  *
  * `checked` becomes true only after a second person has compared the text with the PDF.
  * Unchecked documents must never be shown to students.
@@ -93,13 +96,13 @@ export const documents: UmibDocument[] = [
         },
         text: [
           'Kushtet për aplikim për bursë studentore janë:',
-          '4.1 të jenë student të rregullt të Universitetit “Isa Boletini”, në Mitrovicë,',
-          '4.2 të jenë student të vitit të dytë e më lart,',
+          '4.1 të jenë studentë të rregullt të Universitetit “Isa Boletini”, në Mitrovicë,',
+          '4.2 të jenë studentë të vitit të dytë e më lart,',
           '4.3 të mos kenë vit të përsëritur të studimeve,',
           '4.4 të kenë dhënë të gjitha provimet e vitit paraprak përkatës të studimeve deri në afatin e shtatorit,',
           '4.5 të kenë notë mesatare të studimeve më së paku:',
           '4.5.1 Tetë pikë zero (8.0) – për studentët e nivelit të studimeve Bachelor në Fakultetin e Gjeoshkencave, Fakultetin e Teknologjisë Ushqimore dhe Fakultetin e Inxhinierisë Mekanike dhe Kompjuterike; dhe',
-          '4.5.2 Nëntë pikë zero (9.00) – për studentët nivelit të studimeve Bachelor të Fakultetit Juridik, Ekonomik dhe të Edukimit.',
+          '4.5.2 Nëntë pikë zero (9.00) – për studentët e nivelit të studimeve Bachelor të Fakultetit Juridik, Ekonomik dhe të Edukimit.',
           '4.5.3 Tetë pikë pesë (8.5) – për studentët e nivelit të studimeve Master në Fakultetin e Gjeoshkencave, Fakultetin e Teknologjisë Ushqimore dhe Fakultetin e Inxhinierisë Mekanike dhe Kompjuterike;',
           '4.5.4 Nëntë pikë zero (9.00) – për studentët e nivelit të studimeve Master të Fakultetit Juridik, Ekonomik dhe të Edukimit.'
         ]
@@ -111,9 +114,9 @@ export const documents: UmibDocument[] = [
         page: 2,
         text: [
           'Studentët të cilët plotësojnë kriteret nga Neni 4, por nuk mund të marrin bursë nga Universiteti janë:',
-          '5.1 Studentët ndaj të cilëve Komisionet disiplinore kanë shqiptuar masa disiplinore gjatë studimeve në Universitetin e Mitrovicës “Isa Boletini”, të cilëve nuk ju takon bursa.',
+          '5.1 Studentët ndaj të cilëve Komisionet disiplinore kanë shqiptuar masa disiplinore gjatë studimeve në Universitetin e Mitrovicës “Isa Boletini”, të cilëve nuk u takon bursa.',
           '5.2 Studentët që janë të dënuar nga gjykata me aktgjykim të plotfuqishëm dhe të ekzekutueshëm për vepër penale gjatë kohës së studimeve.',
-          '5.3 Pjesë e aplikimit do të jetë edhe deklarata nën betim nga studenti se i njëjti nuk ka ndalesa për ndarjen e bursës siç parashihet në dy nënparagarfët e mësipërm.',
+          '5.3 Pjesë e aplikimit do të jetë edhe deklarata nën betim nga studenti se i njëjti nuk ka ndalesa për ndarjen e bursës siç parashihet në dy nënparagrafët e mësipërm.',
           '5.4 Zyra Ligjore në kuadër të Rektoratit përgatit formularin e deklaratës nga paragrafi 2 i këtij neni.',
           '5.5 Deklarata plotësohet dhe nënshkruhet nga secili student që aplikon për bursë.'
         ]
@@ -125,12 +128,12 @@ export const documents: UmibDocument[] = [
         page: 2,
         text: [
           'Afatet kohore për fillimin dhe përfundimin e procedurave të konkursit të bursave të studentëve:',
-          '6.1 Afati për aplikim për bursa të studentëve duhet të jete se paku 7 (shtatë) ditë, e më së shumti 15 (pesëmbëdhjetë) ditë nga dita e shpalljes së konkursit.',
-          '6.2 Afati për shqyrtim të aplikimeve dhe shpallje të përftuesve duhet të jetë jo më shumë se 5 ditë pune.',
+          '6.1 Afati për aplikim për bursa të studentëve duhet të jetë së paku 7 (shtatë) ditë, e më së shumti 15 (pesëmbëdhjetë) ditë nga dita e shpalljes së konkursit.',
+          '6.2 Afati për shqyrtim të aplikimeve dhe shpallje të përfituesve duhet të jetë jo më shumë se 5 ditë pune.',
           '6.3 Afati për ankesa nga studentët pas shpalljes së rezultateve është 2 ditë pune.',
           '6.4 Afati për shqyrtim të ankesave nga komisioni për ankesa është 2 ditë pune.',
           // Footnote 1 of the document, on point 6.1.
-          'Kohëzgjatja e konkursit përcaktohet me vendim të Këshillit drejtues çdo vitë akademik, varësisht nga dinamika e proceseve akademike'
+          'Kohëzgjatja e konkursit përcaktohet me vendim të Këshillit drejtues çdo vit akademik, varësisht nga dinamika e proceseve akademike'
         ]
       },
       {
@@ -143,8 +146,8 @@ export const documents: UmibDocument[] = [
           '7.1 Një përfaqësues i Këshillit drejtues',
           '7.2 Një përfaqësues i stafit akademik (me titull së paku Profesor asistent)',
           '7.3 Një përfaqësues i zyrës ligjore',
-          '7.4 Parlamenti studentor mund të dërgoj një (1) përfaqësues (student) si vëzhgues (pa të drejtë vote), i cili nuk është pjesë e konkursit.',
-          '7.5 Komisioni mbanë përgjegjësi ligjore për punën e tij.'
+          '7.4 Parlamenti studentor mund të dërgojë një (1) përfaqësues (student) si vëzhgues (pa të drejtë vote), i cili nuk është pjesë e konkursit.',
+          '7.5 Komisioni mban përgjegjësi ligjore për punën e tij.'
         ]
       },
       {
@@ -154,11 +157,11 @@ export const documents: UmibDocument[] = [
         page: 3,
         text: [
           'Këshilli drejtues njëkohësisht emëron Komisionin dhe kryesuesin e komisionit për ankesa i cili në përbërje ka 3 (tre) anëtarë:',
-          '8.1 Një anëtarë të Këshillit drejtues',
+          '8.1 Një anëtar i Këshillit drejtues',
           '8.2 Prorektori i Universitetit për çështje financiare',
           '8.3 Sekretari i Universitetit',
           '8.4. Komisioni vepron në bazë të ankesave të palëve dhe vendimet i merr në pajtueshmëri me Ligjin për Procedurën Administrative, Statutin e Universitetit, këtë Rregullore dhe konkursin për bursa.',
-          '8.5. Komisioni mbanë përgjegjësi ligjore për punën e tij.'
+          '8.5. Komisioni mban përgjegjësi ligjore për punën e tij.'
         ]
       },
       {
@@ -198,7 +201,7 @@ export const documents: UmibDocument[] = [
         title: 'Për kë është konkursi',
         page: 1,
         text: [
-          'Duke u bazuar në nenin 24 të Statutit të Universitetit “Isa Boletini” në Mitrovicë, Këshilli Drejtues në mbledhjen e mbajtur më 13.11.2026, vendosi që të shpall:',
+          'Duke u bazuar në nenin 24 të Statutit të Universitetit “Isa Boletini” në Mitrovicë, Këshilli Drejtues në mbledhjen e mbajtur më 13.11.2026, vendosi që të shpallë:',
           'KONKURS',
           'Për ndarjen e bursave universitare për studentët e studimeve themelore bachelor dhe studimet master të Universitetit “Isa Boletini” në Mitrovicë, për vitin akademik 2025/2026.'
         ]
@@ -208,7 +211,7 @@ export const documents: UmibDocument[] = [
         label: 'Pika I',
         title: 'Kujt i ndahet bursa',
         page: 1,
-        text: ['Bursa universitare iu ndahet studentëve të studimeve bachelor dhe studimeve master.']
+        text: ['Bursa universitare u ndahet studentëve të studimeve bachelor dhe studimeve master.']
       },
       {
         id: 'pika-2',
@@ -219,8 +222,8 @@ export const documents: UmibDocument[] = [
         // students of Law, Economics and Education.
         text: [
           'Të drejtë aplikimi për bursë universitare kanë studentët, të cilët i plotësojnë këto kushte:',
-          '1. të jenë student të rregullt të Universitetit të Mitrovicës;',
-          '2. të jenë student të vitit të dytë e më lart;',
+          '1. të jenë studentë të rregullt të Universitetit të Mitrovicës;',
+          '2. të jenë studentë të vitit të dytë e më lart;',
           '3. të mos kenë vit të përsëritur të studimeve;',
           '4. të kenë dhënë të gjitha provimet e vitit paraprak përkatës të studimeve në afatin e shtatorit;',
           '5. të kenë notë mesatare të studimeve më së paku:',
@@ -261,7 +264,7 @@ export const documents: UmibDocument[] = [
           'Afati i aplikimit zgjat prej datës 18.11.2026 deri më 25.11.2026.',
           'Dorëzimi i dokumentacionit bëhet në fakultetet përkatëse.',
           'Shkarkoni Fletëparaqitjen nga raporti i aplikimit në SMU',
-          'Shkarkoni deklaratën në betim'
+          'Shkarkoni deklaratën nën betim'
         ]
       }
     ]

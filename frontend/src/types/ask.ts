@@ -11,7 +11,7 @@ export type AskFact = {
   checked: boolean;
 };
 
-/** Part of a public UMIB document, word for word. `matches` are the points that fit the question. */
+/** Part of a public UMIB document. `matches` are the points that fit the question. */
 export type AskPassage = {
   id: string;
   label: string;

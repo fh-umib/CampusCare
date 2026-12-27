@@ -5,7 +5,7 @@ import { documents as allDocuments, type DocumentSection, type UmibDocument } fr
 /**
  * Word search in the public UMIB documents, without AI. It is used only when no fact answers.
  *
- * It never writes an answer: it shows the part of the document as it is, with the link. Every
+ * It never writes an answer: it shows the part of the document itself, with the link. Every
  * word that matters in the question must be in that part. One word we cannot place means "Nuk e di".
  */
 
@@ -50,7 +50,7 @@ const CONCEPTS: Concept[] = [
   { exact: ['kur'], stems: ['afat'], inText: ['afat'] },
   { exact: ['dit', 'dite', 'ditesh'], inText: ['dite'] },
   { stems: ['shpall'], exact: ['hapet', 'dalin', 'del'], inText: ['shpall'] },
-  { stems: ['rezultat', 'fitues', 'perfitues'], inText: ['rezultat', 'perftues'] },
+  { stems: ['rezultat', 'fitues', 'perfitues'], inText: ['rezultat', 'perfitues'] },
   { stems: ['ankes', 'ankoh', 'ankim'], exact: ['anku', 'ankue'], inText: ['ankes'] },
   { stems: ['aplik'], inText: ['aplik'] },
   { exact: ['fimk', 'fimku', 'fimkut'], stems: ['inxhinier', 'mekanik', 'informatik', 'kompjuterik'], inText: ['mekanik'] },
