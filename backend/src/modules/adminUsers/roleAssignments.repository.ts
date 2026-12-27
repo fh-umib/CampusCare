@@ -37,7 +37,7 @@ const joins = `LEFT JOIN faculties f ON f.id = r.faculty_id
 const scopeTables: Record<RoleScope, string> = { faculty: 'faculties', program: 'programs', course: 'courses' };
 
 export const roleAssignmentsRepository = {
-  accountRole: async (userId: string) =>
+  accountRole: async (userId: string): Promise<string | null> =>
     (await queryDatabase<{ role: string }>('SELECT role FROM users WHERE id = $1', [userId])).rows[0]?.role ?? null,
 
   scopeExists: async (scope: RoleScope, scopeId: string) =>
@@ -58,7 +58,7 @@ export const roleAssignmentsRepository = {
   )).rows,
 
   /** Null when the person already has this role for the same place in an overlapping period. */
-  create: async (input: NewRoleAssignment) => (await queryDatabase<{ id: string }>(
+  create: async (input: NewRoleAssignment): Promise<string | null> => (await queryDatabase<{ id: string }>(
     `INSERT INTO role_assignments (user_id, role, faculty_id, program_id, course_id, granted_by, starts_at, ends_at)
      SELECT $1::uuid, $2::varchar, $3::uuid, $4::uuid, $5::uuid, $6::uuid, COALESCE($7::timestamptz, NOW()), $8::timestamptz
      WHERE NOT EXISTS (
@@ -80,7 +80,7 @@ export const roleAssignmentsRepository = {
   )).rows[0]?.id ?? null,
 
   /** Ends the role now. A role that has not started yet never starts. Null when there is nothing to end. */
-  revoke: async (userId: string, assignmentId: string) => (await queryDatabase<{ role: AssignedRole }>(
+  revoke: async (userId: string, assignmentId: string): Promise<AssignedRole | null> => (await queryDatabase<{ role: AssignedRole }>(
     `UPDATE role_assignments SET ends_at = GREATEST(NOW(), starts_at)
      WHERE id = $1 AND user_id = $2 AND (ends_at IS NULL OR ends_at > GREATEST(NOW(), starts_at))
      RETURNING role`,
