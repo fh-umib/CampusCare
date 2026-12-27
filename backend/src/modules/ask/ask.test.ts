@@ -218,6 +218,130 @@ test('ordinary questions with similar words are still answered', () => {
   }
 });
 
+test('everyday words do not block an answer we have', () => {
+  // From the review of #95: these said "Nuk e di" although the fact exists.
+  const cases: Array<[string, string]> = [
+    ['Kur e kam provimin e parë në janar?', 'jan-provimet'],
+    ['Kur është provimi i parë i janarit?', 'jan-provimet'],
+    ['Kur e kam provimin e fundit në qershor?', 'qershor-provimet'],
+    ['Kur e kam provimin e mbetur në shtator?', 'shtator-provimet'],
+    ['Kur dalin notat e provimit të parë në janar?', 'jan-notat'],
+    ['Kur e kam provimin e parë dhe të dytë në janar?', 'jan-provimet'],
+    ['Kur e kam provimin e parë këtë vit në janar?', 'jan-provimet'],
+    ['Kur janë provimet të kushtit?', 'tetor-kusht'],
+    ['Dua me kalu vitin, kur janë provimet e shtatorit?', 'shtator-provimet'],
+    ['Ku aplikoj për bursë këtë vit?', 'smu-bursa'],
+    ['Ku aplikoj për bursë, faleminderit shumë', 'smu-bursa'],
+    ['Dua të aplikoj për bursë, faleminderit shumë', 'smu-bursa'],
+    ['Ku aplikoj për bursë nëse jam në vitin e dytë?', 'smu-bursa'],
+    ['Si aplikoj për bursë me mesatare 9?', 'smu-bursa'],
+    ['Ku drejtohem për vërtetim?', 'smu-vertetimi'],
+    ['Nuk e kalova provimin, ku i paraqes provimet?', 'smu-paraqitja']
+  ];
+  for (const [question, id] of cases) {
+    const result = ask(question);
+    assert.equal(result.status === 'found' ? result.facts[0].id : result.status, id, question);
+  }
+  const transfer = ask('Kujt i drejtohem për transfer?');
+  assert.equal(transfer.status, 'choose');
+  assert.ok(transfer.facts.every((fact) => fact.id.startsWith('transfer-')));
+  // Two sessions are named, so the student chooses.
+  assert.equal(ask('Nëse nuk e kaloj në qershor, kur është afati i shtatorit?').status, 'choose');
+  // Close to the ones above, but about something we do not know.
+  for (const question of [
+    'Kur e kam provimin e parë të Matematikës në janar?',
+    'Kur është provimi i pranimit në shtator?',
+    'Kur ishin provimet e janarit vitin e kaluar?',
+    'A do ta kaloj provimin në janar?',
+    'A mundem me aplikuar për bursë në vitin e parë?',
+    'Sa para është bursa këtë vit?',
+    'Sa është shuma e bursës?',
+    // From the review of #96: these got exam or grade dates.
+    'Sa pikë duhen me kalu provimin në janar?',
+    'Qysh me kalu provimin e janarit?',
+    'A mund ta kaloj provimin në qershor?',
+    'Kur e kam provimin e parë në Matematikë në janar?',
+    'Te kush drejtohem për notat e janarit?',
+    'Kur ka qenë janari i kaluar provimet?',
+    'Kur ishin provimet janarin e kaluar?',
+    'Kur e kam provimin e parë Matematikë në janar?',
+    'Kujt i drejtohem për notat e janarit?'
+  ]) {
+    assert.equal(ask(question).status, 'unknown', question);
+  }
+});
+
+test('a question about one exam, or not about dates, does not get the session dates', () => {
+  for (const question of [
+    'Kur është provimi në Matematikë në janar?',
+    'Kur është provimi për Fizikë në qershor?',
+    'Kur e kam provimin Matematikë në janar?',
+    'Kur janë provimet e Matematikës në janar?',
+    'Sa vështirë është provimi në janar?',
+    'Kush e mban provimin në janar?',
+    'Çka duhet me mësu për provimin në janar?',
+    'qka me mesu per provimin e janarit',
+    'Sa pikë duhen në afatin e janarit?',
+    'A më lejohet kalkulatori në provimin e janarit?',
+    'Sa kushton transferi në shkurt?',
+    'Çka është transferi?',
+    'Çka duhet për transfer në shkurt?',
+    // From the review of #99.
+    'Kur është provimi Ekonomi në janar?',
+    'Kur e kam provimin Biologji në qershor?',
+    'kur e kam provimin biologji ne qershor',
+    'Kur është provimi Informatikë në janar?',
+    'Kur e kam provimin Java në janar?',
+    'kur e kam provimin java ne janar',
+    'kur eshte provimi baza te dhenash ne afatin e qershorit',
+    'A mund të përdor telefonin në provimin e janarit?',
+    'a guxoj me perdor laptopin ne provimin e janarit',
+    'A mund të marr libra në provimin e janarit?',
+    'A mund të kopjoj në provimin e janarit?',
+    'A lejohet telefoni kur jam në provimin e janarit?'
+  ]) {
+    assert.equal(ask(question).status, 'unknown', question);
+  }
+  const cases: Array<[string, string]> = [
+    ['Kur është provimi në janar?', 'jan-provimet'],
+    ['Kur është provimi në fund të janarit?', 'jan-provimet'],
+    ['Kur e kam provimin në muajin janar?', 'jan-provimet'],
+    ['Kur është provimi në javën e parë të qershorit?', 'qershor-provimet'],
+    ['Kur është provimi për master në janar?', 'jan-provimet'],
+    ['Sa herë ka provime?', 'choose'],
+    ['Sa afate provimesh kemi?', 'choose'],
+    ['provimet e janarit', 'jan-provimet'],
+    ['Çfarë date janë provimet e janarit?', 'jan-provimet'],
+    ['Jam në Informatikë, kur janë provimet e janarit?', 'jan-provimet'],
+    ['Kur mbahet provimi në FIMK në qershor?', 'qershor-provimet'],
+    ['Sa zgjat afati i janarit?', 'jan-provimet'],
+    ['Sa provime mundem me i dhënë në prill?', 'prill-provimet'],
+    ['Çka është afati i prillit?', 'prill-provimet'],
+    ['ne cfare dite fillojne provimet e janarit', 'jan-provimet'],
+    ['sa dit kom me i paraqit provimet e janarit', 'jan-paraqitja'],
+    ['deri me sa mundem me i paraqit provimet ne qershor', 'qershor-paraqitja'],
+    ['qfare provimesh ka ne prill', 'prill-provimet'],
+    ['Sa është afati për me paraqit provimet në janar?', 'jan-paraqitja'],
+    ['sa osht afati i janarit', 'jan-provimet'],
+    ['Kur e kam provimin Janar 2027?', 'jan-provimet'],
+    ['kur e kom provimin tem ne janar', 'jan-provimet'],
+    ['kur e kam provimin tjeter ne qershor', 'qershor-provimet'],
+    ['provimi kur mbahet ne janar', 'jan-provimet'],
+    ['Kur është provimi përfundimtar në janar?', 'jan-provimet'],
+    ['kur eshte provimi yne ne qershor', 'qershor-provimet'],
+    ['Jam në Ekonomi, kur janë provimet e janarit?', 'jan-provimet'],
+    ['Kur janë provimet në Biologji në qershor?', 'qershor-provimet'],
+    // The dates for registering and for grades are the same for every course.
+    ['Kur e paraqes provimin në Matematikë në janar?', 'jan-paraqitja'],
+    ['Kur dalin notat e Matematikës në janar?', 'jan-notat'],
+    ['Kush i bën njoftimet e transferit?', 'transfer-kushtet']
+  ];
+  for (const [question, id] of cases) {
+    const result = ask(question);
+    assert.equal(result.status === 'found' ? result.facts[0].id : result.status, id, question);
+  }
+});
+
 test('a new fact tagged with a topic answers it', () => {
   const cases: Array<[string, string]> = [
     ['A muj me refuzu notën?', 'refuzim'],
