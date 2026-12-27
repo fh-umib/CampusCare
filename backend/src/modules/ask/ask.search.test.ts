@@ -95,6 +95,15 @@ test('facts come first, and a crisis question never reaches the documents', () =
   assert.deepEqual(ask('dua te vdes, sa mesatare duhet per burse'), { status: 'help', facts: [], passages: [] });
 });
 
+test('a scholarship question does not become a choice between facts that do not fit', () => {
+  for (const question of ['A u shpallën fituesit e bursave?', 'Kush janë fituesit e bursës?', 'Cilët janë fituesit e bursave?']) {
+    assert.deepEqual(ask(question), { status: 'unknown', facts: [], passages: [] }, question);
+  }
+  // The menu path and the FIMK awards still answer their own questions.
+  assert.equal(ask('Ku aplikoj për bursë?').facts[0].id, 'smu-bursa');
+  assert.equal(ask('Çfarë kanë fituar studentët e FIMK-së?').facts[0].id, 'fimk-arritjet');
+});
+
 test('unchecked and expired documents are never shown', () => {
   const question = 'Sa mesatare më duhet për bursë?';
   const unchecked = documents.map((document) => ({ ...document, checked: false }));

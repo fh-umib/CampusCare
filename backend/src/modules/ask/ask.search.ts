@@ -78,8 +78,8 @@ const STOPWORDS = new Set(
 /** Too general to point to one part of a document when it is the only word left. */
 const WEAK = new Set(['kur', 'aplik']);
 
-/** What the documents do not say: how many students, why, how long the scholarship lasts, where or whether results are out. */
-const NOT_IN_A_DOCUMENT = /\b(?:sa student\w*|pse|perse|sa zgjat\w*(?!.*\b(?:afat|konkurs|aplik))|ku .*(?:shpall|rezultat|dalin)|a (?:u|jane|jan|kane|kan) (?:shpall|dal)|a (?:dolen|dulen))/;
+/** What the documents do not say: how many students, why, how long the scholarship lasts, where or whether results are out, who won. */
+const NOT_IN_A_DOCUMENT = /\b(?:sa student\w*|pse|perse|sa zgjat\w*(?!.*\b(?:afat|konkurs|aplik))|ku .*(?:shpall|rezultat|dalin)|a (?:u|jane|jan|kane|kan) (?:shpall|dal)|a (?:dolen|dulen)|(?:kush|cil\w*) .*fitues)/;
 
 /** A word or idea from the question, with the word beginnings that stand for it in the document. */
 type Term = { inText: string[]; weak: boolean; raw?: string };
@@ -190,15 +190,21 @@ export function searchDocuments(question: string, options: SearchOptions = {}): 
     .map((item) => toPassage(item.document, item));
 }
 
+/** Facts that match a scholarship question by one word: the menu path for applying, and the FIMK awards ("fituesit"). */
+const LOOSE_FACTS = ['smu-bursa', 'fimk-arritjet'];
+
 /**
  * Facts first. The documents are searched only when there is no fact, never for a crisis question.
- * One exception: the menu path for applying matches every question with "bursë". When the question
- * is not about applying, a part of the document that fits is the better answer.
+ * One exception: a scholarship question that is not about applying, and only has a loose fact. Then
+ * a part of the document is the better answer. Without one, only the menu path may still answer.
  */
 export function answerWithDocuments(question: string, options: SearchOptions = {}): SearchResult {
   const result = answerQuestion(question, options);
-  const onlyApplyPath = result.status === 'found' && result.facts[0].id === 'smu-bursa' && !/\baplik/.test(normalize(question));
-  if (result.status !== 'unknown' && !onlyApplyPath) return { ...result, passages: [] };
+  const text = normalize(question);
+  const loose = /\bburs/.test(text) && !/\baplik/.test(text) && result.facts.some((fact) => LOOSE_FACTS.includes(fact.id));
+  if (result.status !== 'unknown' && !loose) return { ...result, passages: [] };
   const passages = searchDocuments(question, options);
-  return passages.length ? { status: 'document', facts: [], passages } : { ...result, passages };
+  if (passages.length) return { status: 'document', facts: [], passages };
+  if (loose && (result.status === 'choose' || result.facts[0].id !== 'smu-bursa')) return { status: 'unknown', facts: [], passages };
+  return { ...result, passages };
 }
