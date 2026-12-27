@@ -40,7 +40,6 @@ export function AppRoutes() {
       <Route path="/njoftimet" element={<AnnouncementsPage />} />
       <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
       <Route path="/udhezuesi-viti-pare" element={<FirstYearGuidePage />} />
-
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
@@ -55,19 +54,14 @@ export function AppRoutes() {
           <Route path="/lost-found" element={<LostFoundPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/profile" element={<ProfilePage />} />
-          <Route element={<ProtectedRoute roles={['admin']} forbiddenElement={<ForbiddenPage />} />}>
-            <Route path="/admin/users" element={<AdminUsersPage />} />
-          </Route>
+          <Route element={<ProtectedRoute roles={['admin']} forbiddenElement={<ForbiddenPage />} />}><Route path="/admin/users" element={<AdminUsersPage />} /></Route>
           <Route element={<ProtectedRoute roles={['student']} />}>
             <Route path="/ai-study-assistant" element={<AIStudyAssistantPage />} />
             <Route path="/dashboard/ai-study-assistant" element={<Navigate to="/ai-study-assistant" replace />} />
           </Route>
-          <Route element={<ProtectedRoute roles={['admin']} />}>
-            <Route path="/audit-logs" element={<AuditLogsPage />} />
-          </Route>
+          <Route element={<ProtectedRoute roles={['admin']} />}><Route path="/audit-logs" element={<AuditLogsPage />} /></Route>
         </Route>
       </Route>
-
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

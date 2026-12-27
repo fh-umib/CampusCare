@@ -8,7 +8,7 @@ import {
 export default function FirstYearGuidePage() {
   return (
     <PublicShell>
-      <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
         <header className="mb-8">
           <p className="mb-2 text-sm font-semibold text-[var(--cc-accent)]">
             CAMPUSCARE · UDHËZUES STUDENTOR
@@ -36,7 +36,7 @@ export default function FirstYearGuidePage() {
                 className="flex flex-col rounded-2xl border border-[var(--cc-border)] bg-[var(--cc-surface)] p-5 shadow-sm"
               >
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--cc-accent)] font-bold text-white">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--cc-accent)] font-bold text-white dark:text-[#06261f]">
                     {step.id}
                   </span>
 
@@ -72,7 +72,7 @@ export default function FirstYearGuidePage() {
                   href={step.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--cc-accent)] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--cc-accent)] px-4 py-2.5 text-center text-sm font-semibold text-white dark:text-[#06261f] transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   {step.buttonText}
                 </a>
@@ -112,7 +112,7 @@ export default function FirstYearGuidePage() {
         <footer className="mt-8 text-center text-sm text-[var(--cc-muted)]">
           Udhëzuesi për studentët e vitit të parë · CampusCare
         </footer>
-      </main>
+      </div>
     </PublicShell>
   );
 }
