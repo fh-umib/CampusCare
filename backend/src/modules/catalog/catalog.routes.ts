@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { authenticate } from '../../middleware/authenticate.js';
+import { asyncHandler } from '../../utils/asyncHandler.js';
+import { successResponse } from '../../utils/apiResponse.js';
+import { catalogService } from './catalog.service.js';
+
+export const catalogRoutes = Router();
+
+catalogRoutes.use(authenticate);
+catalogRoutes.get('/faculties', asyncHandler(async (_req, res) => successResponse(res, 'Faculties retrieved', await catalogService.faculties())));
+catalogRoutes.get('/programs', asyncHandler(async (req, res) => successResponse(res, 'Programs retrieved', await catalogService.programs(req.query))));
+catalogRoutes.get('/programs/:id/courses', asyncHandler(async (req, res) => successResponse(res, 'Program courses retrieved', await catalogService.programCourses(req.params.id))));
+catalogRoutes.get('/semesters', asyncHandler(async (_req, res) => successResponse(res, 'Semesters retrieved', await catalogService.semesters())));
+catalogRoutes.get('/offerings', asyncHandler(async (req, res) => successResponse(res, 'Course offerings retrieved', await catalogService.offerings(req.query))));
+catalogRoutes.get('/me', asyncHandler(async (req, res) => successResponse(res, 'Your program and courses retrieved', await catalogService.mine(req.currentUser))));
