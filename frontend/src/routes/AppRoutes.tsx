@@ -39,12 +39,7 @@ export function AppRoutes() {
       <Route path="/pyet" element={<AskPage />} />
       <Route path="/njoftimet" element={<AnnouncementsPage />} />
       <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
-
-      {/* Udhëzuesi për studentët e vitit të parë */}
-      <Route
-        path="/udhezuesi-viti-pare"
-        element={<FirstYearGuidePage />}
-      />
+      <Route path="/udhezuesi-viti-pare" element={<FirstYearGuidePage />} />
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
