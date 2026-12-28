@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { adminUsersRoutes } from '../modules/adminUsers/adminUsers.routes.js';
 import { announcementsRoutes } from '../modules/announcements/announcements.routes.js';
+import { catalogRoutes } from '../modules/catalog/catalog.routes.js';
 import { eventsRoutes } from '../modules/events/events.routes.js';
 import { authRoutes } from './auth.routes.js';
 import { dashboardRoutes } from './dashboard.routes.js';
@@ -24,6 +25,7 @@ export const apiRoutes = Router();
 apiRoutes.use('/admin/users', adminUsersRoutes);
 apiRoutes.use('/opportunities', eventsRoutes);
 apiRoutes.use('/announcements', announcementsRoutes);
+apiRoutes.use('/catalog', catalogRoutes);
 
 apiRoutes.get('/health', (_request, response) => {
   successResponse(response, 'CampusCare API is running', { status: 'ok' });

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { PublicShell } from '../components/layout/PublicShell';
 import { HelpCard } from '../components/safety/HelpCard';
 import { ASK_MAX_LENGTH, askService } from '../services/askService';
-import type { AskFact, AskResult } from '../types/ask';
+import type { AskFact, AskPassage, AskResult } from '../types/ask';
 
 /**
  * "Pyet CampusCare" (A4). The answer always comes from a checked fact, with its source.
@@ -15,6 +15,14 @@ const EXAMPLES = ['Kur paraqiten provimet e janarit?', 'Kur fillon semestri vero
 function formatDate(value: string) {
   const [year, month, day] = value.split('-');
   return `${day}.${month}.${year}`;
+}
+
+function UncheckedNote() {
+  return (
+    <p className="mt-3 inline-block rounded-lg border border-[var(--cc-warning-border,#e6c46b)] bg-[var(--cc-warning-bg,#fff7e0)] px-2 py-1 text-xs font-bold text-[var(--cc-warning-text,#7a5600)]">
+      Ende pa kontrollin e dytë. Vetëm për provë.
+    </p>
+  );
 }
 
 function Answer({ fact }: { fact: AskFact }) {
@@ -29,11 +37,63 @@ function Answer({ fact }: { fact: AskFact }) {
         </a>
         , {fact.sourceVersion}. Vlen deri më {formatDate(fact.validUntil)}.
       </p>
-      {!fact.checked ? (
-        <p className="mt-3 inline-block rounded-lg border border-[var(--cc-warning-border,#e6c46b)] bg-[var(--cc-warning-bg,#fff7e0)] px-2 py-1 text-xs font-bold text-[var(--cc-warning-text,#7a5600)]">
-          Ende pa kontrollin e dytë. Vetëm për provë.
+      {!fact.checked ? <UncheckedNote /> : null}
+    </article>
+  );
+}
+
+/**
+ * A part of a document, with the points that fit the question marked. The other
+ * points are behind a button, unless the last marked one only opens a list ("... këto dokumente:").
+ */
+function Passage({ passage }: { passage: AskPassage }) {
+  const [expanded, setExpanded] = useState(false);
+  const { text, matches } = passage;
+  const opensList = text[matches[matches.length - 1]]?.trim().endsWith(':') ?? true;
+  const canShorten = !opensList && text.length - matches.length >= 3;
+  const showAll = expanded || !canShorten;
+  return (
+    <article className="rounded-2xl border border-[var(--cc-border)] bg-[var(--cc-surface)] p-5">
+      <p className="text-sm font-semibold text-[var(--cc-muted)]">{passage.sourceName}</p>
+      <h3 className="mt-1 text-lg font-bold leading-snug">
+        {passage.label}: {passage.title}
+      </h3>
+      {passage.notes.map((note) => (
+        <p key={note} className="mt-3 rounded-xl border border-[var(--cc-border)] px-3 py-2 text-base font-semibold">
+          {note}
         </p>
+      ))}
+      <div className="mt-3 space-y-2 text-base leading-relaxed">
+        {text.map((line, index) =>
+          matches.includes(index) ? (
+            <p key={line} className="border-l-4 border-[var(--cc-accent)] pl-3 font-bold">
+              {line}
+            </p>
+          ) : showAll ? (
+            <p key={line} className="pl-4 text-[var(--cc-muted)]">
+              {line}
+            </p>
+          ) : null
+        )}
+      </div>
+      {canShorten ? (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          className="mt-2 min-h-[44px] text-sm font-bold text-[var(--cc-accent)] underline"
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? 'Shfaq vetëm pikat e shënuara' : 'Shfaq krejt pjesën'}
+        </button>
       ) : null}
+      <p className="mt-4 text-sm text-[var(--cc-muted)]">
+        Burimi:{' '}
+        <a className="font-semibold text-[var(--cc-accent)] underline" href={passage.sourceUrl} target="_blank" rel="noreferrer">
+          {passage.sourceName}
+        </a>
+        , {passage.sourceVersion}.
+      </p>
+      {!passage.checked ? <UncheckedNote /> : null}
     </article>
   );
 }
@@ -163,6 +223,18 @@ export default function AskPage() {
               </ul>
             </section>
           )
+        ) : null}
+
+        {result?.status === 'document' ? (
+          <>
+            <div>
+              <h2 className="text-lg font-bold">Kjo shkruan në dokumentet e UMIB-së</h2>
+              <p className="mt-1 text-sm text-[var(--cc-muted)]">Pjesa që i përshtatet pyetjes është e shënuar. Dokumenti origjinal hapet te “Burimi”.</p>
+            </div>
+            {result.passages.map((passage) => (
+              <Passage key={passage.id} passage={passage} />
+            ))}
+          </>
         ) : null}
 
         {result?.status === 'unknown' ? (
