@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../../middleware/authenticate.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { successResponse } from '../../utils/apiResponse.js';
+import { roleAssignmentsService } from '../adminUsers/roleAssignments.service.js';
 import { catalogService } from './catalog.service.js';
 
 export const catalogRoutes = Router();
@@ -13,3 +14,4 @@ catalogRoutes.get('/programs/:id/courses', asyncHandler(async (req, res) => succ
 catalogRoutes.get('/semesters', asyncHandler(async (_req, res) => successResponse(res, 'Semesters retrieved', await catalogService.semesters())));
 catalogRoutes.get('/offerings', asyncHandler(async (req, res) => successResponse(res, 'Course offerings retrieved', await catalogService.offerings(req.query))));
 catalogRoutes.get('/me', asyncHandler(async (req, res) => successResponse(res, 'Your program and courses retrieved', await catalogService.mine(req.currentUser))));
+catalogRoutes.get('/me/roles', asyncHandler(async (req, res) => successResponse(res, 'Your roles retrieved', await roleAssignmentsService.mine(req.currentUser))));
