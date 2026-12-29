@@ -26,7 +26,7 @@ import AdminUsersPage from '../pages/AdminUsersPage';
 import ForbiddenPage from '../pages/ForbiddenPage';
 import AskPage from '../pages/AskPage';
 import AnnouncementsPage from '../pages/AnnouncementsPage';
-
+import ProfessorsPage from '../pages/ProfessorsPage';
 export function AppRoutes() {
   return (
     <Routes>
@@ -38,7 +38,7 @@ export function AppRoutes() {
       <Route path="/muzeu/*" element={<MuseumRoute />} />
       <Route path="/pyet" element={<AskPage />} />
       <Route path="/njoftimet" element={<AnnouncementsPage />} />
-      <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
+      <Route path="/profesoret" element={<ProfessorsPage />} />      <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
       <Route path="/udhezuesi-viti-pare" element={<FirstYearGuidePage />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
