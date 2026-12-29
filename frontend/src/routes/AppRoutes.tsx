@@ -38,7 +38,8 @@ export function AppRoutes() {
       <Route path="/muzeu/*" element={<MuseumRoute />} />
       <Route path="/pyet" element={<AskPage />} />
       <Route path="/njoftimet" element={<AnnouncementsPage />} />
-      <Route path="/profesoret" element={<ProfessorsPage />} />      <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
+      <Route path="/profesoret" element={<ProfessorsPage />} />
+      <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
       <Route path="/udhezuesi-viti-pare" element={<FirstYearGuidePage />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
