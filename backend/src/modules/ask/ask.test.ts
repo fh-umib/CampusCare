@@ -285,7 +285,23 @@ test('a question about one exam, or not about dates, does not get the session da
     'A më lejohet kalkulatori në provimin e janarit?',
     'Sa kushton transferi në shkurt?',
     'Çka është transferi?',
-    'Çka duhet për transfer në shkurt?'
+    'Çka duhet për transfer në shkurt?',
+    // From the review of #99.
+    'Kur është provimi Ekonomi në janar?',
+    'Kur e kam provimin Biologji në qershor?',
+    'kur e kam provimin biologji ne qershor',
+    'Kur është provimi Informatikë në janar?',
+    'Kur e kam provimin Java në janar?',
+    'kur e kam provimin java ne janar',
+    'kur e kemi provimin na biologji ne janar',
+    'kur e kan provimin studentat e biologjise ne janar',
+    'kur e kam provimin tem java ne afatin e qershorit',
+    'kur eshte provimi baza te dhenash ne afatin e qershorit',
+    'A mund të përdor telefonin në provimin e janarit?',
+    'a guxoj me perdor laptopin ne provimin e janarit',
+    'A mund të marr libra në provimin e janarit?',
+    'A mund të kopjoj në provimin e janarit?',
+    'A lejohet telefoni kur jam në provimin e janarit?'
   ]) {
     assert.equal(ask(question).status, 'unknown', question);
   }
@@ -308,6 +324,25 @@ test('a question about one exam, or not about dates, does not get the session da
     ['sa dit kom me i paraqit provimet e janarit', 'jan-paraqitja'],
     ['deri me sa mundem me i paraqit provimet ne qershor', 'qershor-paraqitja'],
     ['qfare provimesh ka ne prill', 'prill-provimet'],
+    ['Sa është afati për me paraqit provimet në janar?', 'jan-paraqitja'],
+    ['sa osht afati i janarit', 'jan-provimet'],
+    ['Kur e kam provimin Janar 2027?', 'jan-provimet'],
+    ['kur e kom provimin tem ne janar', 'jan-provimet'],
+    ['kur e kam provimin tjeter ne qershor', 'qershor-provimet'],
+    ['provimi kur mbahet ne janar', 'jan-provimet'],
+    ['Kur është provimi përfundimtar në janar?', 'jan-provimet'],
+    ['kur eshte provimi yne ne qershor', 'qershor-provimet'],
+    // From the review of #100.
+    ['Kur bahet provimi ma i afert ne janar?', 'jan-provimet'],
+    ['kur e keni provimin ju ne janar', 'jan-provimet'],
+    ['kur e kan provimin studentat ne janar', 'jan-provimet'],
+    ['kur e kemi provimin na ne qershor', 'qershor-provimet'],
+    ['kur e kom provimin qet vit ne janar', 'jan-provimet'],
+    ['kur e kemi provimin krejt bashke ne prill', 'prill-provimet'],
+    ['Kur e kam provimin me shkrim në janar?', 'jan-provimet'],
+    ['kur e kan provimin studentat e vitit te pare ne janar', 'jan-provimet'],
+    ['Jam në Ekonomi, kur janë provimet e janarit?', 'jan-provimet'],
+    ['Kur janë provimet në Biologji në qershor?', 'qershor-provimet'],
     // The dates for registering and for grades are the same for every course.
     ['Kur e paraqes provimin në Matematikë në janar?', 'jan-paraqitja'],
     ['Kur dalin notat e Matematikës në janar?', 'jan-notat'],
