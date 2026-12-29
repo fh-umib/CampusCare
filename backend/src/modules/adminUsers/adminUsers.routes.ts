@@ -4,6 +4,7 @@ import { authorizeRoles } from "../../middleware/authorizeRoles.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { successResponse } from "../../utils/apiResponse.js";
 import { adminUsersService } from "./adminUsers.service.js";
+import { roleAssignmentsService } from "./roleAssignments.service.js";
 
 export const adminUsersRoutes = Router();
 adminUsersRoutes.use(authenticate, authorizeRoles("admin"));
@@ -40,6 +41,45 @@ adminUsersRoutes.patch(
       await adminUsersService.setMentorStatus(
         req.params.id,
         req.body,
+        req.currentUser,
+      ),
+    );
+  }),
+);
+adminUsersRoutes.get(
+  "/:id/roles",
+  asyncHandler(async (req, res) => {
+    successResponse(
+      res,
+      "Roles retrieved",
+      await roleAssignmentsService.list(req.params.id, req.currentUser),
+    );
+  }),
+);
+adminUsersRoutes.post(
+  "/:id/roles",
+  asyncHandler(async (req, res) => {
+    successResponse(
+      res,
+      "Role given",
+      await roleAssignmentsService.grant(
+        req.params.id,
+        req.body,
+        req.currentUser,
+      ),
+      201,
+    );
+  }),
+);
+adminUsersRoutes.delete(
+  "/:id/roles/:assignmentId",
+  asyncHandler(async (req, res) => {
+    successResponse(
+      res,
+      "Role taken back",
+      await roleAssignmentsService.revoke(
+        req.params.id,
+        req.params.assignmentId,
         req.currentUser,
       ),
     );
