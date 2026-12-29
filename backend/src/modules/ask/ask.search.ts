@@ -29,7 +29,10 @@ export type SearchOptions = AskOptions & { documents?: UmibDocument[] };
 const MAX_PASSAGES = 2;
 
 /** What the student writes (word beginnings, whole words or phrases) and how the documents say it. */
-type Concept = { stems?: string[]; exact?: string[]; phrases?: RegExp; inText: string[] };
+type Concept = { stems?: string[]; exact?: string[]; phrases?: RegExp; /** The phrase counts only next to this. */ needs?: RegExp; inText: string[] };
+
+/** The line that opens the list of conditions, in the call and in the regulation. */
+const CONDITIONS = ['te drejte aplikimi', 'kushtet per aplikim per burse studentore jane'];
 
 const CONCEPTS: Concept[] = [
   // The year of study. "Vitin e parë" is answered by the point that asks for the second year.
@@ -38,6 +41,22 @@ const CONCEPTS: Concept[] = [
   { phrases: /\bsa (?:dit\w* )?zgjat\w* (?:konkurs|afat|aplikim)\w*/g, inText: ['afati i aplikimit', 'afati per aplikim'] },
   { phrases: /\bsa kohe\b/g, inText: ['dite'] },
   { phrases: /\bkush (?:e |i )?(?:ka|kane|kan) (?:te )?drejt\w*/g, inText: ['kusht', 'kriter'] },
+  // "Kush mund të aplikojë?" and "A mund të aplikojnë të gjithë?" ask for the conditions.
+  { phrases: /\b(?:kush|cil[ae]t student\w*)(?: (?:mun\w*|muj\w*|me|te|ta))* aplik(?:on|oj\w*|u\w*)/g, inText: CONDITIONS },
+  { phrases: /\bmun\w* (?:me |te )?aplik\w* (?:te )?gjithe\b|\bte gjithe (?:student\w* )?mun\w* (?:me |te )?aplik\w*/g, inText: CONDITIONS },
+  // "A mund të aplikoj tani?" and "Sa ditë kanë mbetur?" ask for the deadline. Only the time word is taken out.
+  { phrases: /\b(?:ende|tani|tash|tashti|sot|hala|akoma|vone)\b(?= (?:\w+ ){0,3}aplik)/g, inText: ['afati i aplikimit'] },
+  { phrases: /(?<=\baplik\w* (?:\w+ ){0,3})(?:ende|tani|tash|tashti|sot|hala|akoma|vone)\b/g, inText: ['afati i aplikimit'] },
+  { phrases: /\bkam (?:ende )?kohe\b|\b(?:sa )?(?:kohe|dite?) (?:\w+ )?mbet\w*|\bmbet\w* (?:\w+ )?(?:kohe|dite?)\b/g, inText: ['afati i aplikimit'] },
+  // A failed exam. "Kam met pa apliku" (missed it) is not one, so the exam must be in the question.
+  { phrases: /\b(?:mbet(?:a|ur|ura|un)?|met|ngel(?:a|ur)?|rrezu\w*|ra|rane|(?:pa|nuk|s)(?: (?:e|i|kam|kom|kemi))* (?:kry\w*|kalu\w*|dhene|dhane))\b/g, needs: /\bprovim/, inText: ['te gjitha provimet'] },
+  // "Nëse kemi mbet, a mundemi me apliku?" leaves the exam out, but means it.
+  { phrases: /\b(?:kam|kom|kemi) (?:mbet(?:ur|un)?|met|ngel(?:ur)?|rrezu\w*)(?= (?:a|ne|ni|nje|mun\w*|muj\w*)\b|$)/g, needs: /\baplik/, inText: ['te gjitha provimet'] },
+  { phrases: /\b(?:dy|tri|tre|kater|disa) (?=provim)/g, needs: /\b(?:mbet|met\b|ngel|rrezu|ra\b|rane\b|pa\b|nuk\b|s\b)/, inText: ['te gjitha provimet'] },
+  // "Me 7.5" is an average, "me 7 ditë" and "deri më 7.11.2026" are not.
+  { phrases: /(?<!\bderi )\b(?:me|kam) (?:[6-9]|10)(?: \d{1,2})?\b(?! (?:\d|dit|provim|kredi|ects|vit|jav|muaj))/g, inText: ['mesatar'] },
+  { phrases: /\b(?:cka|qka|cfare|qfare) (?:me |mu )?(?:duhet|duhen|dyhet|vyn\w*|vyjn\w*|nevojit\w*) (?:per |me |te |ta |pas )*aplik\w*/g, inText: ['dokument'] },
+  { phrases: /\b(?:cka|qka|cfare|qfare) (?:me |mu )?(?:duhet|duhen|dyhet|vyn\w*|vyjn\w*|nevojit\w*)$/g, needs: /\baplik/, inText: ['dokument'] },
   // "Çka duhet me dorëzu?" asks for the list of documents, not for the place.
   { phrases: /\b(?:cka|qka|cfare|qfare) (?:duhet|duhen|dyhet) (?:me |te |ta |ti )?(?:i |e )?dor[a-z]*z[a-z]*/g, inText: ['dokument'] },
   // "Ku e gjej deklaratën?" is answered by the line that says where to download it.
@@ -51,7 +70,7 @@ const CONCEPTS: Concept[] = [
   { stems: ['deklarat'], inText: ['deklarat'] },
   { exact: ['para', 'pare', 'euro', 'leke', 'shuma', 'shumen', 'shumes', 'lartesia', 'lartesi'], inText: ['shuma', 'shumes', 'lartesi'] },
   // "A është ende e hapur?" is about the call itself, not about the rule for its length.
-  { exact: ['hapur', 'mbyllet', 'mbyllur', 'mbyllt', 'mbyll', 'skadon', 'skaduar', 'skadu', 'mbaron', 'mbaruar', 'mbaru'], inText: ['afati i aplikimit'] },
+  { exact: ['hapur', 'mbyllet', 'mbyllur', 'mbyllt', 'mbyll', 'skadon', 'skaduar', 'skadu', 'mbaron', 'mbaruar', 'mbaru', 'perfunduar', 'perfundu', 'perfundon'], inText: ['afati i aplikimit'] },
   { exact: ['kur'], stems: ['afat'], inText: ['afat'] },
   { exact: ['dit', 'dite', 'ditesh'], inText: ['dite'] },
   { stems: ['shpall'], exact: ['hapet', 'dalin', 'del'], inText: ['shpall'] },
@@ -66,16 +85,15 @@ const CONCEPTS: Concept[] = [
   { stems: ['teknologji', 'ushqim'], inText: ['ushqimor'] },
   { stems: ['master'], inText: ['master'] },
   { stems: ['bachelor', 'baqelor', 'bacelor'], inText: ['bachelor'] },
-  { exact: ['mbetur', 'mbetura', 'mbetun'], inText: ['te gjitha provimet'] },
   { stems: ['disiplin'], exact: ['mase', 'masa', 'masen', 'masat'], inText: ['disiplin'] }
 ];
 
 /** Words that carry no topic. Any other word that is not in the document stops the answer. */
 const STOPWORDS = new Set(
   (
-    'a ai ajo apo asht ate ato ata bej bere besoj bo boj cila cilat cilen cilet cili cfare cka deri dhe di do drejt drejte drejten du dua duhen duhet dyhet dyhen e edhe ende eshte faleminderit flm ' +
+    'a ai ajo apo asht ate ato ata behet bej bere besoj bo bohet boj cila cilat cilen cilet cili cfare cka deri dhe di do drejt drejte drejten du dua duhen duhet dyhet dyhen e edhe edhepse ende eshte faleminderit flm ' +
     'fakultet fakulteti fakultetin fakultetit fakultetet gjej gjitha guxoj i isha ishte ja jam jane jap jemi jo ju juaj ka kam kane kemi keni kerkohet kerkohen kesaj kete ketij kom konkurs konkursi konkursin konkursit ku kush krejt lejohet lutem lypet lypen mjafton ' +
-    'ma marr marre marrin mbi me merr merret mu mua muj mund mundem mundemi mundet na ne nen nese nevojiten nevojitet nga nje nuk o ose osht pa pas per perfitoj po por prej qe qfare qka qysh s sa se si sipas shume ' +
+    'ma marr marre marrin mbi me merr merret mu mua muj mujm mujna mund mundem mundemi mundet munem munesh munet na ndihme ndihmo ndihmoni ne nen nese nevojiten nevojitet nga ni nje nuk o ose osht pa pas pasi per perfitoj po por prej pse qe qfare qka qysh s sa se shkoj si sipas shume ' +
     'sivjet smu student studenti studentet studenteve studentit studentore studentor studente t ta tash tani te tek ti tone u umib universitar universitare universitet universiteti universitetit une vit viti vitin vitit yne'
   ).split(' ')
 );
@@ -84,21 +102,25 @@ const STOPWORDS = new Set(
 const WEAK = new Set(['kur', 'aplik']);
 
 /** What the documents do not say: how many students, why, how long the scholarship lasts, where or whether results are out, who won. */
-const NOT_IN_A_DOCUMENT = /\b(?:sa student\w*|pse\b|perse\b|sa zgjat\w*(?!.*\b(?:afat|konkurs|aplik))|ku .*(?:shpall|rezultat|dalin)|a (?:u|jane|jan|kane|kan) (?:shpall|dal)|a (?:dolen|dulen)|(?:kush|cil\w*) .*fitues)/;
+const NOT_IN_A_DOCUMENT = /\b(?:sa student\w*|(?<!\bedhe )pse\b|perse\b|sa zgjat\w*(?!.*\b(?:afat|konkurs|aplik))|ku .*(?:shpall|rezultat|dalin)|a (?:u|jane|jan|kane|kan) (?:shpall|dal)|a (?:dolen|dulen)|(?:kush|cil\w*) .*fitues)/;
+
+/** What can stop a student from getting a scholarship. */
+const OBSTACLES = ['perserit', 'te gjitha provimet', 'disiplin'];
 
 /** A word or idea from the question, with the word beginnings that stand for it in the document. */
 type Term = { inText: string[]; weak: boolean; raw?: string };
 
 function readTerms(question: string, subject: string[]) {
-  let text = normalize(question);
+  const asked = normalize(question);
+  let text = asked;
   const terms = new Map<string, Term>();
-  for (const { phrases, inText } of CONCEPTS) {
-    if (!phrases) continue;
+  for (const { phrases, needs, inText } of CONCEPTS) {
+    if (!phrases || (needs && !needs.test(asked))) continue;
     const without = text.replace(phrases, ' ');
     if (without !== text) terms.set(inText[0], { inText, weak: false });
     text = without;
   }
-  for (const word of text.split(' ')) {
+  for (const word of new Set(text.split(' '))) {
     if (!word || /^[\d/]+$/.test(word) || subject.some((stem) => word.startsWith(stem))) continue;
     const concept =
       CONCEPTS.find(({ exact }) => exact?.includes(word)) ??
@@ -111,6 +133,14 @@ function readTerms(question: string, subject: string[]) {
       terms.set(word, { inText: [], weak: false, raw: word });
     }
   }
+  // "A mund të aplikoj në master?" asks for the conditions, not for any line about the master.
+  if (terms.has('aplik') && terms.size > 1 && [...terms.keys()].every((key) => ['aplik', 'master', 'bachelor'].includes(key))) {
+    terms.set(CONDITIONS[0], { inText: CONDITIONS, weak: false });
+  }
+  // "A mund të aplikoj me mesatare 7?" is about the average. Applying matters only next to a date or a number of days.
+  if (terms.size > 1 && !terms.has('afat') && !terms.has('dite')) terms.delete('aplik');
+  // "Tani" next to a condition says nothing more: "A mund të aplikoj tani me mesatare 7?".
+  if ([...OBSTACLES, 'mesatar'].some((key) => terms.has(key))) terms.delete('afati i aplikimit');
   return [...terms.values()];
 }
 
@@ -205,20 +235,44 @@ export function searchDocuments(question: string, options: SearchOptions = {}): 
 /** Facts that match a scholarship question by one word: the menu path for applying, and the FIMK awards ("fituesit"). */
 const LOOSE_FACTS = ['smu-bursa', 'fimk-arritjet'];
 
+/** The exam dates do not answer "A mund të aplikoj për bursë pasi i kam dhënë provimet në shtator?". */
+function isLoose(factId: string, text: string) {
+  return LOOSE_FACTS.includes(factId) || (/\baplik/.test(text) && factId.endsWith('-provimet'));
+}
+
+/** "Ku aplikoj?" and "Qysh me apliku?": the question word belongs to applying. In "Aplikova, si ankohem?" it does not. */
+const HOW_TO_APPLY = /\b(ku|si|qysh)(?: (?:mun\w*|muj\w*|duhet|do|une|me|te|ta|e|bej|behet|bohet|gjendet|gjej|plotesoj|plotesohet))* aplik/;
+
+/** "Bursë Erasmus", "bursë në Gjermani", "dy bursa": our menu path is only for the one scholarship of UMIB. */
+function asksForOtherScholarship(text: string, terms: Term[]) {
+  if (/\b(?:dy|tri|disa) burs/.test(text)) return true;
+  const next = text.match(/\bburs\w*(?: (?:ne|te|e|nga|per|se))? (\w+)/)?.[1];
+  // "Hap pas hapi" and "nga telefoni" say how to apply, not which scholarship.
+  return terms.some((term) => term.raw !== undefined && term.raw === next && !/^(?:hap|telefon)/.test(next));
+}
+
+/** The menu path in SMU answers how to apply, or a question that asks for nothing else: "bursa", "Dua të aplikoj për bursë". */
+function asksForMenuPath(question: string, text: string) {
+  const terms = readTerms(question, ['burs', 'aplik']);
+  if (asksForOtherScholarship(text, terms)) return false;
+  const how = text.match(HOW_TO_APPLY)?.[1];
+  // "Ku" asks for the place. "Si mund të aplikoj nëse e kam përsërit vitin?" asks whether it is allowed.
+  if (how) return how === 'ku' || !terms.some((term) => OBSTACLES.includes(term.inText[0]));
+  const aboutApplying = /\b(?:ku|si|qysh|aplik\w*)\b/.test(text) || text.split(' ').length <= 2;
+  return aboutApplying && terms.length === 0;
+}
+
 /**
  * Facts first. The documents are searched only when there is no fact, never for a crisis question.
- * One exception: a scholarship question that is not about applying, and only has a loose fact. Then
- * a part of the document is the better answer. Without one, the menu path answers only when the
- * question asks for nothing else, e.g. "bursa" or "Ku ka bursa?".
+ * One exception: a scholarship question that only has a loose fact. If it does not ask for the menu
+ * path, a part of the document answers it, or nothing does.
  */
 export function answerWithDocuments(question: string, options: SearchOptions = {}): SearchResult {
   const result = answerQuestion(question, options);
   const text = normalize(question);
-  const loose = /\bburs/.test(text) && !/\baplik/.test(text) && result.facts.some((fact) => LOOSE_FACTS.includes(fact.id));
-  if (result.status !== 'unknown' && !loose) return { ...result, passages: [] };
+  const loose = /\bburs/.test(text) && result.facts.some((fact) => isLoose(fact.id, text));
+  const menuPath = result.status === 'found' && result.facts[0].id === 'smu-bursa' && asksForMenuPath(question, text);
+  if (result.status !== 'unknown' && (!loose || menuPath)) return { ...result, passages: [] };
   const passages = searchDocuments(question, options);
-  if (passages.length) return { status: 'document', facts: [], passages };
-  const asksOnlyWhere = !readTerms(question, ['burs']).length && (/\b(?:ku|si|qysh)\b/.test(text) || text.split(' ').length <= 2);
-  if (loose && !(asksOnlyWhere && result.status === 'found' && result.facts[0].id === 'smu-bursa')) return { status: 'unknown', facts: [], passages };
-  return { ...result, passages };
+  return { status: passages.length ? 'document' : 'unknown', facts: [], passages };
 }
