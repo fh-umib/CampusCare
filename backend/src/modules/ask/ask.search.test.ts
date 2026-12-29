@@ -29,6 +29,15 @@ test('a question finds the right part of the documents', () => {
     ['Kur mbyllet konkursi për bursa?', [`${CALL}/afati`]],
     ['Sa ditë zgjat konkursi për bursa?', [`${CALL}/afati`, `${REGULATION}/neni-6`]],
     ['Ku e gjej deklaratën nën betim për bursë?', [`${CALL}/afati`]],
+    ['Kush e nënshkruan deklaratën për bursë?', [`${CALL}/pika-3`, `${REGULATION}/neni-5`]],
+    ['A kanë bursë studentët e rregullt?', [`${CALL}/pika-2`, `${REGULATION}/neni-4`]],
+    // "Përsëritur" starts like "përse" (why), and that rule must not block it.
+    ['E kam përsërit vitin, a marr bursë?', [`${CALL}/pika-2`, `${REGULATION}/neni-4`]],
+    ['Kush e ka të drejtën e bursës?', [`${CALL}/pika-2`, `${REGULATION}/neni-4`]],
+    ['Çka duhet me dorëzu për bursë?', [`${CALL}/pika-3`]],
+    ['Kur skadon afati për bursë?', [`${CALL}/afati`]],
+    ['sa kohe kam me u anku per burse', [`${REGULATION}/neni-6`]],
+    ['sa mesatare lypet per burse', [`${CALL}/pika-2`, `${REGULATION}/neni-4`]],
     ['Kur dalin rezultatet e bursës?', [`${REGULATION}/neni-6`]],
     ['A lejohet bursa nëse jam i dënuar?', [`${REGULATION}/neni-5`]],
     ['A guxoj me pas provime të mbetura për bursë?', [`${CALL}/pika-2`, `${REGULATION}/neni-4`]],
@@ -69,6 +78,15 @@ test('what the documents do not say stays "Nuk e di"', () => {
     'Kur e marr bursën?',
     'Pse nuk e mora bursën?',
     'Sa zgjat bursa?',
+    // From the review of #103, and others like it: a word that only starts like one in the document.
+    'A merr bursë studenti me kohë të pjesshme?',
+    'A ka bursë me kohë të plotë?',
+    'Bursa për pjesëmarrje në konferencë',
+    'A ka bursë për punëtorë?',
+    'Komunikimi për bursa',
+    'Sa kushton aplikimi për bursë?',
+    'Përse nuk e mora bursën?',
+    'Ku aplikoj për bursë, faleminderit shumë',
     'A mund të marr dy bursa?',
     'Ku shpallen rezultatet e bursës?',
     'A u shpallën fituesit e bursave?',
@@ -96,11 +114,11 @@ test('facts come first, and a crisis question never reaches the documents', () =
 });
 
 test('a scholarship question does not become a choice between facts that do not fit', () => {
-  for (const question of ['A u shpallën fituesit e bursave?', 'Kush janë fituesit e bursës?', 'Cilët janë fituesit e bursave?']) {
+  for (const question of ['A merr bursë studenti me kohë të pjesshme?', 'A ka bursë nga ministria?', 'A u shpallën fituesit e bursave?', 'Kush janë fituesit e bursës?', 'Cilët janë fituesit e bursave?']) {
     assert.deepEqual(ask(question), { status: 'unknown', facts: [], passages: [] }, question);
   }
   // The menu path and the FIMK awards still answer their own questions.
-  assert.equal(ask('Ku aplikoj për bursë?').facts[0].id, 'smu-bursa');
+  for (const question of ['Ku aplikoj për bursë?', 'Si aplikoj për bursë?', 'Ku ka bursa?', 'bursa']) assert.equal(ask(question).facts[0]?.id, 'smu-bursa', question);
   assert.equal(ask('Çfarë kanë fituar studentët e FIMK-së?').facts[0].id, 'fimk-arritjet');
 });
 

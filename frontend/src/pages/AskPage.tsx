@@ -229,7 +229,7 @@ export default function AskPage() {
           <>
             <div>
               <h2 className="text-lg font-bold">Kjo shkruan në dokumentet e UMIB-së</h2>
-              <p className="mt-1 text-sm text-[var(--cc-muted)]">Pjesa që i përshtatet pyetjes është e shënuar. Dokumenti origjinal hapet te “Burimi”.</p>
+              <p className="mt-1 text-sm text-[var(--cc-muted)]">Pjesa që i përshtatet pyetjes është e shënuar. Gabimet e shkrimit janë ndrequr. Dokumenti origjinal hapet te “Burimi”.</p>
             </div>
             {result.passages.map((passage) => (
               <Passage key={passage.id} passage={passage} />
