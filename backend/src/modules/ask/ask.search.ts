@@ -36,17 +36,22 @@ const CONCEPTS: Concept[] = [
   { phrases: /\bviti?n?t? (?:i |e |te |se )?(?:pare|dyte|trete|katert)\b/g, inText: ['vitit te dyte'] },
   // "Sa ditë zgjat konkursi?" is about the time to apply.
   { phrases: /\bsa (?:dit\w* )?zgjat\w* (?:konkurs|afat|aplikim)\w*/g, inText: ['afati i aplikimit', 'afati per aplikim'] },
+  { phrases: /\bsa kohe\b/g, inText: ['dite'] },
+  { phrases: /\bkush (?:e |i )?(?:ka|kane|kan) (?:te )?drejt\w*/g, inText: ['kusht', 'kriter'] },
+  // "Çka duhet me dorëzu?" asks for the list of documents, not for the place.
+  { phrases: /\b(?:cka|qka|cfare|qfare) (?:duhet|duhen|dyhet) (?:me |te |ta |ti )?(?:i |e )?dor[a-z]*z[a-z]*/g, inText: ['dokument'] },
   // "Ku e gjej deklaratën?" is answered by the line that says where to download it.
   { phrases: /\bku (?:\w+ )?(?:gjej|gjeje|marr|shkarko\w*)\b(?=.*\bdeklarat)/g, inText: ['shkarko'] },
   { stems: ['perserit'], inText: ['perserit'] },
   { stems: ['mesatar'], exact: ['note', 'noten', 'nota'], inText: ['mesatar'] },
-  { stems: ['kusht', 'kriter'], inText: ['kusht', 'kriter'] },
+  // Whole words: "kushton" (costs) is not "kusht" (condition).
+  { stems: ['kriter'], exact: ['kusht', 'kushte', 'kushtet', 'kushti', 'kushtin', 'kushtit', 'kushteve'], inText: ['kusht', 'kriter'] },
   { stems: ['dokument'], exact: ['letra', 'letrat'], inText: ['dokument'] },
   { stems: ['dorez', 'dorzo'], inText: ['dorez'] },
   { stems: ['deklarat'], inText: ['deklarat'] },
   { exact: ['para', 'pare', 'euro', 'leke', 'shuma', 'shumen', 'shumes', 'lartesia', 'lartesi'], inText: ['shuma', 'shumes', 'lartesi'] },
   // "A është ende e hapur?" is about the call itself, not about the rule for its length.
-  { exact: ['hapur', 'mbyllet', 'mbyllur', 'mbyllt', 'mbyll'], inText: ['afati i aplikimit'] },
+  { exact: ['hapur', 'mbyllet', 'mbyllur', 'mbyllt', 'mbyll', 'skadon', 'skaduar', 'skadu', 'mbaron', 'mbaruar', 'mbaru'], inText: ['afati i aplikimit'] },
   { exact: ['kur'], stems: ['afat'], inText: ['afat'] },
   { exact: ['dit', 'dite', 'ditesh'], inText: ['dite'] },
   { stems: ['shpall'], exact: ['hapet', 'dalin', 'del'], inText: ['shpall'] },
@@ -68,9 +73,9 @@ const CONCEPTS: Concept[] = [
 /** Words that carry no topic. Any other word that is not in the document stops the answer. */
 const STOPWORDS = new Set(
   (
-    'a ai ajo apo asht ate ato ata bej bere besoj bo boj cila cilat cilen cilet cili cfare cka deri dhe di do du dua duhen duhet dyhet dyhen e edhe ende eshte faleminderit flm ' +
-    'fakultet fakulteti fakultetin fakultetit fakultetet gjej gjitha guxoj i isha ishte ja jam jane jap jemi jo ju juaj ka kam kane kemi keni kerkohet kerkohen kesaj kete ketij kom konkurs konkursi konkursin konkursit ku kush krejt lejohet lutem ' +
-    'ma marr marre marrin mbi me merr merret mu mua muj mund mundem mundemi mundet na ne nen nese nevojiten nevojitet nga nje nuk o ose osht pa pas per perfitoj po por prej qe qfare qka qysh s sa se si sipas ' +
+    'a ai ajo apo asht ate ato ata bej bere besoj bo boj cila cilat cilen cilet cili cfare cka deri dhe di do drejt drejte drejten du dua duhen duhet dyhet dyhen e edhe ende eshte faleminderit flm ' +
+    'fakultet fakulteti fakultetin fakultetit fakultetet gjej gjitha guxoj i isha ishte ja jam jane jap jemi jo ju juaj ka kam kane kemi keni kerkohet kerkohen kesaj kete ketij kom konkurs konkursi konkursin konkursit ku kush krejt lejohet lutem lypet lypen mjafton ' +
+    'ma marr marre marrin mbi me merr merret mu mua muj mund mundem mundemi mundet na ne nen nese nevojiten nevojitet nga nje nuk o ose osht pa pas per perfitoj po por prej qe qfare qka qysh s sa se si sipas shume ' +
     'sivjet smu student studenti studentet studenteve studentit studentore studentor studente t ta tash tani te tek ti tone u umib universitar universitare universitet universiteti universitetit une vit viti vitin vitit yne'
   ).split(' ')
 );
@@ -79,7 +84,7 @@ const STOPWORDS = new Set(
 const WEAK = new Set(['kur', 'aplik']);
 
 /** What the documents do not say: how many students, why, how long the scholarship lasts, where or whether results are out, who won. */
-const NOT_IN_A_DOCUMENT = /\b(?:sa student\w*|pse|perse|sa zgjat\w*(?!.*\b(?:afat|konkurs|aplik))|ku .*(?:shpall|rezultat|dalin)|a (?:u|jane|jan|kane|kan) (?:shpall|dal)|a (?:dolen|dulen)|(?:kush|cil\w*) .*fitues)/;
+const NOT_IN_A_DOCUMENT = /\b(?:sa student\w*|pse\b|perse\b|sa zgjat\w*(?!.*\b(?:afat|konkurs|aplik))|ku .*(?:shpall|rezultat|dalin)|a (?:u|jane|jan|kane|kan) (?:shpall|dal)|a (?:dolen|dulen)|(?:kush|cil\w*) .*fitues)/;
 
 /** A word or idea from the question, with the word beginnings that stand for it in the document. */
 type Term = { inText: string[]; weak: boolean; raw?: string };
@@ -109,12 +114,19 @@ function readTerms(question: string, subject: string[]) {
   return [...terms.values()];
 }
 
-/** The same word with another ending, e.g. "komisionin" and "komisioni". */
+/** Endings that only change the form of a word: "komision-in", "caktohe-t", "bursë-s". */
+const ENDINGS = new Set(['', ...'a e i u n r s t j ja je jes jen jne in it un ut et en es an at ar are ari arin ave eve ve te ne ni het hen hej uar'.split(' ')]);
+
+/**
+ * The same word with another ending, e.g. "komisionin" and "komisioni". What is left after the
+ * shared beginning must be an ending in both words: "pjesshme" (part-time) is not "pjesë" (part).
+ */
 function sameWord(a: string, b: string) {
-  const shorter = Math.min(a.length, b.length);
-  if (shorter < 4) return a === b;
-  if (Math.abs(a.length - b.length) > 3) return false;
-  return a.slice(0, Math.max(4, Math.ceil(shorter * 0.7))) === b.slice(0, Math.max(4, Math.ceil(shorter * 0.7)));
+  if (a === b) return true;
+  let shared = 0;
+  while (shared < a.length && a[shared] === b[shared]) shared += 1;
+  if (shared < Math.max(4, Math.ceil(Math.min(a.length, b.length) * 0.6))) return false;
+  return ENDINGS.has(a.slice(shared)) && ENDINGS.has(b.slice(shared));
 }
 
 function hasTerm(text: string, term: Term) {
@@ -196,7 +208,8 @@ const LOOSE_FACTS = ['smu-bursa', 'fimk-arritjet'];
 /**
  * Facts first. The documents are searched only when there is no fact, never for a crisis question.
  * One exception: a scholarship question that is not about applying, and only has a loose fact. Then
- * a part of the document is the better answer. Without one, only the menu path may still answer.
+ * a part of the document is the better answer. Without one, the menu path answers only when the
+ * question asks for nothing else, e.g. "bursa" or "Ku ka bursa?".
  */
 export function answerWithDocuments(question: string, options: SearchOptions = {}): SearchResult {
   const result = answerQuestion(question, options);
@@ -205,6 +218,7 @@ export function answerWithDocuments(question: string, options: SearchOptions = {
   if (result.status !== 'unknown' && !loose) return { ...result, passages: [] };
   const passages = searchDocuments(question, options);
   if (passages.length) return { status: 'document', facts: [], passages };
-  if (loose && (result.status === 'choose' || result.facts[0].id !== 'smu-bursa')) return { status: 'unknown', facts: [], passages };
+  const asksOnlyWhere = !readTerms(question, ['burs']).length && (/\b(?:ku|si|qysh)\b/.test(text) || text.split(' ').length <= 2);
+  if (loose && !(asksOnlyWhere && result.status === 'found' && result.facts[0].id === 'smu-bursa')) return { status: 'unknown', facts: [], passages };
   return { ...result, passages };
 }
