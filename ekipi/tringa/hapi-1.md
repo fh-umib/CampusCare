@@ -75,7 +75,11 @@ Sot një llogari ka një rol: `student`, `mentor` ose `admin`. Na duhen edhe pë
 - Roli merret mbrapsht pa e prekur llogarinë.
 - “Kush ia dha” mbetet bosh kur fshihet llogaria e atij që e dha. Roli mbetet.
 
-Rolet i bëj në PR të veçantë, pas tabelave.
+- Moderatori është gjithmonë për një lëndë, jo për krejt programin.
+- Roli për një program ose fakultet vlen edhe për lëndët brenda tij.
+- Rolet i jep dhe i merr vetëm administratori, dhe çdo herë shkruhet te historia e veprimeve.
+
+**Si e kontrollon moduli yt rolin:** thirre te serveri `roleAssignmentsService.hasRoleForOffering(userId, 'moderator', offeringId)` nga `backend/src/modules/adminUsers/`. Për krejt fakultetin është `hasRoleForFaculty`. Rolet e veta studenti i lexon te `/api/catalog/me/roles`.
 
 ## 4. Çka ruajmë sot për një student
 
@@ -128,9 +132,9 @@ Për studentin shtohen vetëm programi, viti dhe lëndët me grupin. Nuk ruajmë
 1. A i lidhim dokumentet me lëndën në semestër, që të dihet viti akademik?
 2. A duhet t'i shohë studenti edhe dokumentet e viteve të kaluara?
 
-**Albatriti**
-1. A është një bisedë për lëndën në semestër, apo edhe nga një për çdo grup?
-2. A është moderatori për një lëndë, apo për krejt programin?
+**Albatriti** (u përgjigj)
+1. Një bisedë për krejt lëndën në atë semestër. Bisedat për grupe shtohen më vonë, nëse duhen.
+2. Moderatori është për një lëndë, jo për krejt programin.
 
 **Hana**
 1. Te njoftimet lënda sot është vetëm tekst. A e lidhim me lëndën në semestër?

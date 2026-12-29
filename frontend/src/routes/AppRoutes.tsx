@@ -1,3 +1,4 @@
+
 import { Navigate, Route, Routes } from 'react-router-dom';
 import OpportunitiesPage from '../pages/OpportunitiesPage';
 import { AuthenticatedLayout } from '../components/layout/AuthenticatedLayout';
@@ -15,6 +16,7 @@ import RegisterPage from '../pages/RegisterPage';
 import RoleEntryPage from '../pages/RoleEntryPage';
 import SkillMapPage from '../pages/SkillMapPage';
 import StressTrackerPage from '../pages/StressTrackerPage';
+import FirstYearGuidePage from '../pages/FirstYearGuidePage';
 import { ProtectedRoute } from './ProtectedRoute';
 // The public museum loads in its own chunk, so the student app never downloads it.
 import { MuseumRoute } from './MuseumRoute';
@@ -37,6 +39,7 @@ export function AppRoutes() {
       <Route path="/pyet" element={<AskPage />} />
       <Route path="/njoftimet" element={<AnnouncementsPage />} />
       <Route path="/njoftimet/:id" element={<AnnouncementsPage />} />
+      <Route path="/udhezuesi-viti-pare" element={<FirstYearGuidePage />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AuthenticatedLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
