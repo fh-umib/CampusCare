@@ -9,13 +9,15 @@ export type CourseMessageRow = {
   body: string;
   created_at: Date;
   pinned_at: Date | null;
+  removed_at: Date | null;
   reply_id: string | null;
   reply_author_name: string | null;
   reply_body: string | null;
+  reply_removed_at: Date | null;
 };
 
-const messageSelect = `SELECT m.id, m.seq, m.author_user_id, u.full_name AS author_name, m.body, m.created_at, m.pinned_at,
-    r.id AS reply_id, ru.full_name AS reply_author_name, r.body AS reply_body
+const messageSelect = `SELECT m.id, m.seq, m.author_user_id, u.full_name AS author_name, m.body, m.created_at, m.pinned_at, m.removed_at,
+    r.id AS reply_id, ru.full_name AS reply_author_name, r.body AS reply_body, r.removed_at AS reply_removed_at
   FROM course_messages m
   JOIN users u ON u.id = m.author_user_id
   LEFT JOIN course_messages r ON r.id = m.reply_to_id
@@ -38,19 +40,24 @@ export const courseChatRepository = {
     [offeringId]
   )).rows,
 
-  /** Returns the ID of the message. Sending the same `clientMessageId` again returns the first one. */
-  create: async (input: { offeringId: string; authorId: string; body: string; replyToId: string | null; clientMessageId: string | null }) => (await queryDatabase<{ id: string }>(
+  /**
+   * Returns the ID of the message, or null when the author is blocked. The check is in the same
+   * statement, so nothing that calls this can skip it. Sending the same `clientMessageId` again
+   * returns the first message.
+   */
+  create: async (input: { offeringId: string; authorId: string; body: string; replyToId: string | null; clientMessageId: string | null }): Promise<string | null> => (await queryDatabase<{ id: string }>(
     `INSERT INTO course_messages (offering_id, author_user_id, body, reply_to_id, client_message_id)
-     VALUES ($1, $2, $3, $4, $5)
+     SELECT $1::uuid, $2::uuid, $3::varchar, $4::uuid, $5::uuid
+     WHERE NOT EXISTS (SELECT 1 FROM course_chat_blocks WHERE offering_id = $1::uuid AND user_id = $2::uuid)
      ON CONFLICT (author_user_id, offering_id, client_message_id) DO UPDATE SET body = course_messages.body
      RETURNING id`,
     [input.offeringId, input.authorId, input.body, input.replyToId, input.clientMessageId]
-  )).rows[0].id,
+  )).rows[0]?.id ?? null,
 
   /** False when nothing changed: the message is not there, or it already was like that. */
   setPinned: async (offeringId: string, messageId: string, pinnedBy: string | null) => ((await queryDatabase(
     `UPDATE course_messages SET pinned_at = CASE WHEN $3::uuid IS NULL THEN NULL ELSE NOW() END, pinned_by = $3::uuid
-     WHERE offering_id = $1 AND id = $2 AND (pinned_at IS NULL) = ($3::uuid IS NOT NULL)`,
+     WHERE offering_id = $1 AND id = $2 AND removed_at IS NULL AND (pinned_at IS NULL) = ($3::uuid IS NOT NULL)`,
     [offeringId, messageId, pinnedBy]
   )).rowCount ?? 0) > 0,
 
@@ -70,7 +77,7 @@ export const courseChatRepository = {
     `SELECT m.offering_id, COUNT(*)::int AS unread
      FROM course_messages m
      LEFT JOIN course_chat_reads r ON r.offering_id = m.offering_id AND r.user_id = $1
-     WHERE m.offering_id = ANY($2::uuid[]) AND m.author_user_id <> $1 AND m.seq > COALESCE(r.last_read_seq, 0)
+     WHERE m.offering_id = ANY($2::uuid[]) AND m.author_user_id <> $1 AND m.removed_at IS NULL AND m.seq > COALESCE(r.last_read_seq, 0)
      GROUP BY m.offering_id`,
     [userId, offeringIds]
   )).rows
