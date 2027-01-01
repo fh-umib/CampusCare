@@ -86,7 +86,6 @@ test('what the documents do not say stays "Nuk e di"', () => {
     'Komunikimi për bursa',
     'Sa kushton aplikimi për bursë?',
     'Përse nuk e mora bursën?',
-    'Ku aplikoj për bursë, faleminderit shumë',
     'A mund të marr dy bursa?',
     'Ku shpallen rezultatet e bursës?',
     'A u shpallën fituesit e bursave?',
@@ -175,6 +174,24 @@ test('unchecked and expired documents are never shown', () => {
   assert.equal(answerWithDocuments(question, { now: NOW, documents: unchecked }).status, 'unknown');
   assert.equal(answerWithDocuments(question, { now: NOW, documents: approved }).status, 'document');
   assert.deepEqual(searchDocuments(question, { now: new Date('2027-10-01T10:00:00Z'), documents: approved }), []);
+});
+
+test('scholarship questions are answered in production', () => {
+  // No `includeUnchecked` and the real documents: the same as what students get.
+  const production = (question: string) => answerWithDocuments(question, { now: NOW });
+  for (const question of ['Ku aplikoj për bursë?', 'Ku aplikoj për bursë, faleminderit shumë']) {
+    const { facts, passages } = production(question);
+    assert.deepEqual(facts.map((fact) => fact.id), ['smu-bursa'], question);
+    assert.deepEqual(passages, [], question);
+    // The path alone would send students to a call that is closed.
+    assert.match(facts[0].answer, /u mbyll më 25\.11\.2026/, question);
+  }
+  const { status, passages } = production('Sa mesatare më duhet për bursë?');
+  assert.equal(status, 'document');
+  assert.deepEqual(passages.map((passage) => passage.id), [`${CALL}/pika-2`, `${REGULATION}/neni-4`]);
+  assert.ok(passages[0].notes.includes('Afati i këtij konkursi u mbyll më 25.11.2026.'));
+  // The other SMU paths are still waiting for their check.
+  assert.equal(production('Ku e marr vërtetimin?').status, 'unknown');
 });
 
 test('every passage has its source, and a closed call says so', () => {
