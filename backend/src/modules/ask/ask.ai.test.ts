@@ -78,8 +78,8 @@ test('the AI can pick a part of a document, with its remark', async () => {
 
 test('the AI is not asked when the search has an answer, or in a crisis', async () => {
   const { ai, requests } = fakeAi(() => '1');
-  // "Dua me dek" is only in the shared crisis list, so the search alone would let it through.
-  assert.equal(answerWithDocuments('dua me dek', OPTIONS).status, 'unknown');
+  // The search and the AI step use the same crisis list.
+  assert.equal(answerWithDocuments('dua me dek', OPTIONS).status, 'help');
   for (const question of ['Kur janë provimet e janarit?', 'Kur paraqiten provimet?', 'dua te vdes', 'dua me dek', 'dua @x te vdes', 'dua me dek@x']) await answerWithAi(question, OPTIONS, ai);
   assert.equal(requests.length, 0);
 });
