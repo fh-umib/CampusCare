@@ -112,7 +112,7 @@ export const facts: Fact[] = [
   { id: 'smu-vertetimi', question: 'Ku e marr vërtetimin?', answer: 'Në SMU: Shkarko → Vërtetimi ONLINE.', tags: [['vertetim']], years: [], ...SMU_GUIDE },
   { id: 'smu-materialet', question: 'Ku janë materialet e profesorit?', answer: 'Në SMU: Shkarko → Shkarko materialet mësimore.', tags: [['material']], years: [], ...SMU_GUIDE },
   { id: 'smu-syllabusi', question: 'Ku është syllabusi?', answer: 'Në SMU: Shkarko → Syllabusi.', tags: [['syllabus']], years: [], ...SMU_GUIDE },
-  { id: 'smu-bursa', question: 'Ku aplikoj për bursë?', answer: 'Në SMU: Njoftimet/Tjera → Apliko për bursë. Konkursi i fundit u mbyll më 25.11.2026.', tags: [['bursa']], years: [], ...SMU_GUIDE, sourceUrl: 'https://smu.umib.net/BursaKerkesa', sourceVersion: 'rruga u konfirmua në menynë e studentit në SMU më 01.01.2027', checked: true },
+  { id: 'smu-bursa', question: 'Ku aplikoj për bursë?', answer: 'Në SMU: Njoftimet/Tjera → Apliko për bursë. Afati i konkursit të UMIB-së për bursa universitare u mbyll më 25.11.2026.', tags: [['bursa']], years: [], ...SMU_GUIDE, sourceUrl: 'https://smu.umib.net/BursaKerkesa', sourceVersion: 'rruga u konfirmua në menynë e studentit në SMU më 01.01.2027', checked: true },
   { id: 'smu-orari', question: 'Ku është orari i provimeve?', answer: 'Në SMU: Orari → Orari i provimeve.', tags: [['where', 'orari']], notIf: ['mesim'], years: [], ...SMU_GUIDE },
 
   // Arritjet e FIMK-së (historia dhe të rejat). Same text as the museum.
