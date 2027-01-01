@@ -180,12 +180,14 @@ function scoreSection(section: DocumentSection, terms: Term[]) {
   };
 }
 
-function toPassage(document: UmibDocument, { section, matches }: { section: DocumentSection; matches: number[] }): Passage {
+/** With no matches the whole part is the answer, so its remark is shown too. */
+export function toPassage(document: UmibDocument, { section, matches }: { section: DocumentSection; matches: number[] }): Passage {
   const { remark } = section;
   const notes = document.note ? [document.note] : [];
   const points = matches.map((index) => section.text[index].split(' ')[0]);
   // Point 4.5 stands for all of 4.5.x, unless the question already fits some of them.
-  if (remark?.points.some((point) => points.includes(point) && !points.some((other) => other.startsWith(`${point}.`)))) notes.push(remark.text);
+  const fits = remark?.points.some((point) => points.includes(point) && !points.some((other) => other.startsWith(`${point}.`)));
+  if (remark && (fits || !matches.length)) notes.push(remark.text);
   return {
     id: `${document.id}/${section.id}`,
     label: section.label,
@@ -201,20 +203,21 @@ function toPassage(document: UmibDocument, { section, matches }: { section: Docu
   };
 }
 
+/** Confirmed, still valid, and not about a year the document does not mention: that is a question about another call. */
+export function documentAllowed(document: UmibDocument, question: string, options: SearchOptions = {}) {
+  if (NOT_IN_A_DOCUMENT.test(normalize(question))) return false;
+  if (!document.checked && !options.includeUnchecked) return false;
+  if (new Date(`${document.validUntil}T23:59:59Z`) < (options.now ?? new Date())) return false;
+  const content = [document.publishedOn, ...document.sections.flatMap((section) => section.text)].join(' ');
+  return [...detectYears(question)].every((year) => content.includes(String(year)));
+}
+
 /** At most one part from each document. Parts that fit less well than the best one are left out. */
 export function searchDocuments(question: string, options: SearchOptions = {}): Passage[] {
   const text = normalize(question);
-  if (NOT_IN_A_DOCUMENT.test(text)) return [];
-  const now = options.now ?? new Date();
-  const years = [...detectYears(question)].map(String);
-
   const found = (options.documents ?? allDocuments).flatMap((document) => {
-    if (!document.checked && !options.includeUnchecked) return [];
-    if (new Date(`${document.validUntil}T23:59:59Z`) < now) return [];
+    if (!documentAllowed(document, question, options)) return [];
     if (!text.split(' ').some((word) => document.subject.some((stem) => word.startsWith(stem)))) return [];
-    // A year the document does not mention is a question about another call.
-    const content = [document.publishedOn, ...document.sections.flatMap((section) => section.text)].join(' ');
-    if (!years.every((year) => content.includes(year))) return [];
 
     const terms = readTerms(question, document.subject);
     if (!terms.length || (terms.length === 1 && terms[0].weak)) return [];
