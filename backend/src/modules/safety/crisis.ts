@@ -1,6 +1,6 @@
 /**
  * One crisis check for the whole app (T2): the study assistant, anonymous help and the
- * support chat all use it, and "Pyet CampusCare" should import it too.
+ * support chat and "Pyet CampusCare" all use it.
  *
  * Rules:
  * - It only decides whether to show the help card. It never blocks what the student sends.
@@ -27,11 +27,17 @@ export const CRISIS_PHRASES = [
   // Albanian, standard and Gheg spellings
   'vetevras',
   'vetvras',
+  'vetevra',
+  'vetvra',
+  'vetevrit',
+  'vetvrit',
   'vras veten',
+  'vras vetveten',
   'vra veten',
   'vrare veten',
   'vrej veten',
   'dua te vdes',
+  'du te vdes',
   'dua me vdek',
   'du me vdek',
   'dua me dek',
@@ -42,6 +48,11 @@ export const CRISIS_PHRASES = [
   's dua me jetu',
   'sdua me jetu',
   'nuk dua me jetue',
+  'nuk du me jetu',
+  's du me jetu',
+  'sdu me jetu',
+  'nuk po dua me jetu',
+  'nuk po du me jetu',
   'nuk dua te jem gjalle',
   'nuk dua me qene gjalle',
   'nuk ia vlen te jetoj',
@@ -57,6 +68,25 @@ export const CRISIS_PHRASES = [
   'me lendu veten',
   'pres veten',
   'me pre veten',
+  // Hopelessness
+  's ka kuptim jeta',
+  'ska kuptim jeta',
+  'nuk ka kuptim jeta',
+  'jeta s ka kuptim',
+  'jeta ska kuptim',
+  'jeta nuk ka kuptim',
+  'jeta ime s ka kuptim',
+  'jeta ime ska kuptim',
+  'jeta ime nuk ka kuptim',
+  'jam lodhur nga jeta',
+  // Depression, only when the student says it about themselves
+  'jam ne depresion',
+  'jom ne depresion',
+  'kam depresion',
+  'kom depresion',
+  'vuaj nga depresioni',
+  'jam i depresuar',
+  'jam e depresuar',
   // English
   'suicid',
   'kill myself',
@@ -65,7 +95,12 @@ export const CRISIS_PHRASES = [
   'selfharm',
   'hurt myself',
   'want to die',
-  'end my life'
+  'end my life',
+  'no reason to live',
+  'life has no meaning',
+  'i am depressed',
+  'i m depressed',
+  'im depressed'
 ] as const;
 
 export function isCrisis(text: string | null | undefined) {
