@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PublicShell } from '../components/layout/PublicShell';
+import { UmibNews } from '../components/umibNews/UmibNews';
 import { useAuth } from '../context/AuthContext';
 import { announcementService, myCourses } from '../services/announcementService';
 import type { Announcement, AnnouncementDetails, AnnouncementList, AnnouncementStatus } from '../types/announcement';
@@ -163,14 +164,14 @@ export default function AnnouncementsPage() {
     myCourses.write(next);
   }
 
-  const visible = useMemo(() => {
-    const words = plain(query).split(/\s+/).filter(Boolean);
-    return (list?.items ?? []).filter((item) => {
-      if (onlyMine && !courses.includes(item.course)) return false;
-      const text = plain(`${item.title} ${item.course} ${item.body} ${describe(item.details)}`);
-      return words.every((word) => text.includes(word));
-    });
-  }, [list, query, onlyMine, courses]);
+  const matches = useCallback((text: string) => {
+    const searched = plain(text);
+    return plain(query).split(/\s+/).filter(Boolean).every((word) => searched.includes(word));
+  }, [query]);
+
+  const visible = useMemo(() => (list?.items ?? []).filter((item) => (
+    (!onlyMine || courses.includes(item.course)) && matches(`${item.title} ${item.course} ${item.body} ${describe(item.details)}`)
+  )), [list, matches, onlyMine, courses]);
 
   const notices = (
     <>
@@ -191,7 +192,7 @@ export default function AnnouncementsPage() {
     </>
   );
 
-  if (loading && !list) {
+  if (id && loading && !list) {
     return (
       <PublicShell>
         <p role="status">Po hapen njoftimet…</p>
@@ -199,18 +200,18 @@ export default function AnnouncementsPage() {
     );
   }
 
-  if (failed && !list) {
-    return (
-      <PublicShell>
-        <div role="alert" className="rounded-2xl border border-[var(--cc-border)] bg-[var(--cc-surface)] p-5">
-          <h1 className="text-xl font-bold">Njoftimet nuk u hapën</h1>
-          <p className="mt-1">Duket se je pa internet. Kontrollo lidhjen dhe provo përsëri.</p>
-          <button type="button" className="btn-primary mt-4 min-h-[48px] px-5" onClick={() => void load()}>
-            Provo përsëri
-          </button>
-        </div>
-      </PublicShell>
-    );
+  const problem = (title: ReactNode) => (
+    <div role="alert" className="rounded-2xl border border-[var(--cc-border)] bg-[var(--cc-surface)] p-5">
+      {title}
+      <p className="mt-1">Duket se je pa internet. Kontrollo lidhjen dhe provo përsëri.</p>
+      <button type="button" className="btn-primary mt-4 min-h-[48px] px-5" onClick={() => void load()}>
+        Provo përsëri
+      </button>
+    </div>
+  );
+
+  if (id && failed && !list) {
+    return <PublicShell>{problem(<h1 className="text-xl font-bold">Njoftimet nuk u hapën</h1>)}</PublicShell>;
   }
 
   if (id) {
@@ -259,7 +260,10 @@ export default function AnnouncementsPage() {
         </label>
       </div>
 
-      <div className="mt-4 space-y-3">
+      {onlyMine ? null : <UmibNews matches={matches} searching={Boolean(query.trim())} />}
+
+      <h2 className="mt-8 text-xl font-extrabold">Nga lëndët</h2>
+      <div className="mt-3 space-y-3">
         {notices}
 
         {canPost ? (
@@ -268,15 +272,16 @@ export default function AnnouncementsPage() {
           </p>
         ) : null}
 
-        <p className="sr-only" role="status">
-          {visible.length} njoftime
-        </p>
+        {/* The two parts load on their own: when one fails, the other still opens. */}
+        {!list ? (failed ? problem(<h3 className="text-lg font-bold">Njoftimet e lëndëve nuk u hapën</h3>) : <p role="status">Po hapen njoftimet…</p>) : null}
+
+        {list ? <p className="sr-only" role="status">{visible.length} njoftime</p> : null}
 
         {visible.map((item) => (
           <AnnouncementCard key={item.id} item={item} mine={courses.includes(item.course)} onToggleMine={toggleMine} />
         ))}
 
-        {!visible.length ? (
+        {list && !visible.length ? (
           <div className="rounded-2xl border border-[var(--cc-border)] bg-[var(--cc-surface)] p-5">
             {onlyMine && !courses.length ? (
               <p>
