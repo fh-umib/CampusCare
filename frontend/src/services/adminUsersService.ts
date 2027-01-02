@@ -1,5 +1,5 @@
 import { apiClient, type ApiResponse } from "./apiClient";
-import type { UserRole } from "../types/roles";
+import type { AssignedRole, UserRole } from "../types/roles";
 export type MentorStatus = "approved" | "pending" | "rejected";
 export type RegisteredUser = {
   id: string;
@@ -29,6 +29,24 @@ export type UsersResult = {
     admins: number;
     pending_mentors: number;
   };
+};
+export type RoleScope = "faculty" | "program" | "course";
+export type RoleAssignment = {
+  id: string;
+  role: AssignedRole;
+  scope: RoleScope;
+  scopeName: string;
+  startsAt: string;
+  endsAt: string | null;
+  active: boolean;
+  grantedByName: string | null;
+};
+export type NewRole = {
+  role: AssignedRole;
+  scope: RoleScope;
+  scopeId: string;
+  /** A time with a time zone, or null for no end. */
+  endsAt: string | null;
 };
 export const adminUsersService = {
   async list(
@@ -62,5 +80,19 @@ export const adminUsersService = {
         ApiResponse<{ id: string; mentor_status: MentorStatus }>
       >(`/admin/users/${id}/mentor-status`, { status })
     ).data.data;
+  },
+  async roles(id: string, signal?: AbortSignal) {
+    return (
+      await apiClient.get<ApiResponse<RoleAssignment[]>>(
+        `/admin/users/${id}/roles`,
+        { signal },
+      )
+    ).data.data;
+  },
+  async grantRole(id: string, role: NewRole) {
+    await apiClient.post(`/admin/users/${id}/roles`, role);
+  },
+  async revokeRole(id: string, assignmentId: string) {
+    await apiClient.delete(`/admin/users/${id}/roles/${assignmentId}`);
   },
 };

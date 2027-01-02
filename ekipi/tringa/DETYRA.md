@@ -50,6 +50,8 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 - `backend/src/modules/catalog/`
 - `backend/src/modules/privacy/`
 - `frontend/src/pages/PrivacyPage.tsx`
+- `frontend/src/components/adminUsers/`
+- `frontend/src/services/catalogService.ts`
 - `frontend/src/pages/museum/content/fimk.ts`
 - `frontend/src/pages/museum/content/juridik.ts`
 - `frontend/src/pages/museum/content/ekonomik.ts`
