@@ -61,6 +61,9 @@ const CONCEPTS: Concept[] = [
   { phrases: /\b(?:cka|qka|cfare|qfare) (?:duhet|duhen|dyhet) (?:me |te |ta |ti )?(?:i |e )?dor[a-z]*z[a-z]*/g, inText: ['dokument'] },
   // "Ku e gjej deklaratën?" is answered by the line that says where to download it.
   { phrases: /\bku (?:\w+ )?(?:gjej|gjeje|marr|shkarko\w*)\b(?=.*\bdeklarat)/g, inText: ['shkarko'] },
+  // "A ka bursë tash?" and "A osht hap bursa?" ask if the call is open. "Hap pas hapi" does not.
+  { phrases: /\ba (?:ka|kemi)\b(?= (?:\w+ )*(?:ende|tani|tash|tashti|sot|hala|akoma)\b)/g, inText: ['afati i aplikimit'] },
+  { phrases: /\b(?:eshte|osht|asht|u) hap\b(?! pas)/g, inText: ['afati i aplikimit'] },
   { stems: ['perserit'], inText: ['perserit'] },
   { stems: ['mesatar'], exact: ['note', 'noten', 'nota'], inText: ['mesatar'] },
   // Whole words: "kushton" (costs) is not "kusht" (condition).

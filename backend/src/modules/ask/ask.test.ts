@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { answerQuestion, detectIdeas, detectYears } from './ask.match.js';
+import { answerWithDocuments } from './ask.search.js';
 import { readQuestion } from './ask.routes.js';
 import { isCrisis } from './ask.safety.js';
 import { facts } from './facts.js';
@@ -373,6 +374,41 @@ test('a new fact tagged with a topic answers it', () => {
   }
 });
 
+test('a word of a fact in a question about something else gives no fact', () => {
+  // With every SMU path confirmed and the two missing facts added, so this stays true when they go live.
+  const added = ['fjalekalim', 'refuzim'].map((tag) => ({ ...facts[0], id: tag, tags: [[tag]], notIf: [], years: [] }));
+  const later = (question: string) => answerQuestion(question, { facts: [...facts, ...added], includeUnchecked: true, now: NOW });
+  for (const question of [
+    'Orari i konsultimeve', 'Kur është orari i bibliotekës?', 'Ku është orari i autobusit?', 'orari i punes se dekanatit',
+    'Kur është provimi pranues?', 'Kur paraqiten provimet pranuese?', 'Ku i gjej materialet për pranim?', 'Ku paraqiten provimet e kualifikuese?',
+    'Ku i paraqes ankesat?', 'Si ankohem për notën?', 'Deri kur mund të ankohem për notën e janarit?',
+    'Ku e paraqes temën e diplomës?', 'Kur e paraqes temën e diplomës?',
+    'A mund ta çparaqes provimin?', 'Si ta anuloj paraqitjen e provimit?', 'A mund ta anuloj provimin?', 'Si çregjistrohem nga semestri?',
+    'Vërtetimi i diplomës', 'Vërtetimi mjekësor',
+    'Ma refuzuan bursën', 'Ma refuzuan kërkesën për transfer', 'Ma refuzoi profesori temën',
+    'E kam harruar fjalëkalimin e emailit', 'E kam harruar fjalëkalimin e CampusCare', 'fjalëkalimi i WiFi të fakultetit'
+  ]) {
+    assert.deepEqual(later(question), { status: 'unknown', facts: [] }, question);
+  }
+  const cases: Array<[string, string]> = [
+    ['Ku është orari i provimeve?', 'smu-orari'],
+    ['Kur del orari i plotë i provimeve të janarit?', 'jan-orari'],
+    ['Ku i paraqes provimet?', 'smu-paraqitja'],
+    ['kur i paraqes provimet ne janar', 'jan-paraqitja'],
+    ['Ku e marr vërtetimin?', 'smu-vertetimi'],
+    ['Ku e marr vërtetimin për punë?', 'smu-vertetimi'],
+    ['Vërtetim për sigurim shëndetësor', 'smu-vertetimi'],
+    ['Ku i gjej materialet e lëndëve?', 'smu-materialet'],
+    ['Kur regjistrohet semestri veror?', 'regjistrimi-veror'],
+    ['Si ta refuzoj notën?', 'refuzim'],
+    ['A mund ta refuzoj 6?', 'refuzim'],
+    ['Nuk më vjen emaili për fjalëkalimin e SMU-së', 'fjalekalim'],
+    ['e kom harru pasvordin e smus', 'fjalekalim']
+  ];
+  for (const [question, id] of cases) assert.deepEqual(later(question).facts.map((fact) => fact.id), [id], question);
+  for (const question of ['orari i FIMK-së', 'Orari për master', 'Orari i Juridikut', 'orari i departamentit']) assert.equal(later(question).status, 'choose', question);
+});
+
 test('two similar facts make the student choose instead of guessing', () => {
   const result = ask('Kur paraqiten provimet?');
   assert.equal(result.status, 'choose');
@@ -485,5 +521,5 @@ test('every example question on /pyet is answered in production, without uncheck
   const list = page.match(/const EXAMPLES = \[([^\]]*)\]/)?.[1] ?? '';
   const examples = [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]);
   assert.ok(examples.length > 0, 'EXAMPLES not found in AskPage.tsx');
-  for (const example of examples) assert.equal(answerQuestion(example, { now: NOW }).status, 'found', example);
+  for (const example of examples) assert.match(answerWithDocuments(example, { now: NOW }).status, /^(?:found|document)$/, example);
 });

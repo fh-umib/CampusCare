@@ -93,8 +93,40 @@ const TOPICS: Record<string, Signals> = {
   pyetjet: { stems: ['cilat pyetje', 'cfare pyetje'], exact: ['pyetjet'] },
   kalim: { stems: ['a do ta kaloj', 'a do te kaloj', 'a e kaloj', 'a kam me kalu', 'a kam me e kalu'] },
   kaluar: { stems: ['e kaluar', 'i kaluar', 'provimeve te kaluar', 'vitit te kaluar'] },
-  krahasim: { stems: ['cili profesor', 'cilet profesor', 'nota me te larta', 'nota te larta'] }
+  krahasim: { stems: ['cili profesor', 'cilet profesor', 'nota me te larta', 'nota te larta'] },
+  // The entrance exam and a complaint are not the usual exam session.
+  pranim: { stems: ['pranues', 'pranim', 'kualifikues'] },
+  ankese: { stems: ['ankes', 'ankoh', 'ankim'], exact: ['anku', 'ankue'] }
 };
+
+/** Words that say a question is about exams or one of their sessions. */
+const EXAM_WORDS = ['provim', 'afat', 'janar', 'shkurt', 'prill', 'qershor', 'shtator', 'tetor'];
+
+/** "Orari i FIMK-së" still means the exam schedule. Anything else without exams, e.g. "orari i bibliotekës", is another one. */
+const SCHEDULE_OWNERS = ['fimk', 'umib', 'fakultet', 'departament', 'drejtim', 'juridik', 'ekonomi', 'edukim', 'gjeoshkenc', 'teknologji', 'master', 'bachelor', 'student', 'vit', 'ri'];
+/** Taking a registration back. Exact beginnings, because "çparaqes" is one letter away from "paraqes". */
+const TAKE_BACK = /\b(?:anul|cparaq|cregjistr)/;
+/** Passwords that are not the one for SMU. */
+const OTHER_PASSWORD = /\b(?:e ?mail|gmail|wi ?fi|internet|eduroam|campuscare|moodle|teams|office)/;
+/** Certificates that are not the one for the student status. "Vërtetim për punë" is: it says what the student needs it for. */
+const OTHER_CERTIFICATE = /\b(?:vertetim|certifikat)\w* (?:i |e |te |se )?(?:diplom|mjekesor|shendetesor|punes|gjuh)/;
+
+/**
+ * The question has the word of a fact, but is about something else: "Ku i paraqes ankesat?" is not about
+ * registering for exams. No fact has this topic, so the answer is "Nuk e di".
+ */
+function asksForSomethingElse(text: string, ideas: Set<string>) {
+  const words = text.split(' ');
+  const aboutExams = words.some((word) => EXAM_WORDS.some((stem) => wordMatches(word, stem)));
+  const schedule = text.match(/\borar\w* (?:i|e|te|per|se) (\w+)/)?.[1];
+  if (schedule && !aboutExams && !SCHEDULE_OWNERS.some((stem) => wordMatches(schedule, stem))) return true;
+  // "Kur e paraqes temën?" names something. "Kur paraqiten?" does not.
+  if (ideas.has('paraqit') && !aboutExams && /\bparaq\w+ (?:\w+ )?(?:tem|punim|diplom|dokument|kerkes)/.test(text)) return true;
+  if (ideas.has('vertetim') && OTHER_CERTIFICATE.test(text)) return true;
+  // "Refuzimi" alone and "A mund ta refuzoj 6?" are about a grade too.
+  if (/\brefuz/.test(text) && !ideas.has('notat') && words.length > 1 && !/\b(?:[6-9]|10)\b/.test(text)) return true;
+  return TAKE_BACK.test(text) || (/\b(?:fjalekalim|pas+[vw]ord)/.test(text) && OTHER_PASSWORD.test(text) && !/\bsmu/.test(text));
+}
 
 /** Topics that count only together with "bursa". Where to apply is not one of them. */
 const SCHOLARSHIP_TOPICS: Record<string, Signals> = {
@@ -247,6 +279,7 @@ export function detectTopics(question: string, ideas = detectIdeas(question)) {
   for (const [topic, signals] of Object.entries(TOPICS)) {
     if (signalled(text, words, signals)) topics.add(topic);
   }
+  if (asksForSomethingElse(text, ideas)) topics.add('tjeter');
   // "Qysh me kalu provimin e janarit?" is about passing. "Nëse nuk e kaloj, kur është afati?" asks for a date,
   // and "Nuk e kalova, ku i paraqes provimet?" for a place.
   const saysPass = ['kaloj', 'kalu', 'kalova', 'kaloi', 'kaluan'].some((word) => words.includes(word));

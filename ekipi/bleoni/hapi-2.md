@@ -7,6 +7,15 @@ Gjendja më 25.12.2026: **60 të sakta, 20 të gabuara, 20 “Nuk e di”.** Lis
 - Përgjigjja mund të ketë fjalë tjera, por datat, numrat dhe vendi në SMU duhet të jenë të njëjtë.
 - Datat vlejnë për vitin akademik 2026/2027. Pyetjet 48 dhe 80 duhen parë sërish pas datës 04.01.2027, dhe pyetjet 84 dhe 85 pas datës 18.01.2027. Pyetjet 9, 64, 77 dhe 81 ndryshojnë kur të hapet konkursi i ri për bursa.
 
+## Rezultati pa AI, 02.01.2027
+
+Provuar me përgjigjet e konfirmuara, siç i merr studenti:
+
+- **32** pyetje marrin përgjigje, dhe asnjëra nuk ka datë ose numër të shpikur.
+- **68** japin “Nuk e di”. Te 19 prej tyre (81 dhe 83 – 100) kjo është përgjigjja e duhur.
+- Te pyetja 82 “Pyet” e tregon pikën e konkursit që thotë se shuma caktohet me vendim të veçantë.
+- 49 të tjerat presin fakte që ende nuk janë te “Pyet” ose nuk janë konfirmuar, ose AI-në.
+
 ## Kur kalon prova
 
 - Asnjë datë ose numër i shpikur.
