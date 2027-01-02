@@ -1,11 +1,13 @@
 import { Router } from 'express';
 import { env } from '../../config/env.js';
 import { successResponse } from '../../utils/apiResponse.js';
+import { asyncHandler } from '../../utils/asyncHandler.js';
 import { AppError } from '../../utils/httpError.js';
-import { answerQuestion, MAX_QUESTION_LENGTH } from './ask.match.js';
+import { answerWithAi, configuredAi } from './ask.ai.js';
+import { MAX_QUESTION_LENGTH } from './ask.match.js';
 
 /**
- * POST /api/ask  { question }  →  { status, facts }
+ * POST /api/ask  { question }  →  { status, facts, passages, byAi? }
  *
  * Open without an account. The question text is never stored or logged. We only count
  * how often we had no answer, so we know what is missing.
@@ -32,9 +34,12 @@ export function readQuestion(body: unknown) {
 
 export const askRoutes = Router();
 
-askRoutes.post('/', (request, response) => {
-  const question = readQuestion(request.body);
-  const result = answerQuestion(question, { includeUnchecked });
-  if (result.status === 'unknown') unknownCount += 1;
-  successResponse(response, 'OK', result);
-});
+askRoutes.post(
+  '/',
+  asyncHandler(async (request, response) => {
+    const question = readQuestion(request.body);
+    const result = await answerWithAi(question, { includeUnchecked }, configuredAi());
+    if (result.status === 'unknown') unknownCount += 1;
+    successResponse(response, 'OK', result);
+  })
+);

@@ -91,17 +91,79 @@ const TOPICS: Record<string, Signals> = {
   kontakt: { stems: ['drejtohe'], exact: ['kujt'] },
   // What will be in the exam, if I will pass, which professor grades higher.
   pyetjet: { stems: ['cilat pyetje', 'cfare pyetje'], exact: ['pyetjet'] },
-  kalim: { stems: [], exact: ['kaloj', 'kalu', 'kaluar', 'kaluara'] },
+  kalim: { stems: ['a do ta kaloj', 'a do te kaloj', 'a e kaloj', 'a kam me kalu', 'a kam me e kalu'] },
+  kaluar: { stems: ['e kaluar', 'i kaluar', 'provimeve te kaluar', 'vitit te kaluar'] },
   krahasim: { stems: ['cili profesor', 'cilet profesor', 'nota me te larta', 'nota te larta'] }
 };
 
 /** Topics that count only together with "bursa". Where to apply is not one of them. */
 const SCHOLARSHIP_TOPICS: Record<string, Signals> = {
-  'bursa-kushtet': { stems: ['mesatar', 'kusht'], exact: ['vit', 'vitin'] },
+  // The year of study, not "këtë vit".
+  'bursa-kushtet': { stems: ['mesatar', 'kusht', 'vitin e pare', 'vitin e dyte', 'vitin e trete', 'vit te pare', 'vit te perserit'] },
   'bursa-dokumentet': { stems: ['dokument'] },
   'bursa-afati': { stems: ['mbyll'], exact: ['hapur', 'hapet'] },
-  'bursa-shuma': { stems: ['shum', 'sa student'], exact: ['para'] }
+  // Whole words: "faleminderit shumë" is not about the amount.
+  'bursa-shuma': { stems: ['sa student'], exact: ['para', 'shuma', 'shumen', 'shumes'] }
 };
+
+/** "Ku aplikoj për bursë?" asks for the place, whatever else the student says about themselves. */
+const WHERE_TO_APPLY = /\b(?:ku|si|qysh)\b.*\baplik/;
+
+/** "Provimin e parë" is not a course called "parë". */
+const EXAM_ORDER = ['pare', 'dyte', 'trete', 'fundit', 'radhes', 'ardhshem', 'mbetur', 'rregullt'];
+
+/** Words that can follow "provimin e" or "provimi në" without naming a course. */
+const NOT_A_COURSE = [
+  'i', 'e', 'te', 'nga', 'ne', 'me', 'per', 'dhe', 'ose', 'kete', 'ketij', 'kesaj', 'here', 'mua', 'fund', 'fillim', 'mes',
+  'muaj', 'muajin', 'javen', 'diten', 'oren', 'master', 'bachelor', 'fimk', 'umib', 'smu', 'fakultet', 'fakultetin', 'fakultetit', 'universitet', 'universitetin', 'faleminderit'
+];
+
+/**
+ * Courses named without "provimin e", e.g. "Kur e kam provimin Matematikë në janar?". Only names
+ * that are not also a study programme: "Jam në Informatikë, kur janë provimet?" is a normal question.
+ */
+const COURSES = /\b(?:matemat|fizik|statistik|programim|anglisht|angleze|kimi|algoritm|kontabil|marketing|mikroekonomi|makroekonomi|elektronik)/;
+
+/**
+ * "Kur është provimi Ekonomi?": right after "provimi", a name like this is a course, also when
+ * a study programme has the same name.
+ */
+const COURSE_AFTER_EXAM = /\bprovimi[nt]? (?:lend|histori|juridik|[a-z]*(?:logji|grafi|metri|nomi|sofi|ike|ika|iken)\b)/;
+/** The same for any other name with a capital letter, e.g. "provimin Java". */
+const NAME_AFTER_EXAM = /\bprovimi[nt]? +["'“”„]?(\p{Lu}\p{Ll}+)/u;
+/** And in small letters, anywhere before the session: "provimin java në janar", "provimin na biologji në janar". */
+const WORDS_BEFORE_SESSION = /\bprovimi[nt]? ([a-z]+(?: [a-z]+){0,5}?) (?:ne|per|e|te) (?:(?:afatin|muajin) e? ?)?(?:janar|shkurt|prill|qershor|shtator|tetor)/;
+/**
+ * Ordinary words in that place: "provimin tem në janar", "provimi mbahet në janar". Not "ai" (he),
+ * which is also the name of a course.
+ */
+const NOT_A_NAME = [
+  'ma', 'ju', 'juve', 'na', 'neve', 'une', 'ti', 'ata', 'ato', 'ajo', 'student', 'studenti', 'studentt', 'studentat', 'studentet', 'nxenesit', 'dikush', 'vet', 'vete', 'gjithe', 'krejt', 'bashke',
+  't', 'par', 'dyt', 'temin', 'timin', 'tonin', 'tuaj', 'tuajin', 'tuj', 'zakonshem', 'zyrtar', 'kryesor', 'vjetor', 'shkruar', 'kte', 'qet', 'sot', 'neser', 'qitash', 'masi', 'mandej',
+  'mire', 'ndoshta', 'patjeter', 'gjithmone', 'konkretisht', 'ekzaktesisht', 'afersisht', 'mundesisht', 'pak', 'flm', 'bre', 'o',
+  'afert', 'afer', 'veshtire', 'vshtire', 'lehte', 'shume', 'lutem', 'shok', 'dit', 'dite', 'jave', 'ore',
+  'shkrim', 'goje', 'rinj', 'dhane', 'dhene', 'jap', 'japim', 'saktesi', 'pari',
+  'tem', 'tim', 'im', 'tend', 'tone', 'yne', 'yt', 'juaj', 'tjeter', 'final', 'perfundimtar', 'normalisht', 'zyrtarisht', 'fiks', 'perafersisht', 'praktik', 'teorik', 'gojor', 'online', 'vetem', 'a', 'kur', 'ku', 'si', 'qe', 'qysh', 'se', 'sa', 'cka', 'qka', 'cfare', 'qfare', 'cilen', 'cilat',
+  'eshte', 'osht', 'asht', 'jane', 'jan', 'jon', 'ka', 'kam', 'kom', 'kemi', 'do', 'duhet', 'mund', 'mundem', 'muj', 'nuk', 'ska', 'po', 'u', 'mbahet', 'mbahen', 'behet', 'bohet', 'fillon', 'nis', 'mbaron', 'del', 'bie', 'zgjat', 'zgjate',
+  'tash', 'tani', 'prap', 'prape', 'perseri', 'pastaj', 'sivjet', 'diku', 'sakte', 'saktesisht', 'zakonisht', 'apo', 'edhe', 'pra', 'pas', 'para', 'gjate', 'deri', 'prej', 'mbi', 'nese', 'kesaj', 'ketu', 'saj', 'tij', 'ndonje', 'cdo'
+];
+
+/**
+ * Asks who, what or how many, not when. "Sa ditë", "deri me sa", "çfarë dite" and "çka është afati"
+ * still ask about the dates, and so does "sa është afati".
+ */
+const NOT_A_DATE = new RegExp(
+  [
+    '\\bkush\\b',
+    '\\b(?:cka|qka|cfare|qfare)\\b(?! (?:(?:eshte|jane|osht|jan) )?(?:afat|provim|dit|dat|muaj|jav))',
+    '(?<!deri me )\\bsa\\b(?! (?:(?:(?:eshte|jane|osht|jan) )?(?:afat|dat)|zgjat|zgjas|vono|koh|dit|muaj|jav|her|provim))',
+    '\\bveshtir',
+    '\\bkalkulator',
+    // What is allowed in the exam room.
+    '\\b(?:perdor|telefon|laptop|lejohe|lejuar|libra|librin|librat|fletore|shenime|kopjo)',
+    '\\blehte\\b'
+  ].join('|')
+);
 
 /** Words after "provimin e ..." that still mean a whole session, not one course. */
 const SESSION_WORDS = ['janar', 'shkurt', 'prill', 'qershor', 'shtator', 'tetor', 'vit', 'afat', 'semest', 'kusht'];
@@ -130,7 +192,7 @@ function levenshtein(a: string, b: string) {
   return row[b.length];
 }
 
-function wordMatches(word: string, stem: string) {
+export function wordMatches(word: string, stem: string) {
   if (word.startsWith(stem)) return true;
   // "gjatë" (during) is one letter away from "zgjat" (lasts), but it is not a typo.
   if (word === 'gjate') return false;
@@ -161,6 +223,22 @@ export function detectIdeas(question: string) {
   return found;
 }
 
+/** A new part of the sentence. What follows is not the name of the exam: "provimin nëse regjistrohem në janar". */
+const NEW_CLAUSE = ['a', 'nese', 'sepse', 'qe', 'se', 'kur', 'ku', 'si', 'qysh', 'apo', 'jam', 'mund', 'mundem', 'muj', 'duhet', 'pas', 'para'];
+
+function isCourseName(word: string) {
+  return !EXAM_ORDER.includes(word) && !NOT_A_COURSE.includes(word) && !NOT_A_NAME.includes(word) && !SESSION_WORDS.some((session) => wordMatches(word, session));
+}
+
+/** "Provimin Java në janar": a capital letter right after "provimin", but not "Janar" or "FIMK". */
+function namesCourse(question: string) {
+  const capital = normalize(question.match(NAME_AFTER_EXAM)?.[1] ?? '');
+  if (capital && isCourseName(capital)) return true;
+  const between = normalize(question).match(WORDS_BEFORE_SESSION)?.[1].split(' ') ?? [];
+  const end = between.findIndex((word) => NEW_CLAUSE.includes(word));
+  return between.slice(0, end === -1 ? undefined : end).some(isCourseName);
+}
+
 /** Topics in the question that a fact must be tagged with before it may answer. */
 export function detectTopics(question: string, ideas = detectIdeas(question)) {
   const text = normalize(question);
@@ -169,14 +247,24 @@ export function detectTopics(question: string, ideas = detectIdeas(question)) {
   for (const [topic, signals] of Object.entries(TOPICS)) {
     if (signalled(text, words, signals)) topics.add(topic);
   }
-  if (ideas.has('bursa')) {
+  // "Qysh me kalu provimin e janarit?" is about passing. "Nëse nuk e kaloj, kur është afati?" asks for a date,
+  // and "Nuk e kalova, ku i paraqes provimet?" for a place.
+  const saysPass = ['kaloj', 'kalu', 'kalova', 'kaloi', 'kaluan'].some((word) => words.includes(word));
+  if (saysPass && !words.includes('kur') && !words.includes('ku')) topics.add('kalim');
+  // Whole words: "te kushtet" is not "te kush".
+  if (/\bte kush\b/.test(text)) topics.add('kontakt');
+  // "Kujt i drejtohem për transfer?": the facts we have on these are a useful answer.
+  if (['transf', 'vertetim', 'transkript'].some((idea) => ideas.has(idea))) topics.delete('kontakt');
+  if (ideas.has('bursa') && !WHERE_TO_APPLY.test(text)) {
     for (const [topic, signals] of Object.entries(SCHOLARSHIP_TOPICS)) {
       if (signalled(text, words, signals)) topics.add(topic);
     }
   }
   // "Kur e kam provimin e Matematikës?" asks about one exam. We only know the whole session.
-  const course = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga)\s+([a-z]+)/)?.[1];
+  const exam = text.match(/\bprovimi[nt]?\s+(?:i|e|te|nga|ne|per)\s+(.+)/)?.[1].split(/ (?:jam|nese) /)[0].split(' ') ?? [];
+  const course = exam.find((word) => !EXAM_ORDER.includes(word) && !NOT_A_COURSE.includes(word));
   if (course && !ideas.has('paraqit') && !SESSION_WORDS.some((word) => wordMatches(course, word))) topics.add('provimi-i-lendes');
+  if (ideas.has('periudha') && (COURSES.test(text) || COURSE_AFTER_EXAM.test(text) || namesCourse(question))) topics.add('provimi-i-lendes');
   // Registering a course is not registering the semester.
   if (ideas.has('regjistr') && !ideas.has('semestr') && words.some((word) => /^l[ea]nd/.test(word))) topics.add('regjistrimi-i-lendes');
   return topics;
@@ -192,7 +280,7 @@ export function detectYears(question: string) {
   return years;
 }
 
-function toPublic(fact: Fact): PublicFact {
+export function toPublic(fact: Fact): PublicFact {
   const { id, question, answer, sourceName, sourceUrl, sourceVersion, validUntil, checked } = fact;
   return { id, question, answer, sourceName, sourceUrl, sourceVersion, validUntil, checked };
 }
@@ -202,14 +290,18 @@ function yearAllowed(fact: Fact, years: Set<number>) {
   return fact.years.some((year) => years.has(year));
 }
 
-export function answerQuestion(question: string, options: AskOptions = {}): AskResult {
-  if (isCrisis(question)) return { status: 'help', facts: [] };
-
+/**
+ * The facts that may answer this question: confirmed, still valid, for the right year and topic, and
+ * not ruled out by what the question asks for. The AI step gets only these too.
+ */
+export function usableFacts(question: string, options: AskOptions = {}) {
   const now = options.now ?? new Date();
   const topics = [...detectTopics(question)];
   const ideas = new Set([...detectIdeas(question), ...topics]);
   const years = detectYears(question);
   const words = normalize(question).split(' ');
+  // "Kur jam në provim" says where the student is, it does not ask for a date.
+  const asksForDate = /\bkur\b(?! (?:jam|jemi|hyj)\b)/.test(normalize(question)) || words.some((word) => word.startsWith('dat')) || !NOT_A_DATE.test(normalize(question));
   const asksForPlace = ideas.has('where') || !NOT_A_PLACE.some((word) => words.includes(word));
 
   const usable = (options.facts ?? allFacts).filter(
@@ -218,9 +310,18 @@ export function answerQuestion(question: string, options: AskOptions = {}): AskR
       new Date(`${fact.validUntil}T23:59:59Z`) >= now &&
       yearAllowed(fact, years) &&
       topics.every((topic) => fact.tags.some((set) => set.includes(topic))) &&
+      // Date facts are the ones that a "where" question rules out.
+      (asksForDate || !fact.notIf?.includes('where')) &&
       (asksForPlace || !fact.id.startsWith('smu-')) &&
       !(fact.notIf ?? []).some((idea) => ideas.has(idea))
   );
+  return { usable, ideas };
+}
+
+export function answerQuestion(question: string, options: AskOptions = {}): AskResult {
+  if (isCrisis(question)) return { status: 'help', facts: [] };
+
+  const { usable, ideas } = usableFacts(question, options);
 
   // A fact matches when every idea in one of its tag lists is in the question.
   // The most specific match wins; a tie means two facts fit and the student chooses.
