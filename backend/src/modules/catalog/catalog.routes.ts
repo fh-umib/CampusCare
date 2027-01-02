@@ -15,3 +15,8 @@ catalogRoutes.get('/semesters', asyncHandler(async (_req, res) => successRespons
 catalogRoutes.get('/offerings', asyncHandler(async (req, res) => successResponse(res, 'Course offerings retrieved', await catalogService.offerings(req.query))));
 catalogRoutes.get('/me', asyncHandler(async (req, res) => successResponse(res, 'Your program and courses retrieved', await catalogService.mine(req.currentUser))));
 catalogRoutes.get('/me/roles', asyncHandler(async (req, res) => successResponse(res, 'Your roles retrieved', await roleAssignmentsService.mine(req.currentUser))));
+
+// Who is really in a course. The service checks that the person is its representative.
+catalogRoutes.get('/offerings/:id/enrolments', asyncHandler(async (req, res) => successResponse(res, 'Students of the course retrieved', await catalogService.enrolments(req.params.id, req.currentUser))));
+catalogRoutes.put('/offerings/:id/enrolments/:studentId/confirmation', asyncHandler(async (req, res) => successResponse(res, 'Student confirmed', await catalogService.confirm(req.params.id, req.params.studentId, req.currentUser))));
+catalogRoutes.delete('/offerings/:id/enrolments/:studentId/confirmation', asyncHandler(async (req, res) => successResponse(res, 'Confirmation taken back', await catalogService.unconfirm(req.params.id, req.params.studentId, req.currentUser))));

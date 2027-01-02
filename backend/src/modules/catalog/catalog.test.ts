@@ -4,6 +4,8 @@ import test from 'node:test';
 import express from 'express';
 import { errorHandler } from '../../middleware/errorHandler.js';
 import type { PublicUser } from '../../types/user.js';
+import { roleAssignmentsService } from '../adminUsers/roleAssignments.service.js';
+import { auditService } from '../security/audit.service.js';
 import { catalogRepository, type Program } from './catalog.repository.js';
 import { catalogRoutes } from './catalog.routes.js';
 import { addSampleCourses, assertLocalDatabase, sampleCourses, sampleSemesters } from './catalog.sample.js';
@@ -27,7 +29,7 @@ test('every address needs a login', async () => {
   await once(server, 'listening');
   try {
     const { port } = server.address() as { port: number };
-    for (const path of ['faculties', 'programs', `programs/${ID}/courses`, 'semesters', 'offerings', 'me']) {
+    for (const path of ['faculties', 'programs', `programs/${ID}/courses`, 'semesters', 'offerings', `offerings/${ID}/enrolments`, 'me']) {
       const response = await fetch(`http://127.0.0.1:${port}/catalog/${path}`);
       assert.equal(response.status, 401, path);
     }
@@ -84,6 +86,49 @@ test('"mine" reads only the signed-in user, also before the student has chosen a
     assert.deepEqual(await catalogService.mine(student), { program, studyYear: 2, offerings: [] });
   } finally {
     restore();
+  }
+});
+
+test('only the representative of the course, or Admin, sees and confirms its students', async () => {
+  const other = '10000000-0000-4000-8000-000000000302';
+  const asked: unknown[] = [], written: unknown[] = [], audited: string[] = [];
+  const services = { role: roleAssignmentsService.hasRoleForOffering, record: auditService.record };
+  let representative = false, changed = true, enrolled = true;
+  roleAssignmentsService.hasRoleForOffering = async (...args) => { asked.push(args); return representative; };
+  auditService.record = async (input) => { audited.push(`${input.action} ${input.entityId}`); return true; };
+  const restore = patch({
+    enrolments: async () => [{ studentId: other, fullName: 'Test', confirmedAt: null }],
+    isEnrolled: async () => enrolled,
+    setConfirmed: async (...args) => { written.push(args); return changed; }
+  });
+  try {
+    await assert.rejects(catalogService.enrolments(ID, student), { statusCode: 403 });
+    await assert.rejects(catalogService.confirm(ID, other, student), { statusCode: 403 });
+    await assert.rejects(catalogService.unconfirm(ID, other, student), { statusCode: 403 });
+    await assert.rejects(catalogService.enrolments(ID, undefined));
+    await assert.rejects(catalogService.confirm('x', other, student), /valid UUID/);
+    assert.deepEqual(written, []);
+    assert.deepEqual(asked[0], [student.id, 'perfaqesues', ID]);
+
+    representative = true;
+    assert.equal((await catalogService.enrolments(ID, student)).length, 1);
+    assert.deepEqual(await catalogService.confirm(ID, other, student), { confirmed: true });
+    assert.deepEqual(await catalogService.unconfirm(ID, other, student), { confirmed: false });
+    assert.deepEqual(written, [[ID, other, student.id], [ID, other, null]]);
+
+    // Confirming twice is fine and is not written again. A student who did not choose the course is 404.
+    changed = false;
+    assert.deepEqual(await catalogService.confirm(ID, other, student), { confirmed: true });
+    enrolled = false;
+    await assert.rejects(catalogService.confirm(ID, other, student), { statusCode: 404 });
+    assert.deepEqual(audited, [`enrolment_confirmed ${other}`, `enrolment_unconfirmed ${other}`]);
+
+    representative = false;
+    assert.equal((await catalogService.enrolments(ID, { ...student, role: 'admin' })).length, 1);
+  } finally {
+    restore();
+    roleAssignmentsService.hasRoleForOffering = services.role;
+    auditService.record = services.record;
   }
 });
 
