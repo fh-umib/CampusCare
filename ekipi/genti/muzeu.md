@@ -1,6 +1,6 @@
 # Modeli i përbashkët i muzeut
 
-**Qëllimi:** një sallë, një kod. Arianiti e mbush me tekst, pa e prekur kodin.
+**Qëllimi:** një sallë, një kod. Tringa dhe Artiola e mbushin me tekst, pa e prekur kodin.
 
 ## Si është sot
 
@@ -11,7 +11,7 @@
 ## Si do të jetë
 
 - Adresa `/muzeu/:fakulteti`, me të njëjtat emra si te lista: `fimk`, `ekonomik`, `juridik`, `gjeoshkenca`, `ushqimore`, `edukim`.
-- Një skedar përmbajtjeje për çdo fakultet te `frontend/src/pages/museum/content/`. Ata i shkruan Arianiti.
+- Një skedar përmbajtjeje për çdo fakultet te `frontend/src/pages/museum/content/`. Ata i shkruajnë Tringa (FIMK, Juridik, Ekonomik) dhe Artiola (Gjeoshkenca, Teknologji Ushqimore, Edukim).
 - Salla hapet vetëm kur ka përmbajtje të kontrolluar. Deri atëherë mbetet "së shpejti".
 - Çdo sallë e ka idenë e vet, por njësoj janë rendi, burimet dhe butoni "Hiqe këtë".
 
@@ -28,14 +28,14 @@
 
 ## Me kë merrem vesh
 
-- **Arianiti:** `museumContent.ts` është i tij, por forma e të dhënave varet nga modeli. E ndajmë bashkë para se të nisë kodi.
+- **Tringa:** `museumContent.ts` është te skedarët e Tringës, por forma e të dhënave varet nga modeli. E ndajmë bashkë para se të nisë kodi.
 - **Anila I.:** kontrolli i dytë i çdo fakti.
 - **Kujdes te Edukimi:** sipas konkurseve që i pamë nuk ka pranuar studentë të rinj. Pyetet fakulteti para se të shkruhet salla.
 
 ## Hapat kur të nisim
 
 - [ ] Mbyllet #83, sepse aty është lista e fakulteteve
-- [ ] Vendoset forma e skedarit të përmbajtjes me Arianitin
+- [ ] Vendoset forma e skedarit të përmbajtjes me Tringën dhe Artiolën
 - [ ] FIMK-ja kalon te modeli i ri, pa ndryshuar pamja
 - [ ] Hapet salla e dytë, si provë që modeli punon
-- [ ] I tregohet Arianitit dhe Grezës kur hyn në `main`
+- [ ] U tregohet Tringës, Artiolës dhe Grezës kur hyn në `main`
