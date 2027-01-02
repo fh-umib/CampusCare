@@ -164,7 +164,8 @@ export const sq = {
       cards: [
         { to: '/njoftimet', icon: 'announcement', title: 'Njoftimet', text: 'Ndryshimet e orarit, afatet dhe njoftimet e lëndëve, me burim dhe datë.', action: 'Hape Njoftimet' },
         { to: '/pyet', icon: 'question', title: 'Pyet CampusCare', text: 'Pyet për afatet e provimeve dhe regjistrimit. Përgjigja vjen nga kalendari zyrtar, me burim.', action: 'Bëj një pyetje' },
-        { to: '/muzeu', icon: 'museum', title: 'Muzeu i FIMK-së', text: 'Fluturo mbi kampusin në 3D dhe hyr në muzeun me arritjet e studentëve.', action: 'Hyr në muze' }
+        { to: '/muzeu', icon: 'museum', title: 'Muzeu i FIMK-së', text: 'Fluturo mbi kampusin në 3D dhe hyr në muzeun me arritjet e studentëve.', action: 'Hyr në muze' },
+        { to: '/udhezuesi-viti-pare', icon: 'student', title: 'Udhëzuesi për studentët', text: 'Gjej informatat kryesore që të duhen për të filluar vitin e parë në universitet.', action: 'Hape udhëzuesin' }
       ]
     },
     modules: {

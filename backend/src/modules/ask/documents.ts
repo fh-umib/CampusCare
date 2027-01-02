@@ -46,11 +46,11 @@ export const documents: UmibDocument[] = [
     sourceName: 'Rregullorja për ndarjen e bursave, UMIB',
     sourceUrl: 'https://umib.net/wp-content/uploads/2021/11/Rregollore-per-Ndarjen-e-Bursave-dhe-Shperblimeve-tjera-per-Studente.pdf',
     // sha256 c11596a3ed0be9341a7761186b7b888b57bc5d88ba2a77c1dac209951fbf8a22
-    sourceVersion: 'miratuar më 23.11.2021, lexuar më 26.12.2026',
+    sourceVersion: 'miratuar më 23.11.2021, lexuar më 26.12.2026, kontrolluar për herë të dytë më 01.01.2027',
     publishedOn: '2021-11-23',
     subject: ['burs'],
     validUntil: '2027-09-30',
-    checked: false,
+    checked: true,
     sections: [
       {
         id: 'neni-1',
@@ -187,12 +187,12 @@ export const documents: UmibDocument[] = [
     sourceName: 'Konkursi për bursa universitare, UMIB',
     sourceUrl: 'https://umib.net/wp-content/uploads/2026/11/Konkurs-per-ndarjen-e-bursave-universitare-per-studentet-e-studimeve-bachelor-dhe-master-te-UIBM.pdf',
     // sha256 92cf6c606197d9d9c10a219c5ba54a65726e1561c7c795de86d7011972081eb1
-    sourceVersion: 'konkursi i 17.11.2026, lexuar më 26.12.2026',
+    sourceVersion: 'konkursi i 17.11.2026, lexuar më 26.12.2026, kontrolluar për herë të dytë më 01.01.2027',
     publishedOn: '2026-11-17',
     subject: ['burs'],
     note: 'Afati i këtij konkursi u mbyll më 25.11.2026.',
     validUntil: '2027-09-30',
-    checked: false,
+    checked: true,
     // The parts of the call have no titles of their own. The titles here are ours.
     sections: [
       {

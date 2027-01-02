@@ -280,7 +280,7 @@ export function detectYears(question: string) {
   return years;
 }
 
-function toPublic(fact: Fact): PublicFact {
+export function toPublic(fact: Fact): PublicFact {
   const { id, question, answer, sourceName, sourceUrl, sourceVersion, validUntil, checked } = fact;
   return { id, question, answer, sourceName, sourceUrl, sourceVersion, validUntil, checked };
 }
@@ -290,9 +290,11 @@ function yearAllowed(fact: Fact, years: Set<number>) {
   return fact.years.some((year) => years.has(year));
 }
 
-export function answerQuestion(question: string, options: AskOptions = {}): AskResult {
-  if (isCrisis(question)) return { status: 'help', facts: [] };
-
+/**
+ * The facts that may answer this question: confirmed, still valid, for the right year and topic, and
+ * not ruled out by what the question asks for. The AI step gets only these too.
+ */
+export function usableFacts(question: string, options: AskOptions = {}) {
   const now = options.now ?? new Date();
   const topics = [...detectTopics(question)];
   const ideas = new Set([...detectIdeas(question), ...topics]);
@@ -313,6 +315,13 @@ export function answerQuestion(question: string, options: AskOptions = {}): AskR
       (asksForPlace || !fact.id.startsWith('smu-')) &&
       !(fact.notIf ?? []).some((idea) => ideas.has(idea))
   );
+  return { usable, ideas };
+}
+
+export function answerQuestion(question: string, options: AskOptions = {}): AskResult {
+  if (isCrisis(question)) return { status: 'help', facts: [] };
+
+  const { usable, ideas } = usableFacts(question, options);
 
   // A fact matches when every idea in one of its tag lists is in the question.
   // The most specific match wins; a tie means two facts fit and the student chooses.
