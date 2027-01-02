@@ -11,7 +11,7 @@ export type AskFact = {
   checked: boolean;
 };
 
-/** Part of a public UMIB document. `matches` are the points that fit the question. */
+/** Part of a public UMIB document. `matches` are the points that fit the question, none when the AI picked the part. */
 export type AskPassage = {
   id: string;
   label: string;
@@ -26,4 +26,5 @@ export type AskPassage = {
   notes: string[];
 };
 
-export type AskResult = { status: AskStatus; facts: AskFact[]; passages: AskPassage[] };
+/** `byAi`: the search had no answer, and the AI picked this one from our confirmed texts. */
+export type AskResult = { status: AskStatus; facts: AskFact[]; passages: AskPassage[]; byAi?: true };

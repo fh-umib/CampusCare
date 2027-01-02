@@ -7,10 +7,11 @@ import type { AskFact, AskPassage, AskResult } from '../types/ask';
 
 /**
  * "Pyet CampusCare" (A4). The answer always comes from a checked fact, with its source.
- * When we do not know, we say so and point to a person.
+ * When we do not know, we say so and point to a person. The AI, when it is on, only picks one of
+ * these texts. It never writes one, and the page says that it was used.
  */
 
-const EXAMPLES = ['Kur paraqiten provimet e janarit?', 'Kur fillon semestri veror?', 'Kur del orari i provimeve të janarit?'];
+const EXAMPLES = ['Kur paraqiten provimet e janarit?', 'Kur fillon semestri veror?', 'Ku aplikoj për bursë?', 'Sa mesatare më duhet për bursë?'];
 
 function formatDate(value: string) {
   const [year, month, day] = value.split('-');
@@ -21,6 +22,14 @@ function UncheckedNote() {
   return (
     <p className="mt-3 inline-block rounded-lg border border-[var(--cc-warning-border,#e6c46b)] bg-[var(--cc-warning-bg,#fff7e0)] px-2 py-1 text-xs font-bold text-[var(--cc-warning-text,#7a5600)]">
       Ende pa kontrollin e dytë. Vetëm për provë.
+    </p>
+  );
+}
+
+function AiNote() {
+  return (
+    <p className="rounded-xl border border-[var(--cc-border)] px-3 py-2 text-sm font-semibold">
+      AI-ja e zgjodhi këtë përgjigje nga tekstet tona të kontrolluara. Tekstin nuk e ka shkruar ajo. Shiko a i përgjigjet pyetjes sate.
     </p>
   );
 }
@@ -70,7 +79,7 @@ function Passage({ passage }: { passage: AskPassage }) {
               {line}
             </p>
           ) : showAll ? (
-            <p key={line} className="pl-4 text-[var(--cc-muted)]">
+            <p key={line} className={matches.length ? 'pl-4 text-[var(--cc-muted)]' : undefined}>
               {line}
             </p>
           ) : null
@@ -144,7 +153,7 @@ export default function AskPage() {
     <PublicShell>
       <h1 className="text-3xl font-extrabold">Pyet CampusCare</h1>
       <p className="mt-2 text-base text-[var(--cc-muted)]">
-        Përgjigje nga kalendari zyrtar dhe udhëzuesit tanë, gjithmonë me burim. Kur nuk e dimë, e themi.
+        Përgjigje nga kalendari zyrtar, dokumentet e UMIB-së dhe udhëzuesit tanë, gjithmonë me burim. Kur nuk e dimë, e themi.
       </p>
 
       <form onSubmit={submit} className="mt-5">
@@ -194,6 +203,8 @@ export default function AskPage() {
           </div>
         ) : null}
 
+        {result?.byAi ? <AiNote /> : null}
+
         {result?.status === 'found' ? <Answer fact={result.facts[0]} /> : null}
 
         {result?.status === 'choose' ? (
@@ -229,7 +240,10 @@ export default function AskPage() {
           <>
             <div>
               <h2 className="text-lg font-bold">Kjo shkruan në dokumentet e UMIB-së</h2>
-              <p className="mt-1 text-sm text-[var(--cc-muted)]">Pjesa që i përshtatet pyetjes është e shënuar. Gabimet e shkrimit janë ndrequr. Dokumenti origjinal hapet te “Burimi”.</p>
+              <p className="mt-1 text-sm text-[var(--cc-muted)]">
+                {result.passages.some((passage) => passage.matches.length) ? 'Pjesa që i përshtatet pyetjes është e shënuar. ' : ''}
+                Gabimet e shkrimit janë ndrequr. Dokumenti origjinal hapet te “Burimi”.
+              </p>
             </div>
             {result.passages.map((passage) => (
               <Passage key={passage.id} passage={passage} />

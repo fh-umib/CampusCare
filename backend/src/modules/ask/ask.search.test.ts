@@ -176,6 +176,14 @@ test('unchecked and expired documents are never shown', () => {
   assert.deepEqual(searchDocuments(question, { now: new Date('2027-10-01T10:00:00Z'), documents: approved }), []);
 });
 
+test('"is there a scholarship now" is answered by the deadline', () => {
+  for (const question of ['A ka bursë tash?', 'A ka ende bursë?', 'a osht hap bursa', 'A është hap bursa?']) {
+    assert.deepEqual(ask(question).passages.map((passage) => passage.id), [`${CALL}/afati`], question);
+  }
+  assert.deepEqual(ask('Si aplikoj për bursë hap pas hapi?').facts.map((fact) => fact.id), ['smu-bursa']);
+  for (const question of ['A ka bursë Erasmus tash?', 'A ka tash bursë në Gjermani?']) assert.equal(ask(question).status, 'unknown', question);
+});
+
 test('scholarship questions are answered in production', () => {
   // No `includeUnchecked` and the real documents: the same as what students get.
   const production = (question: string) => answerWithDocuments(question, { now: NOW });
