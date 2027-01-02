@@ -14,7 +14,7 @@ Shkruaje te kjo dosje, në skedarin `ekipi/genti/hapi-1.md`. Nuk të duhet kod p
 ## Çka bën ti
 
 - Të dy ndërtesat që shtypen, me hyrjet e tyre ([#83](https://github.com/fh-umib/CampusCare/pull/83)).
-- Modelin e përbashkët të muzeut `/muzeu/:fakulteti`, që Arianiti ta mbushë.
+- Modelin e përbashkët të muzeut `/muzeu/:fakulteti`, që Tringa dhe Artiola ta mbushin.
 - Gjetjen e sallës në 3D: ndërtesa, kati, salla. Kodet i merr nga lista e Vesës. Kjo varet nga përgjigjja jote te #81.
 - Listën e pamjeve që i duhen nga Greza dhe Anila V.
 - Rishikimin e PR-ve, bashkë me Fluturën.
@@ -23,7 +23,7 @@ Shkruaje te kjo dosje, në skedarin `ekipi/genti/hapi-1.md`. Nuk të duhet kod p
 
 | Kjo | E ka |
 |---|---|
-| Tekstet dhe arritjet e muzeut | [Arianiti](../arianiti/DETYRA.md) |
+| Tekstet dhe arritjet e muzeut | [Tringa](../tringa/DETYRA.md) dhe [Artiola](../artiola/DETYRA.md) |
 | Lista e sallave | [Vesa](../vesa/DETYRA.md) |
 | Fotot e kampusit | [Greza](../greza/DETYRA.md) |
 
@@ -45,7 +45,7 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 - Ti pret nga [Vesa](../vesa/DETYRA.md): kodet e sallave.
 - Ti pret nga [Greza](../greza/DETYRA.md): fotot e një kati.
-- Punën tënde e presin: [Arianiti](../arianiti/DETYRA.md), [Greza](../greza/DETYRA.md). Trego sapo të hyjë në `main`.
+- Punën tënde e presin: [Tringa](../tringa/DETYRA.md), [Artiola](../artiola/DETYRA.md), [Greza](../greza/DETYRA.md). Trego sapo të hyjë në `main`.
 
 ## Është gati kur
 

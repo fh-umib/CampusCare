@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const PORT = 4179;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 // Add your page here when anyone can open it without signing in.
-const PAGES = ['/', '/login', '/register', '/forgot-password', '/start', '/pyet', '/njoftimet', '/muzeu', '/nuk-ekziston'];
+const PAGES = ['/', '/login', '/register', '/forgot-password', '/start', '/pyet', '/njoftimet', '/klubet', '/muzeu', '/nuk-ekziston'];
 
 const server = spawn(
   process.execPath,

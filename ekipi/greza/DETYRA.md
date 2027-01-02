@@ -29,7 +29,7 @@ E nis kur e para është në `main`.
 | Kjo | E ka |
 |---|---|
 | Fotot me njerëz për rrjetet | [Aulona](../aulona/DETYRA.md) |
-| Fotot e arritjeve në muze | [Arianiti](../arianiti/DETYRA.md) |
+| Fotot e arritjeve në muze | [Tringa](../tringa/DETYRA.md) |
 | Modeli 3D | [Gentiani](../genti/DETYRA.md) |
 | Lista e sallave | [Vesa](../vesa/DETYRA.md) |
 

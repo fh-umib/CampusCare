@@ -29,7 +29,7 @@ Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issu
 
 | Kush | Detyra | Pastaj | Dega |
 |---|---|---|---|
-| [Arianiti](arianiti/DETYRA.md) | Muzeu: FIMK, Juridik, Ekonomik | Ndërtimi i sallave | `arianiti/muzeu` |
+| [Tringa](tringa/DETYRA.md) | Muzeu: FIMK, Juridik, Ekonomik, pas tabelave dhe roleve | Ndërtimi i sallave | `tringa/muzeu` |
 | [Artiola](artiola/DETYRA.md) | Muzeu: Gjeoshkenca, Teknologji Ushqimore, Edukim | – | `artiola/muzeu` |
 | [Vesa](vesa/DETYRA.md) | Harta e sallave dhe zyrave | – | `vesa/sallat` |
 | [Eltoni](elton/DETYRA.md) | Profesorët dhe konsultimet | – | `elton/profesoret` |
@@ -69,7 +69,7 @@ Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issu
 Nuk ka afat. Ka vetëm rend, sepse disa pjesë ndërtohen mbi të tjerat.
 
 1. **Themeli:** Tringa (tabelat), Zana (hyrja), Alberti (pjesët e përbashkëta të pamjes) dhe Rinori (serveri). Këto PR i shikojmë të parat.
-2. **Nisin sot, pa pritur tabelat:** Hana, Bleoni, Anila I., Kroni, Devletja, Arianiti, Artiola, Vesa, Eltoni, Greza, Anila V., Erza Z., Erza O., Hysnija, Shkurtja, Krenarja, Aulona, Enesi dhe Gentiani.
+2. **Nisin sot, pa pritur tabelat:** Hana, Bleoni, Anila I., Kroni, Devletja, Artiola, Vesa, Eltoni, Greza, Anila V., Erza Z., Erza O., Hysnija, Shkurtja, Krenarja, Aulona, Enesi dhe Gentiani.
 3. **E bëjnë hapin e parë dhe skicën, pastaj presin tabelat:** Elda, Elios, Learta dhe Albatriti. Deri atëherë punojnë me të dhëna shembull.
 
 ## Një vend për çdo gjë
@@ -98,7 +98,7 @@ Përplasjet vijnë kur e njëjta gjë shkruhet në dy vende. Prandaj:
 - **Dy lloje raportimi.** Mesazh i keq në bisedë: Albatriti. Gabim në aplikacion: Enesi.
 - **Tri lloje ndihme.** Pa emër, me mentorin: Erza O. Një student që e di një gjë: Shkurtja. Si ndihem unë: Krenarja.
 - **Dy udhëzues.** Si funksionon universiteti: Kroni. Si përdoret CampusCare: Aulona.
-- **Tri lloje fotosh.** Ndërtesat pa njerëz: Greza me Anila V. Arritjet në muze: Arianiti dhe Artiola. Rrjetet sociale: Aulona.
+- **Tri lloje fotosh.** Ndërtesat pa njerëz: Greza me Anila V. Arritjet në muze: Tringa dhe Artiola. Rrjetet sociale: Aulona.
 - **Dy lloje ngjarjesh.** Hackathone, bursa dhe praktika: Devletja. Ngjarjet e klubeve: Hysnija.
 - **Faqja e lëndës** është e Leartës. Të tjerët ia japin pjesën e gatshme, nuk e ndryshojnë faqen.
 

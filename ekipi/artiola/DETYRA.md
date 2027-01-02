@@ -22,7 +22,7 @@ Shkruaje te kjo dosje, në skedarin `ekipi/artiola/hapi-1.md`. Nuk të duhet kod
 
 | Kjo | E ka |
 |---|---|
-| Sallat FIMK, Juridik dhe Ekonomik | [Arianiti](../arianiti/DETYRA.md) |
+| Sallat FIMK, Juridik dhe Ekonomik | [Tringa](../tringa/DETYRA.md) |
 | Kampusi 3D dhe kodi i muzeut | [Gentiani](../genti/DETYRA.md) |
 | Fotot e ndërtesave | [Greza](../greza/DETYRA.md) dhe [Anila V.](../anila-v/DETYRA.md) |
 | Kontrolli i dytë i fakteve | [Anila I.](../anila/DETYRA.md) |
@@ -41,7 +41,7 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 - Për hapin e parë nuk pret askënd. Mund të nisësh sot.
 - Ti pret nga [Gentiani](../genti/DETYRA.md): modeli i sallës, para se teksti të hyjë në kod.
-- Merru vesh me [Arianitin](../arianiti/DETYRA.md), që të gjashtë sallat të kenë të njëjtin rend.
+- Merru vesh me [Tringën](../tringa/DETYRA.md), që të gjashtë sallat të kenë të njëjtin rend.
 
 ## Është gati kur
 
