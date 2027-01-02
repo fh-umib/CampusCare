@@ -41,7 +41,7 @@ erDiagram
 | `course_groups` | Grupet | lënda në semestër, emri, ligjëratë ose ushtrime |
 | `rooms` | Sallat | kodi si te dera, ndërtesa, kati, lloji, si arrihet?, a arrihet me karrocë? |
 | `student_programs` | Ku studion studenti | studenti, programi, viti i studimit |
-| `enrolments` | Lëndët e studentit | studenti, lënda në semestër. Më vonë: grupi i ligjëratës?, grupi i ushtrimeve? |
+| `enrolments` | Lëndët e studentit | studenti, lënda në semestër, kur u konfirmua?, kush e konfirmoi?. Më vonë: grupi i ligjëratës?, grupi i ushtrimeve? |
 | `schedule_slots` | Orari i javës | lënda në semestër, grupi?, lloji, dita, fillon, mbaron, salla?, ligjëruesi?, vlen prej, vlen deri, burimi?, shembull |
 | `schedule_changes` | Ndryshimi për një datë | ora e orarit, data, anuluar ose zhvendosur, data, ora dhe salla e re?, shënim?, kush e shkroi?, kur |
 | `exams` | Provimet | lënda në semestër, afati, data dhe ora, sa zgjat?, salla?, burimi?, shembull |
@@ -78,6 +78,8 @@ Sot një llogari ka një rol: `student`, `mentor` ose `admin`. Na duhen edhe pë
 - Moderatori është gjithmonë për një lëndë, jo për krejt programin.
 - Roli për një program ose fakultet vlen edhe për lëndët brenda tij.
 - Rolet i jep dhe i merr vetëm administratori, dhe çdo herë shkruhet te historia e veprimeve.
+
+**Kush është vërtet në lëndë:** studenti i zgjedh vetë lëndët, pastaj përfaqësuesi e konfirmon. Kur lënda nuk ka përfaqësues, e bën administratori. Bisedat dhe dokumentet thërrasin `catalogService.isConfirmed(userId, offeringId)`, jo `isEnrolled`.
 
 **Si e kontrollon moduli yt rolin:** thirre te serveri `roleAssignmentsService.hasRoleForOffering(userId, 'moderator', offeringId)` nga `backend/src/modules/adminUsers/`. Për krejt fakultetin është `hasRoleForFaculty`. Rolet e veta studenti i lexon te `/api/catalog/me/roles`.
 
@@ -143,7 +145,7 @@ Për studentin shtohen vetëm programi, viti dhe lëndët me grupin. Nuk ruajmë
 1. A përsëritet i njëjti kod salle në të dy ndërtesat? Propozimi im: kodi është i vetëm brenda ndërtesës.
 
 **Zana**
-1. Studenti i zgjedh vetë lëndët, dhe askush nuk e konfirmon. A mjafton kjo për dokumentet dhe bisedat?
+1. U vendos: studenti i zgjedh vetë lëndët, dhe përfaqësuesi e konfirmon. Hyrja vetëm i ruan te `enrolments`, pa konfirmim.
 
 **Flutura** (u përgjigj)
 1. Rolet: po, në tabelë të veçantë.

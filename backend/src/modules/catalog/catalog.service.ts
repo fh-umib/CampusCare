@@ -1,11 +1,13 @@
 import type { PublicUser } from '../../types/user.js';
 import { AppError } from '../../utils/httpError.js';
 import { requireCurrentUser, requireUuid } from '../../utils/moduleValidation.js';
+import { roleAssignmentsService } from '../adminUsers/roleAssignments.service.js';
+import { auditService } from '../security/audit.service.js';
 import { catalogRepository } from './catalog.repository.js';
 
 /**
- * Reading of the shared course tables. Nothing is written here yet: the student's own
- * choice of program and courses belongs to the first login.
+ * The shared course tables. The student's own choice of program and courses belongs to the
+ * first login. Here a representative only confirms who is really in a course.
  */
 
 function optionalUuid(value: unknown, field: string) {
@@ -13,6 +15,29 @@ function optionalUuid(value: unknown, field: string) {
   if (typeof value !== 'string') throw new AppError(400, `${field} must be a single ID.`);
   requireUuid(value, field);
   return value;
+}
+
+/** The representatives of the course, and Admin, for a course that has none yet. */
+async function requireConfirmer(offeringId: string, user?: PublicUser) {
+  const current = requireCurrentUser(user);
+  requireUuid(offeringId, 'offeringId');
+  // The same answer for a course that does not exist, so nobody can test IDs.
+  if (current.role !== 'admin' && !(await roleAssignmentsService.hasRoleForOffering(current.id, 'perfaqesues', offeringId))) {
+    throw new AppError(403, 'Këtë mund ta bëjë vetëm përfaqësuesi i lëndës.', [], 'ENROLMENT_CONFIRM_FORBIDDEN');
+  }
+  return current;
+}
+
+async function setConfirmed(offeringId: string, studentId: string, confirmed: boolean, user?: PublicUser) {
+  const current = await requireConfirmer(offeringId, user);
+  requireUuid(studentId, 'studentId');
+  const changed = await catalogRepository.setConfirmed(offeringId, studentId, confirmed ? current.id : null);
+  if (changed) {
+    await auditService.record({ actor: current, action: confirmed ? 'enrolment_confirmed' : 'enrolment_unconfirmed', entityType: 'user', entityId: studentId, metadata: { offeringId } });
+  } else if (!(await catalogRepository.isEnrolled(studentId, offeringId))) {
+    throw new AppError(404, 'Ky student nuk e ka zgjedhur këtë lëndë.', [], 'ENROLMENT_NOT_FOUND');
+  }
+  return { confirmed };
 }
 
 export const catalogService = {
@@ -44,9 +69,24 @@ export const catalogService = {
     return { program: studies?.program ?? null, studyYear: studies?.studyYear ?? null, offerings };
   },
 
-  /** For other modules (documents, chats): call this on the server before showing anything of a course. */
+  /** The student chose this course alone. For a chat or a document use `isConfirmed`. */
   isEnrolled: (userId: string, offeringId: string) => {
     requireUuid(offeringId, 'offeringId');
     return catalogRepository.isEnrolled(userId, offeringId);
-  }
+  },
+
+  /** For other modules (documents, chats): call this on the server before showing anything that students of a course share. */
+  isConfirmed: (userId: string, offeringId: string) => {
+    requireUuid(offeringId, 'offeringId');
+    return catalogRepository.isConfirmed(userId, offeringId);
+  },
+
+  /** Names only, never an e-mail. */
+  enrolments: async (offeringId: string, user?: PublicUser) => {
+    await requireConfirmer(offeringId, user);
+    return catalogRepository.enrolments(offeringId);
+  },
+
+  confirm: (offeringId: string, studentId: string, user?: PublicUser) => setConfirmed(offeringId, studentId, true, user),
+  unconfirm: (offeringId: string, studentId: string, user?: PublicUser) => setConfirmed(offeringId, studentId, false, user)
 };
