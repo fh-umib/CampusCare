@@ -89,6 +89,7 @@ E lexuar nga tabelat që janë në `main`.
 |---|---|---|---|
 | Emri, emaili, fjalëkalimi i koduar, roli | `users` | Hyrja | Fshihet |
 | Viti, drejtimi, arsyeja e anëtarësimit, çfarë ndihme do | `user_profiles` | Profili | Fshihet |
+| Rolet: përfaqësues, moderator ose staf, për ku dhe prej kur deri kur | `role_assignments` | Kush çka mund të bëjë | Fshihet |
 | Aftësitë, niveli, a është i lirë | `student_skills` | Harta e aftësive | Fshihet |
 | **Stresi:** niveli, lënda, shënimi | `stress_records` | Studenti e përcjell veten | Fshihet |
 | **Disponimi** dhe shënimi | `mood_records` | Studenti e përcjell veten | Fshihet |
@@ -97,7 +98,7 @@ E lexuar nga tabelat që janë në `main`.
 | Bisedat me ndihmësin AI dhe sa përdoret | `ai_conversations`, `ai_messages`, `ai_usage_daily` | Historia dhe kufiri ditor | Fshihet te ne |
 | Njoftimet dhe cilat janë lexuar | `notifications`, `notification_reads` | Njoftimet | Fshihet |
 | Sendet e humbura që i ka lajmëruar | `lost_found_items` | Kthimi i sendit | Fshihet |
-| Interesimi për ngjarje, ekipet dhe mesazhet e ekipit | `event_interests`, `event_teams`, `event_team_members`, `event_team_messages` | Hackathonet | Fshihet. Ekipin e merr anëtari më i vjetër; ekipi pa anëtarë të tjerë fshihet |
+| Interesimi për ngjarje, ekipet dhe mesazhet e ekipit | `event_interests`, `event_teams`, `event_team_members`, `event_team_messages` | Hackathonet | Fshihet. Ekipin e merr anëtari më i vjetër, dhe emri, përshkrimi, qëllimi dhe shënimi i ekipit mbeten; ekipi pa anëtarë të tjerë fshihet |
 | Veprimet: hyrja, ndryshimi i profilit, regjistrimi i stresit ose i disponimit | `audit_logs` | Siguria dhe historia e vet studentit | Fshihet |
 
 **Jashtë databazës sonë:**

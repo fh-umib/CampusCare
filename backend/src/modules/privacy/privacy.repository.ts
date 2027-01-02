@@ -26,13 +26,21 @@ export const exportSections: readonly { name: string; sql: string }[] = [
       FROM enrolments e JOIN course_offerings o ON o.id = e.offering_id JOIN courses c ON c.id = o.course_id JOIN semesters s ON s.id = o.semester_id
       WHERE e.user_id = $1 ORDER BY s.starts_on, c.name`
   },
+  {
+    // Ended roles too. Who gave the role is another person, so it is not here.
+    name: 'rolet',
+    sql: `SELECT CASE WHEN r.role = 'perfaqesues' THEN 'përfaqësues' ELSE r.role END AS "roli", COALESCE(f.name, p.name, c.name) AS "vendi", r.starts_at AS "prej", r.ends_at AS "deri"
+      FROM role_assignments r LEFT JOIN faculties f ON f.id = r.faculty_id LEFT JOIN programs p ON p.id = r.program_id LEFT JOIN courses c ON c.id = r.course_id
+      WHERE r.user_id = $1 ORDER BY r.starts_at, r.id`
+  },
   { name: 'aftësitë', sql: 'SELECT s.name AS "aftësia", us.level AS "niveli", us.availability AS "a je i lirë", us.created_at AS "shtuar" FROM student_skills us JOIN skills s ON s.id = us.skill_id WHERE us.user_id = $1 ORDER BY s.name' },
   { name: 'stresi', sql: 'SELECT recorded_at AS "data", stress_level AS "niveli", subject AS "lënda", note AS "shënimi" FROM stress_records WHERE user_id = $1 ORDER BY recorded_at' },
   { name: 'disponimi', sql: 'SELECT recorded_at AS "data", mood AS "disponimi", note AS "shënimi" FROM mood_records WHERE user_id = $1 ORDER BY recorded_at' },
   { name: 'kërkesat për ndihmë', sql: 'SELECT created_at AS "data", title AS "titulli", category AS "lloji", description AS "teksti", is_anonymous AS "pa emër", status AS "gjendja" FROM help_requests WHERE user_id = $1 ORDER BY created_at' },
   {
+    // The title is the student's own words, so a mentor does not get it.
     name: 'përgjigjet te ndihma',
-    sql: `SELECT r.created_at AS "data", h.title AS "kërkesa", CASE WHEN r.user_id = $1 THEN 'ti' ELSE 'dikush tjetër' END AS "kush", r.message AS "teksti"
+    sql: `SELECT r.created_at AS "data", CASE WHEN h.user_id = $1 THEN h.title ELSE 'kërkesë e dikujt tjetër' END AS "kërkesa", CASE WHEN r.user_id = $1 THEN 'ti' ELSE 'dikush tjetër' END AS "kush", r.message AS "teksti"
       FROM help_replies r JOIN help_requests h ON h.id = r.help_request_id WHERE r.user_id = $1 OR h.user_id = $1 ORDER BY r.created_at`
   },
   {

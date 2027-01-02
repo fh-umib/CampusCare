@@ -130,6 +130,14 @@ test('no password, token or secret can be in the download', () => {
   }
 });
 
+test('the download has the roles, and the title of a help request only for its author', () => {
+  const sql = (name: string) => exportSections.find((section) => section.name === name)!.sql;
+  for (const field of ['"roli"', '"vendi"', '"prej"', '"deri"', 'r.user_id = $1']) assert.ok(sql('rolet').includes(field), field);
+  assert.ok(!sql('rolet').includes('granted_by'));
+  assert.match(sql('përgjigjet te ndihma'), /CASE WHEN h\.user_id = \$1 THEN h\.title ELSE/);
+  assert.equal(sql('përgjigjet te ndihma').match(/h\.title/g)?.length, 1);
+});
+
 // A table that points to users without ON DELETE stops the whole deletion. If this fails for
 // your new table: use ON DELETE CASCADE or SET NULL, or add a step in privacy.repository.ts.
 test('every table that would block the deletion has a step here', async () => {

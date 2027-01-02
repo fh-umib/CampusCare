@@ -6,7 +6,7 @@ import { privacyService } from '../services/privacyService';
 /** What we keep about a person, a download of it, and account deletion (Tringa). */
 
 const KEPT: { title: string; text: string }[] = [
-  { title: 'Llogaria dhe profili', text: 'Emri, emaili, fjalëkalimi i koduar, viti, drejtimi, lëndët dhe aftësitë që i ke shtuar.' },
+  { title: 'Llogaria dhe profili', text: 'Emri, emaili, fjalëkalimi i koduar, viti, drejtimi, lëndët dhe aftësitë që i ke shtuar, dhe rolet që i ke, p.sh. përfaqësues.' },
   { title: 'Stresi dhe disponimi', text: 'Çka ke shënuar vetë te “Si ndihesh” dhe te stresi.' },
   { title: 'Ndihma', text: 'Kërkesat për ndihmë dhe biseda me mentorin.' },
   { title: 'Ndihmësi AI', text: 'Bisedat e tua. Pyetjet i merr edhe OpenAI, që të përgjigjet.' },
@@ -90,8 +90,8 @@ function DeleteCard({ onDeleted }: { onDeleted: () => void }) {
     <section className={card} aria-labelledby="delete-title">
       <h2 id="delete-title" className="text-lg font-bold">Fshije llogarinë</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-[var(--cc-muted)]">
-        <li>Fshihet krejt çka ke shkruar, edhe kërkesat për ndihmë, bisedat dhe mesazhet në ekipe.</li>
-        <li>Nëse e udhëheq një ekip, e merr anëtari më i vjetër. Nëse je vetëm, ekipi fshihet.</li>
+        <li>Fshihen profili, kërkesat për ndihmë, bisedat, mesazhet në ekipe dhe gjërat tjera që i ke shkruar.</li>
+        <li>Nëse e udhëheq një ekip, e merr anëtari më i vjetër. Emri, përshkrimi, qëllimi dhe shënimi i ekipit mbeten, edhe nëse i ke shkruar ti. Nëse je vetëm, ekipi fshihet.</li>
         <li>Çka i ke shkruar ndihmësit AI ka shkuar te OpenAI. Atë nuk mund ta fshijmë ne prej andej.</li>
         <li><strong className="text-[var(--cc-text)]">Nuk kthehet mbrapsht.</strong> Nëse i do të dhënat, shkarkoji më parë.</li>
       </ul>
