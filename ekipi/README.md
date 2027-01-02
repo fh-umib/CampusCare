@@ -6,7 +6,7 @@ Detyrat i ka ndarë Gentiani te [#84](https://github.com/fh-umib/CampusCare/issu
 
 ## Ku flasim
 
-Në Discord, te kanali **#campuscare**: [hyr këtu](https://discord.gg/WmD2yp3zp). Aty pyet kur ngec, trego çka po bën, dhe thuaj kur PR-ja jote pret shikim.
+Në Discord, te kanali **#campuscare**. Linkun e jep Flutura. Aty pyet kur ngec, trego çka po bën, dhe thuaj kur PR-ja jote pret shikim.
 
 Shkruaje emrin tënd që të dimë kush je. Fjalëkalime, çelësa dhe të dhëna të studentëve nuk dërgohen as aty.
 
