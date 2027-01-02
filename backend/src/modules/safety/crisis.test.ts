@@ -40,12 +40,28 @@ test('finds English crisis phrases inside a sentence', () => {
   }
 });
 
+test('finds hopelessness and depression when the student writes about themselves', () => {
+  for (const text of [
+    "Nuk po mundem më, s'ka kuptim jeta",
+    'Jeta ime nuk ka kuptim',
+    "s'du me jetu ma",
+    'Jam në depresion, a mund të aplikoj për bursë?',
+    'kom depresion',
+    "I'm depressed and cannot study"
+  ]) {
+    assert.equal(isCrisis(text), true, text);
+  }
+});
+
 test('ordinary exam talk is not a crisis', () => {
   for (const text of [
     'po vdes nga lodhja para provimit',
     'Kur vdes afati i paraqitjes?',
     'ky provim më vrau',
     'Si ta pres orarin e provimeve?',
+    "s'ka kuptim me shku sot në ligjëratë",
+    'Ku mbahet ligjërata për depresionin?',
+    'nuk po mundem me hy në SMU',
     'I would die for a 10 in databases',
     'Kur paraqiten provimet e janarit?',
     '',

@@ -422,6 +422,8 @@ test('a crisis question gets help, never a fact', () => {
   assert.equal(isCrisis('dua me u vetvra'), true);
   assert.equal(isCrisis('po e lendoj vetveten'), true);
   assert.equal(isCrisis('vetlendim'), true);
+  assert.deepEqual(ask('Jam në depresion, a mund të aplikoj për bursë?'), { status: 'help', facts: [] });
+  assert.equal(ask('dua me dek').status, 'help');
   assert.equal(ask('po mendoj per vetvrasje').status, 'help');
 });
 
