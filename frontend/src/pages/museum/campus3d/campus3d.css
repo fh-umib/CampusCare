@@ -36,7 +36,7 @@
   transform: translateY(-50%);
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .mz3d-surround {
   display: block;
@@ -245,7 +245,90 @@
   .mz3d-campus[data-step="film"] .mz3d-visible { transition: none; }
 }
 
-/* The map credit is required by OpenStreetMap. It shows for the first 6 seconds, then leaves the screen clean. */
-.mz3d-credit { animation: mz3d-credit-out .6s 6s forwards; }
 .mz3d-campus:not([data-step="campus"]):not([data-step="loading"]) .mz3d-credit { display: none; }
-@keyframes mz3d-credit-out { to { opacity: 0; visibility: hidden; } }
+.mz3d-campus .mz3d-motion {
+  position: absolute;
+  z-index: 1;
+  right: var(--mz-right);
+  bottom: calc(var(--mz-bottom) + 48px);
+  background: var(--shade);
+  color: white;
+  border-radius: 2rem;
+  font-size: .84rem;
+  padding: .5rem .9rem;
+}
+.mz3d-motion span { width: 1em; text-align: center; }
+.mz3d-marker { white-space: nowrap; }
+.mz3d-choices:has(:nth-child(3)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(740px, calc(100% - 2 * var(--mz-edge)));
+  gap: 8px;
+}
+.mz3d-choices:has(:nth-child(3)) button {
+  justify-content: space-between;
+  padding: .52rem .8rem;
+  font-size: .88rem;
+  gap: .5rem;
+}
+.mz3d-choices small { color: #153f32; background: #e3efe8; }
+.mz3d-choices [aria-disabled="true"] { color: #142f27; background: #fafbf8; }
+.mz3d-credit a { display: inline-flex; align-items: center; min-height: 44px; }
+.mz-campus-home .mz3d-credit a { color: white; }
+.mz3d-campus::after { background: linear-gradient(transparent, #041714d9 48%, #061411fa); }
+@media (max-width: 960px) {
+  .mz3d-choices:has(:nth-child(3)) { width: auto; }
+}
+@media (max-width: 640px) {
+  .mz3d-stage .mz3d-marker { font-size: .94rem; min-height: 46px; padding: .38rem .46rem .38rem .85rem; gap: .38rem; }
+  .mz3d-choices:has(:nth-child(3)) { grid-template-columns: 1fr; gap: 6px; }
+  .mz3d-choices:has(:nth-child(3)) button { min-height: 44px; padding: .37rem .6rem; font-size: .82rem; }
+  .mz3d-choices small { font-size: .72rem; padding: .2rem .4rem; }
+  .mz3d-campus .mz3d-motion { font-size: .8rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .mz3d-choices:has(:nth-child(3)) { gap: 6px; }
+  .mz3d-choices:has(:nth-child(3)) button { min-height: 44px; padding: .32rem .6rem; font-size: .78rem; }
+  .mz3d-choices small { font-size: .7rem; }
+  .mz3d-campus .mz3d-motion { min-height: 44px; }
+}
+@media (orientation: portrait) and (max-width: 640px) {
+  /* Lift the doors clear of the four-button tray on shorter screens. */
+  .mz3d-campus:has(.mz3d-choices > :nth-child(3)) .mz3d-entrance {
+    top: calc(50% - clamp(0px, 290px - 30dvh, 130px));
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 720px) {
+  .mz3d-choices:has(:nth-child(3)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mz3d-choices:has(:nth-child(3)) button { flex-direction: column; text-align: center; gap: .18rem; }
+}
+/* Keep the four museum links clear of the return button on narrow screens. */
+@media (max-width: 640px) {
+  .mz-page:has(.mz-campus-home) .mz-header-nav {
+    width: min(100%, 430px);
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(.69rem, 3.12vw, .8rem);
+  }
+  .mz-page:has(.mz-campus-home) .mz-header { padding-bottom: 22px; }
+  .mz3d-campus .mz3d-back { top: max(108px, calc(env(safe-area-inset-top) + 100px)); }
+}
+.mz3d-campus .mz3d-back { z-index: 2; }
+@media (min-width: 641px) and (max-width: 960px) {
+  .mz-page:has(.mz-campus-home) .mz-header-nav { gap: .7rem; font-size: .77rem; }
+}
+/* Solid contrast beneath links even when a pale facade passes behind the header. */
+.mz-page:has(.mz-campus-home) .mz-header {
+  background: linear-gradient(#071b20ed, #071b20c9 calc(100% - 46px), transparent);
+}
+@media (max-width: 640px), (max-height: 500px) {
+  .mz-page:has(.mz-campus-home) .mz-header {
+    background: linear-gradient(#071b20ea, #071b20ce calc(100% - 22px), transparent);
+  }
+}
+.mz-campus-home .mz-skip-3d a, .mz-campus-home .mz3d-credit a {
+  background: #061411c9;
+  border-radius: .4rem;
+  padding: 0 .35rem;
+}

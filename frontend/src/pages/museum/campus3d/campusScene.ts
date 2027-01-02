@@ -1,3 +1,4 @@
+import { buildings, type Building } from './faculties';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
@@ -5,13 +6,15 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 type Events = {
   progress: (percent: number) => void;
   ready: () => void;
-  open: () => void;
+  open: (building: Building) => void;
+  motion: (running: boolean) => void;
   fail: (reason: 'no-webgl' | 'load-error') => void;
 };
 export type CampusController = {
   stop: () => void;
-  hover: (on: boolean) => void;
-  depart: (animate: boolean) => void;
+  toggle: () => void;
+  hover: (building: Building | null) => void;
+  depart: (building: Building, after?: () => void) => void;
   restore: () => void;
   dispose: () => void;
 };
@@ -22,12 +25,12 @@ function local(x: number, y: number, z: number) {
 }
 
 async function fetchModel(signal: AbortSignal, progress: Events['progress']) {
-  const response = await fetch('/models/campus-v1.glb', { signal });
+  const response = await fetch('/models/v2/campus-v1.glb', { signal });
   if (!response.ok) throw new Error('Campus HTTP ' + response.status);
 
   const length = Number(response.headers.get('content-length'));
   let data: ArrayBuffer;
-  if (response.body && length > 0 && length <= 10 * 1024 * 1024) {
+  if (response.body && length > 0 && length <= 5 * 1024 * 1024) {
     const reader = response.body.getReader();
     // HTTP compression may make Content-Length smaller than the decoded model.
     const chunks: Uint8Array[] = [];
@@ -36,7 +39,7 @@ async function fetchModel(signal: AbortSignal, progress: Events['progress']) {
       const { value, done } = await reader.read();
       if (done) break;
       received += value.byteLength;
-      if (received > 10 * 1024 * 1024) throw new Error('Oversize campus');
+      if (received > 5 * 1024 * 1024) throw new Error('Oversize campus');
       chunks.push(value);
       progress(Math.min(99, Math.floor(100 * received / length)));
     }
@@ -50,7 +53,7 @@ async function fetchModel(signal: AbortSignal, progress: Events['progress']) {
   } else {
     data = await response.arrayBuffer();
   }
-  if (data.byteLength > 10 * 1024 * 1024 || data.byteLength < 12 || new DataView(data).getUint32(0) !== 0x676c5446) {
+  if (data.byteLength > 5 * 1024 * 1024 || data.byteLength < 12 || new DataView(data).getUint32(0) !== 0x676c5446) {
     throw new Error('Invalid GLB header');
   }
   return (await new GLTFLoader().parseAsync(data, '')).scene;
@@ -90,7 +93,7 @@ async function fetchSky(signal: AbortSignal) {
 
 // The two Cycles bakes use the second UV set. One draw per material batch,
 // with the same sky in the glazing as in the film.
-function lightCampus(scene: T.Scene, model: T.Object3D, hdr: T.DataTexture, faculty: T.Object3D) {
+function lightCampus(scene: T.Scene, model: T.Object3D, hdr: T.DataTexture, faculties: Map<Building, T.Object3D>) {
   hdr.mapping=T.EquirectangularReflectionMapping
   scene.environment=hdr
   scene.environmentRotation.y=-96.195*Math.PI/180
@@ -120,7 +123,7 @@ function lightCampus(scene: T.Scene, model: T.Object3D, hdr: T.DataTexture, facu
   const light=new T.DirectionalLight(0xffe0ba,.85)
   light.position.set(-.646,.172,.743)
   scene.add(light,new T.HemisphereLight(0xf8faff,0x796652,.065),model)
-  const highlighted = new Set<T.MeshStandardMaterial>();
+  const highlighted = new Map<Building, T.MeshStandardMaterial[]>();
   const originals = new Set<T.Material>();
   const seen = new Set<T.MeshStandardMaterial>();
   model.traverse(o => {
@@ -136,18 +139,22 @@ function lightCampus(scene: T.Scene, model: T.Object3D, hdr: T.DataTexture, facu
     if(/Glass|Band|Pyramid|Chrome/.test(m.name)){m.envMap=hdr;m.envMapRotation.y=scene.environmentRotation.y;m.envMapIntensity=.46}
     if(m.name==='Canopy'){m.alphaTest=.078;m.emissiveMap=m.map;m.emissive.setRGB(.327,.357,.346)}
   });
-  faculty.traverse(o => {
-    if (!(o instanceof T.Mesh) || !(o.material instanceof T.MeshStandardMaterial)) return;
-    originals.add(o.material);
-    o.material = o.material.clone();
-    highlighted.add(o.material);
-  });
+  for (const [building, faculty] of faculties) {
+    const group: T.MeshStandardMaterial[] = [];
+    highlighted.set(building, group);
+    faculty.traverse(o => {
+      if (!(o instanceof T.Mesh) || !(o.material instanceof T.MeshStandardMaterial)) return;
+      originals.add(o.material);
+      o.material = o.material.clone();
+      group.push(o.material);
+    });
+  }
   model.traverse(o => { if (o instanceof T.Mesh) originals.delete(o.material); });
   originals.forEach(m => m.dispose());
   return highlighted;
 }
 
-export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElement, events: Events): CampusController | null {
+export function createCampus(canvas: HTMLCanvasElement, markers: Map<Building, HTMLButtonElement>, events: Events): CampusController | null {
   let renderer: T.WebGLRenderer;
   try {
     const context = canvas.getContext('webgl2', { antialias: true, alpha: false });
@@ -167,33 +174,40 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
   const pointer = new T.Vector2();
   const ray = new T.Raycaster();
   const center = local(-4, -16, 4);
-  const labelPoint = local(56, 1, 22);
+  const labels = buildings.map(building => ({
+    marker: markers.get(building)!, point: local(building.anchor[0], building.anchor[1], building.anchor[2]), x: 0, y: 0,
+  }));
   const projection = new T.Vector3();
-  const gate = local(140, -33, 4);
+  const destination = new T.Vector3();
+  let arrived: (() => void) | undefined;
   const target = new T.Vector3();
-  let faculty: T.Object3D | undefined;
+  const faculties = new Map<Building, T.Object3D>();
+  const solids: T.Object3D[] = [];
   let sky: T.DataTexture | undefined;
-  let highlighted = new Set<T.MeshStandardMaterial>();
+  let highlighted = new Map<Building, T.MeshStandardMaterial[]>();
+  let hot: Building | null = null;
   let angle = 0, tilt = degToRad(11.8), radius = 289;
   let frame = 0, previous = 0, launch = 0;
   let running = !motion.matches, onscreen = false, ready = false;
-  let leaving = false, hot = false, dirty = true;
+  let leaving = false, dirty = true;
   let width = 0, height = 0, portrait = 0;
 
   function requestDraw() {
-    if (!frame && faculty && onscreen && !signal.aborted && !document.hidden && (!leaving || launch)) {
+    if (!frame && faculties.size && onscreen && !signal.aborted && !document.hidden && (!leaving || launch)) {
       frame = requestAnimationFrame(draw);
     }
   }
   function stop() {
+    if (running) events.motion(false);
     running = false;
     previous = 0;
   }
-  function hover(on: boolean) {
-    if (on === hot || leaving) return;
-    hot = on;
-    canvas.style.cursor = on ? 'pointer' : '';
-    highlighted.forEach(m => m.emissive.setRGB(on ? .075 : 0, on ? .104 : 0, on ? .065 : 0));
+  function hover(building: Building | null) {
+    if (building === hot || leaving) return;
+    if (hot) highlighted.get(hot)?.forEach(m => m.emissive.setRGB(0, 0, 0));
+    hot = building;
+    canvas.style.cursor = hot ? 'pointer' : '';
+    if (hot) highlighted.get(hot)?.forEach(m => m.emissive.setRGB(.075, .104, .065));
     dirty = true;
     requestDraw();
   }
@@ -206,10 +220,10 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     portrait = 1 - T.MathUtils.smoothstep(camera.aspect, .55, 1.25);
-    center.copy(local(-4 + 49*portrait, -16, 4 + 4*portrait));
+    center.copy(local(-4 - 3*portrait, -16, 4 + 4*portrait));
     // Preserve the west-facing framing on wide displays. In portrait keep
-    // the faculty at the centre of rotation with enough room for both wings.
-    const span = T.MathUtils.lerp(Math.tan(degToRad(19.5)) * (16/9), .366, portrait);
+    // both entrances equidistant from the centre of rotation.
+    const span = T.MathUtils.lerp(Math.tan(degToRad(19.5)) * (16/9), .395, portrait);
     camera.fov = radToDeg(2 * Math.atan(span / camera.aspect));
     camera.updateProjectionMatrix();
     dirty = true;
@@ -227,44 +241,66 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
     if (!dirty && !launch) return;
     const t = launch ? clamp((now - launch) / 1000, 0, 1) : 0;
     const ease = t*t*(3-2*t);
-    const a = angle + ease * Math.atan2(Math.sin(1.46-angle), Math.cos(1.46-angle));
+    const a = angle + ease * Math.atan2(-Math.sin(angle), Math.cos(angle));
     const b = T.MathUtils.lerp(tilt + portrait * .15, .64, ease);
     const r = T.MathUtils.lerp(radius, 76, ease);
-    target.copy(center).lerp(gate, ease);
+    target.copy(center).lerp(destination, ease);
     camera.position.copy(local(r*Math.sin(a)*Math.cos(b), -r*Math.cos(a)*Math.cos(b), r*Math.sin(b)));
     camera.position.sub(local(0, 0, 0)).add(target);
     camera.lookAt(target);
     try { renderer.render(scene, camera); }
     catch { events.fail('load-error'); return; }
     dirty = false;
-    if (t >= 1) launch = 0;
-    projection.copy(labelPoint).project(camera);
-    marker.style.left = clamp((projection.x + 1)*width/2, 65, width-65) + 'px';
-    marker.style.top = clamp((1-projection.y)*height/2 - 16, height < 500 ? 107 : 160, height-72) + 'px';
+    if (t >= 1) {
+      launch = 0;
+      arrived?.();
+      arrived = undefined;
+    }
+    if (!leaving) {
+      const minY = height < 500 ? 105 : 164;
+      for (const label of labels) {
+        projection.copy(label.point).project(camera);
+        const edge = (label.marker.offsetWidth || 136) / 2 + 8;
+        label.x = clamp((projection.x + 1)*width/2, edge, width-edge);
+        label.y = clamp((1-projection.y)*height/2 - 16, minY, height-128);
+      }
+      // Stack the farther roof's label above the nearer one at end-on views.
+      const [a, b] = labels;
+      if (Math.abs(a.x-b.x) < (a.marker.offsetWidth + b.marker.offsetWidth)/2 + 12 && Math.abs(a.y-b.y) < 70) {
+        const [upper, lower] = a.y < b.y ? [a,b] : [b,a];
+        upper.y = Math.max(minY, lower.y-70);
+        lower.y = upper.y+70;
+      }
+      for (const { marker, x, y } of labels) {
+        marker.style.left = x + 'px';
+        marker.style.top = y + 'px';
+      }
+    }
     if (!ready) {
       ready = true;
+      events.motion(running);
       events.ready();
+      dirty = true;
+      requestDraw();
     }
     if ((running && !hot) || launch) requestDraw();
   }
   function hit(x: number, y: number) {
-    if (!faculty || !ready || leaving) return false;
+    if (!ready || leaving) return null;
     const rect = canvas.getBoundingClientRect();
     pointer.set(2*(x-rect.left)/rect.width - 1, 1 - 2*(y-rect.top)/rect.height);
     ray.setFromCamera(pointer, camera);
-    const match = ray.intersectObject(faculty, true)[0];
-    if (!match) return false;
-    // Honour occlusion by campus buildings without testing the distant town on every mouse move.
-    for (const name of ['BIG_BUILDING', 'RECTORATE', 'DORMITORY', 'CANTEEN']) {
-      const other = scene.getObjectByName(name);
-      if (other && ray.intersectObject(other, true)[0]?.distance < match.distance) return false;
+    const match = ray.intersectObjects(solids, true)[0];
+    if (!match) return null;
+    for (const [building, root] of faculties) {
+      if (root.getObjectById(match.object.id)) return building;
     }
-    return true;
+    return null;
   }
   function move(dx: number, dy: number, zoom = 1) {
     if (leaving || !ready) return;
     if (running) stop();
-    hover(false);
+    hover(null);
     angle -= dx * .007;
     radius = clamp(radius * zoom, 154, 375);
     tilt = clamp(tilt + dy * .005, Math.max(.195, Math.asin(40/radius)), 1.09);
@@ -321,12 +357,15 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
   canvas.addEventListener('pointerup', e => {
     const last = contacts.get(e.pointerId);
     contacts.delete(e.pointerId);
-    if (last && !dragged && Math.hypot(e.clientX-last.x,e.clientY-last.y) < 6 && hit(e.clientX, e.clientY)) events.open();
+    if (last && !dragged && Math.hypot(e.clientX-last.x,e.clientY-last.y) < 6) {
+      const building = hit(e.clientX, e.clientY);
+      if (building) events.open(building);
+    }
   }, { signal });
   for (const event of ['pointercancel','lostpointercapture'] as const) {
     canvas.addEventListener(event, e => { contacts.delete(e.pointerId); }, { signal });
   }
-  canvas.addEventListener('pointerleave', () => hover(false), { signal });
+  canvas.addEventListener('pointerleave', () => hover(null), { signal });
   canvas.addEventListener('wheel', e => {
     if (leaving || !ready || e.ctrlKey) return;
     e.preventDefault();
@@ -357,24 +396,44 @@ export function createCampus(canvas: HTMLCanvasElement, marker: HTMLButtonElemen
     }
     sky = env.value;
     scene.add(model.value);
-    faculty = model.value.getObjectByName('FIMK');
-    if (!faculty) throw new Error('Missing FIMK');
-    highlighted = lightCampus(scene, model.value, sky, faculty);
+    for (const building of buildings) {
+      const root = model.value.getObjectByName(building.node);
+      if (!root) throw new Error('Missing ' + building.node);
+      faculties.set(building, root);
+      solids.push(root);
+    }
+    for (const name of ['RECTORATE', 'DORMITORY', 'CANTEEN']) {
+      const root = model.value.getObjectByName(name);
+      if (root) solids.push(root);
+    }
+    highlighted = lightCampus(scene, model.value, sky, faculties);
     requestDraw();
   }
   load().catch(() => { if (!signal.aborted) events.fail('load-error'); });
 
   return {
     stop, hover,
-    depart(animate) {
+    toggle() {
+      if (running) stop();
+      else {
+        running = true;
+        events.motion(true);
+        wake();
+      }
+    },
+    depart(building, after) {
       stop();
-      hover(false);
+      hover(null);
       leaving = true;
-      launch = animate ? performance.now() : 0;
-      if (animate) requestDraw();
+      const [x, y] = building.anchor;
+      destination.copy(local(x, y, 9));
+      arrived = after;
+      launch = after ? performance.now() : 0;
+      if (after) requestDraw();
     },
     restore() {
       leaving = false;
+      arrived = undefined;
       launch = 0;
       resize();
       wake();
