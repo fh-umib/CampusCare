@@ -24,7 +24,7 @@ Shkruaje ndarjen te kjo dosje, në skedarin `ekipi/anila-v/hapi-1.md`. Nuk të d
 | Lista e fotove dhe ndërtesa tjetër | [Greza](../greza/DETYRA.md) |
 | Kontrolli i fakteve | [Anila I.](../anila/DETYRA.md) |
 | Fotot me njerëz për rrjetet | [Aulona](../aulona/DETYRA.md) |
-| Fotot e arritjeve në muze | [Arianiti](../arianiti/DETYRA.md) |
+| Fotot e arritjeve në muze | [Tringa](../tringa/DETYRA.md) |
 | Modeli 3D | [Gentiani](../genti/DETYRA.md) |
 
 ## Skedarët e tu
