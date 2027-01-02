@@ -78,6 +78,7 @@ Sot një llogari ka një rol: `student`, `mentor` ose `admin`. Na duhen edhe pë
 - Moderatori është gjithmonë për një lëndë, jo për krejt programin.
 - Roli për një program ose fakultet vlen edhe për lëndët brenda tij.
 - Rolet i jep dhe i merr vetëm administratori, dhe çdo herë shkruhet te historia e veprimeve.
+- Administratori e bën këtë te “Përdoruesit”: e hap personin, pastaj “Rolet shtesë”.
 
 **Si e kontrollon moduli yt rolin:** thirre te serveri `roleAssignmentsService.hasRoleForOffering(userId, 'moderator', offeringId)` nga `backend/src/modules/adminUsers/`. Për krejt fakultetin është `hasRoleForFaculty`. Rolet e veta studenti i lexon te `/api/catalog/me/roles`.
 

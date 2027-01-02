@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import UserRoles from "../components/adminUsers/UserRoles";
 import {
   adminUsersService,
   type RegisteredUser,
@@ -331,7 +332,7 @@ export default function AdminUsersPage() {
                           key={user.id}
                           className={
                             selected === user.id
-                              ? "bg-teal-50/70"
+                              ? "bg-teal-50"
                               : "hover:bg-slate-50"
                           }
                         >
@@ -371,7 +372,7 @@ export default function AdminUsersPage() {
                   {result.items.map((user) => (
                     <article
                       key={user.id}
-                      className={`rounded-xl border p-3 ${selected === user.id ? "border-teal-200 bg-teal-50/50" : "border-slate-200"}`}
+                      className={`rounded-xl border p-3 ${selected === user.id ? "border-teal-200 bg-teal-50" : "border-slate-200"}`}
                     >
                       <div className="flex min-w-0 items-start gap-2.5">
                         <Initials name={user.full_name} />
@@ -556,6 +557,11 @@ export default function AdminUsersPage() {
                       )}
                     </div>
                   )}
+                  <UserRoles
+                    key={detail.id}
+                    userId={detail.id}
+                    accountRole={detail.role}
+                  />
                 </>
               )
             )}
