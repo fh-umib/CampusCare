@@ -22,13 +22,13 @@ Detyra e plotë: [DETYRA.md](DETYRA.md).
 ## Kush pret kë
 
 - **Greza dhe Anila V.** presin listën e fotove. Është te [fotot.md](fotot.md).
-- **Arianiti** pret modelin e sallës. Tekstet i mbledh ndërkohë.
+- **Tringa dhe Artiola** presin modelin e sallës. Tekstet i mbledhin ndërkohë.
 - **Unë** pres nga Vesa kodet e sallave, nga Greza dhe Anila V. fotot, dhe planet e kateve.
 
 ## Rendi kur të nisim
 
 1. Videoja dhe prova në telefon, pastaj mbyllet #83.
-2. Modeli i muzeut, që Arianiti të mos presë.
+2. Modeli i muzeut, që Tringa dhe Artiola të mos presin.
 3. Gjetja e sallës dhe brendësia e ndërtesave, kat për kat, sapo të kemi fotot dhe planet.
 
 ## Degët

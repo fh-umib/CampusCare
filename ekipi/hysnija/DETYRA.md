@@ -15,6 +15,9 @@ Shkruaje te kjo dosje, në skedarin `ekipi/hysnija/hapi-1.md`. Nuk të duhet kod
 
 - **1. Sondazhet.** Një student, një përgjigje. Rezultati del pa emra.
 - **2. Klubet.** Çdo klub e ka faqen e vet, me një përgjegjës që e ka pranuar.
+  - Faqja e parë `/klubet` është gati, me katër klubet e FIMK-së: **Programim**, **Cyber Security**, **Data Science** dhe **Dizajn grafik**. Të dhënat i dha udhëheqja e klubeve më 02.01.2027.
+  - Ende nuk dihen: orari i semestrit të ri, sallat dhe data e regjistrimit. Kur të vijnë, ndrysho vetëm `frontend/src/content/clubs.ts`.
+  - Klubet e fakulteteve të tjera shtohen kur të kenë burim të sigurt.
 - **3. Votimi prove.** Lista e atyre që kanë votuar ruhet ndarë nga votat, që vota të mbetet e fshehtë. Kandidatët janë të shpikur dhe shënohen “Provë”.
 - Shiko shembullin e Anila V. te [#54](https://github.com/fh-umib/CampusCare/pull/54) për ide. Mos e merr të gjithë atë degë, sepse është e vjetër.
 
@@ -42,8 +45,12 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 - `backend/src/modules/clubs/`
 - `backend/src/modules/elections/`
 - `frontend/src/pages/PollsPage.tsx`
-- `frontend/src/pages/ClubsPage.tsx`
 - `frontend/src/pages/TrialVotePage.tsx`
+
+**Ekzistojnë:**
+
+- `frontend/src/pages/ClubsPage.tsx`
+- `frontend/src/content/clubs.ts`
 
 ## Kush pret kë
 
@@ -60,6 +67,7 @@ Këta i ndryshon vetëm ti. Nëse të duhet diçka jashtë kësaj liste, pyete p
 
 - **Zgjedhjet e vërteta nuk bëhen në CampusCare pa vendim të universitetit.** Deri atëherë çdo faqe e votimit e ka fjalën “Provë”.
 - Mos përdor emra të kandidatëve të vërtetë.
+- Emrat e profesorëve dhe të studentëve që i udhëheqin klubet nuk shkruhen në repo.
 
 ## Fjalia e parë për agjentin tënd
 
