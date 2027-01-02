@@ -5,6 +5,7 @@ import { umibNewsRoutes } from '../modules/umibNews/umibNews.routes.js';
 import { professorsRoutes } from '../modules/professors/professors.routes.js';
 import { catalogRoutes } from '../modules/catalog/catalog.routes.js';
 import { eventsRoutes } from '../modules/events/events.routes.js';
+import { privacyRoutes } from '../modules/privacy/privacy.routes.js';
 import { authRoutes } from './auth.routes.js';
 import { dashboardRoutes } from './dashboard.routes.js';
 import { helpRequestRoutes } from './helpRequest.routes.js';
@@ -30,6 +31,7 @@ apiRoutes.use('/announcements', announcementsRoutes);
 apiRoutes.use('/umib-news', umibNewsRoutes);
 apiRoutes.use('/professors', professorsRoutes);
 apiRoutes.use('/catalog', catalogRoutes);
+apiRoutes.use('/privacy', privacyRoutes);
 
 apiRoutes.get('/health', (_request, response) => {
   successResponse(response, 'CampusCare API is running', { status: 'ok' });

@@ -89,16 +89,17 @@ E lexuar nga tabelat që janë në `main`.
 |---|---|---|---|
 | Emri, emaili, fjalëkalimi i koduar, roli | `users` | Hyrja | Fshihet |
 | Viti, drejtimi, arsyeja e anëtarësimit, çfarë ndihme do | `user_profiles` | Profili | Fshihet |
+| Rolet: përfaqësues, moderator ose staf, për ku dhe prej kur deri kur | `role_assignments` | Kush çka mund të bëjë | Fshihet |
 | Aftësitë, niveli, a është i lirë | `student_skills` | Harta e aftësive | Fshihet |
 | **Stresi:** niveli, lënda, shënimi | `stress_records` | Studenti e përcjell veten | Fshihet |
 | **Disponimi** dhe shënimi | `mood_records` | Studenti e përcjell veten | Fshihet |
-| Kërkesat për ndihmë dhe përgjigjet | `help_requests`, `help_replies` | Ndihma nga mentori | Hiqet lidhja me llogarinë, **teksti mbetet** |
-| Biseda me mentorin | `support_conversations`, `support_messages` | Ndihma nga mentori | Hiqet lidhja me llogarinë, **teksti mbetet** |
+| Kërkesat për ndihmë dhe përgjigjet | `help_requests`, `help_replies` | Ndihma nga mentori | Fshihet |
+| Biseda me mentorin | `support_conversations`, `support_messages` | Ndihma nga mentori | Fshihet |
 | Bisedat me ndihmësin AI dhe sa përdoret | `ai_conversations`, `ai_messages`, `ai_usage_daily` | Historia dhe kufiri ditor | Fshihet te ne |
 | Njoftimet dhe cilat janë lexuar | `notifications`, `notification_reads` | Njoftimet | Fshihet |
-| Sendet e humbura që i ka lajmëruar | `lost_found_items` | Kthimi i sendit | Hiqet lidhja me llogarinë, **teksti mbetet** |
-| Interesimi për ngjarje, ekipet dhe mesazhet e ekipit | `event_interests`, `event_teams`, `event_team_members`, `event_team_messages` | Hackathonet | **Nuk është zgjidhur:** sot databaza nuk e lejon fshirjen e llogarisë që ka të dhëna këtu |
-| Veprimet: hyrja, ndryshimi i profilit, regjistrimi i stresit ose i disponimit | `audit_logs` | Siguria dhe historia e vet studentit | Hiqet lidhja me llogarinë, **rreshti mbetet** |
+| Sendet e humbura që i ka lajmëruar | `lost_found_items` | Kthimi i sendit | Fshihet |
+| Interesimi për ngjarje, ekipet dhe mesazhet e ekipit | `event_interests`, `event_teams`, `event_team_members`, `event_team_messages` | Hackathonet | Fshihet. Ekipin e merr anëtari më i vjetër, dhe emri, përshkrimi, qëllimi dhe shënimi i ekipit mbeten; ekipi pa anëtarë të tjerë fshihet |
+| Veprimet: hyrja, ndryshimi i profilit, regjistrimi i stresit ose i disponimit | `audit_logs` | Siguria dhe historia e vet studentit | Fshihet |
 
 **Jashtë databazës sonë:**
 
@@ -106,7 +107,11 @@ E lexuar nga tabelat që janë në `main`.
 - Pyetjet te “Pyet CampusCare” nuk ruhen.
 - Në shfletues ruhen hyrja, pamja, lëndët e zgjedhura te Njoftimet, njoftimet e fundit dhe rezultati i hartës së aftësive.
 
-**Çka mungon sot:** pëlqimi, njoftimi i privatësisë, shkarkimi i të dhënave, fshirja e llogarisë nga vetë studenti, dhe një afat sa kohë i mbajmë të dhënat.
+**Janë bërë:** te `/privatesia` studenti i shkarkon të dhënat e veta dhe e fshin llogarinë me fjalëkalim. Llogaritë e mentorëve dhe të administratorëve nuk fshihen aty.
+
+**Çka mungon sot:** pëlqimi, njoftimi i privatësisë dhe një afat sa kohë i mbajmë të dhënat.
+
+**Kur shton tabelë me `users(id)`:** shkruaj `ON DELETE CASCADE` ose `SET NULL`. Pa këtë, llogaria nuk mund të fshihet dhe testi ndalet. Shtoje tabelën edhe te shkarkimi, në `backend/src/modules/privacy/privacy.repository.ts`.
 
 ### Çka shtojnë tabelat e reja
 
@@ -115,8 +120,7 @@ Për studentin shtohen vetëm programi, viti dhe lëndët me grupin. Nuk ruajmë
 ### Çka duhet rregulluar te privatësia
 
 1. Stresi dhe disponimi trajtohen si të dhëna shëndetësore: pëlqim i veçantë, ose nuk hapen.
-2. Teksti që mbetet pa emër mund ta tregojë prapë personin. Duhet vendosur a fshihet krejt.
-3. Fshirja duhet të punojë edhe për studentin që është në ekip.
+2. Teksti pa emër mund ta tregojë prapë personin. Prandaj te fshirja hiqet krejt, jo vetëm emri.
 
 ## 5. Pyetjet para se ta bëj kodin
 
